@@ -68,7 +68,8 @@ window.HOTBENCH_DATA = {
         "MiniMax-M3.1-Flash.workbuddy",
         "MiniMax-M3.1-Flash.trae-cn",
         "Hy4.workbuddy",
-        "step-5.workbuddy"
+        "step-5.workbuddy",
+        "step-5.trae-cn"
       ],
       "reviews": {
         "deepseek-v41-flash.codex": "一轮通过。蛇是一格一格跳的复古手感，但蛇身连贯、画面干净。",
@@ -89,7 +90,8 @@ window.HOTBENCH_DATA = {
         "DeepSeek-V4.1-Flash-1017.workbuddy": "一轮通过，逻辑正确，没有延迟",
         "DeepSeek-V4.1-Flash-1017.trae-cn": "一轮通过，逻辑正确，没有延迟，锦上添花的是做了吃到果子时候果子碎裂的特效。",
         "DeepSeek-V4.1-Flash-1017.deepseek-harness": "一轮通过，逻辑正确，蛇连贯运动，旁边的提示文字做得很好；还做了蛇吐舌和吃到东西时候的特效，不错。",
-        "step-5.workbuddy": "一轮通过，逻辑正确，没有延迟。"
+        "step-5.workbuddy": "一轮通过，逻辑正确，没有延迟。",
+        "step-5.trae-cn": "一轮通过，逻辑正确，没有延迟。"
       },
       "reviewsUrl": "snake/snake.reviews.json",
       "runs": [
@@ -238,6 +240,15 @@ window.HOTBENCH_DATA = {
           "tone": "yellow"
         },
         {
+          "id": "step-5.trae-cn.1",
+          "model": "step-5",
+          "harness": "trae-cn",
+          "attempt": 1,
+          "file": "snake/snake.step-5.trae-cn.1/snake.step-5.trae-cn.1.html",
+          "shot": "snake/snake.step-5.trae-cn.1/snake.step-5.trae-cn.1.webp",
+          "tone": "green"
+        },
+        {
           "id": "step-5.workbuddy.1",
           "model": "step-5",
           "harness": "workbuddy",
@@ -296,7 +307,8 @@ window.HOTBENCH_DATA = {
         "DeepSeek-V4.1-Flash-1017.deepseek-harness": "第 1 轮运动逻辑正确，但是路中心虚线和海浪滚动方向不对；第 2 轮修正，过关。",
         "MiniMax-M3.1-Flash.workbuddy": "两次机会都没过：第 1 轮看起来踏板只有一侧，另一条腿看起来悬空转；第 2 轮加了膝盖，并把踏板修好了，但是膝盖是向后弯的。",
         "MiniMax-M3.1-Flash.trae-cn": "第 1 轮远端腿和车架的遮挡关系不对，翅膀太短，白云和风移动方向错误；第 2 轮修复完毕。",
-        "step-5.workbuddy": "第 1 轮自行车未与地面平行；脚没在动；远端的腿和近端的腿都在车架的同一侧，应在两侧；风吹的方向错了。第 2 轮风吹的方向还是没修好，后面轮子视觉效果很奇怪，仍然不通过。"
+        "step-5.workbuddy": "第 1 轮自行车未与地面平行；脚没在动；远端的腿和近端的腿都在车架的同一侧，应在两侧；风吹的方向错了。第 2 轮风吹的方向还是没修好，后面轮子视觉效果很奇怪，仍然不通过。",
+        "step-5.trae-cn": "第 1 轮云飘的方向错误并且跳变，鹈鹕眼睛在某时刻也跳一下；第 2 轮修复完毕。"
       },
       "reviewsUrl": "pelican-bicycle/pelican-bicycle.reviews.json",
       "runs": [
@@ -531,6 +543,22 @@ window.HOTBENCH_DATA = {
           "attempt": 2,
           "file": "pelican-bicycle/pelican-bicycle.space-bunny.workbuddy.2/pelican-bicycle.space-bunny.workbuddy.2.html",
           "tone": "red"
+        },
+        {
+          "id": "step-5.trae-cn.1",
+          "model": "step-5",
+          "harness": "trae-cn",
+          "attempt": 1,
+          "file": "pelican-bicycle/pelican-bicycle.step-5.trae-cn.1/pelican-bicycle.step-5.trae-cn.1.html",
+          "tone": "red"
+        },
+        {
+          "id": "step-5.trae-cn.2",
+          "model": "step-5",
+          "harness": "trae-cn",
+          "attempt": 2,
+          "file": "pelican-bicycle/pelican-bicycle.step-5.trae-cn.2/pelican-bicycle.step-5.trae-cn.2.html",
+          "tone": "green"
         },
         {
           "id": "step-5.workbuddy.1",

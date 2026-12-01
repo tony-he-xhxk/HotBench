@@ -5,7 +5,8 @@
    用法：
      node tools/snapshot.mjs snake/snake.deepseek-v41-flash.codex.1/snake.….html
      node tools/snapshot.mjs <html> [输出.png|.webp] [--webp] [--quality 85]
-                             [--width 1280] [--height 1000] [--budget 4000] [--profile <临时用户目录>]
+                             [--width 1280] [--height 1000] [--budget 4000]
+                             [--reduce-motion] [--profile <临时用户目录>]
 
    不传输出路径时，默认写成同目录下的同名 .png（加 --webp 则写成 .webp）。
    实测目录里存在同名 png/jpg/webp 时，网页就以这张截图代替实时预览，点击在新标签页打开 HTML。
@@ -50,6 +51,7 @@ function parseArgs(argv) {
     else if (key === '--budget') args.budget = Number(argv[i + 1]);
     else if (key === '--quality') args.quality = Number(argv[i + 1]);
     else if (key === '--webp') args.webp = true;
+    else if (key === '--reduce-motion') args.reduceMotion = true;
     else if (key === '--profile') args.profile = argv[i + 1];
     else args.rest.push(key);
   }
@@ -75,7 +77,7 @@ const args = parseArgs(process.argv.slice(2));
 const input = args.rest[0];
 
 if (!input) {
-  console.error('用法：node tools/snapshot.mjs <html 路径> [输出.png|.webp] [--webp] [--quality 85] [--width 1280] [--height 1000]');
+  console.error('用法：node tools/snapshot.mjs <html 路径> [输出.png|.webp] [--webp] [--quality 85] [--width 1280] [--height 1000] [--reduce-motion]');
   process.exit(1);
 }
 
@@ -109,6 +111,7 @@ const result = spawnSync(chrome, [
   '--disable-gpu',
   '--hide-scrollbars',
   '--no-sandbox',
+  ...(args.reduceMotion ? ['--force-prefers-reduced-motion'] : []),
   '--force-device-scale-factor=1',
   '--user-data-dir=' + profileDir,
   '--window-size=' + width + ',' + height,

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鹈鹕的海岸骑行</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #f8e8cf; }
+    body { min-height: 100svh; display: grid; place-items: center; overflow: hidden; font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif; }
+    .scene { position: relative; width: min(100vw, 160svh); aspect-ratio: 16 / 10; overflow: hidden; box-shadow: 0 24px 80px #5c493533; }
+    svg { display: block; width: 100%; height: 100%; }
+    .wheel-spin { transform-box: fill-box; transform-origin: center; animation: spin 1.25s linear infinite; }
+    .rider-bob { animation: bob 1.25s ease-in-out infinite; }
+    .scarf-tail { transform-origin: 738px 309px; animation: flutter .62s ease-in-out infinite alternate; }
+    .blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+    .cloud-a { animation: drift 32s linear infinite; }
+    .cloud-b { animation: drift 46s linear infinite; }
+    .road-dashes { animation: road 1.25s linear infinite; }
+    .sea-glint { animation: glint 3.2s ease-in-out infinite alternate; }
+    .grass { animation: sway 2.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+    .gull { animation: glide 9s ease-in-out infinite alternate; }
+    .title { animation: reveal 1.2s ease both; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(-.35deg); } }
+    @keyframes flutter { from { transform: rotate(-4deg); } to { transform: rotate(7deg); } }
+    @keyframes blink { 0%,45%,48%,100% { transform: scaleY(1); } 46.5% { transform: scaleY(.08); } }
+    @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-1440px); } }
+    @keyframes road { to { transform: translateX(-240px); } }
+    @keyframes glint { from { opacity: .25; } to { opacity: .8; } }
+    @keyframes sway { from { transform: skewX(-3deg); } to { transform: skewX(4deg); } }
+    @keyframes glide { from { transform: translate(-10px, 3px); } to { transform: translate(28px, -12px); } }
+    @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
+    .control { position: absolute; right: 22px; bottom: 20px; display: flex; align-items: center; gap: 9px; border: 1px solid #ffffff70; border-radius: 999px; padding: 9px 15px; color: #fffaf0; background: #263d3ecc; backdrop-filter: blur(8px); cursor: pointer; font: 600 13px/1 "Trebuchet MS", "Microsoft YaHei", sans-serif; letter-spacing: .08em; transition: background .2s, transform .2s; }
+    .control:hover { background: #172d2eeb; transform: translateY(-2px); }
+    .control:focus-visible { outline: 3px solid #ffc95c; outline-offset: 3px; }
+    .control svg { width: 13px; height: 13px; }
+    @media (max-width: 600px) { .control { right: 12px; bottom: 10px; padding: 7px 11px; font-size: 11px; } }
+  </style>
+</head>
+<body>
+  <main class="scene" id="scene" aria-label="一只鹈鹕骑着自行车沿海岸前进的二维动画">
+    <svg viewBox="0 0 1440 900" role="img" aria-labelledby="svgTitle svgDesc" xmlns="http://www.w3.org/2000/svg">
+      <title id="svgTitle">鹈鹕的海岸骑行</title>
+      <desc id="svgDesc">夕阳下的海岸公路上，一只戴红围巾的鹈鹕骑着绿色自行车，车轮转动，双脚循环踩踏，云朵和路面缓缓后退。</desc>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f8b795"/>
+          <stop offset=".48" stop-color="#ffd9ad"/>
+          <stop offset="1" stop-color="#fff0d3"/>
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7eb8b1"/>
+          <stop offset="1" stop-color="#a8ccc0"/>
+        </linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#40595a"/>
+          <stop offset="1" stop-color="#253e40"/>
+        </linearGradient>
+        <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fffdf4"/>
+          <stop offset=".58" stop-color="#f4efdf"/>
+          <stop offset="1" stop-color="#d8ded4"/>
+        </linearGradient>
+        <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f9f6e9"/>
+          <stop offset="1" stop-color="#cbd5cc"/>
+        </linearGradient>
+        <linearGradient id="pouch" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffc765"/>
+          <stop offset="1" stop-color="#ef8e4e"/>
+        </linearGradient>
+        <linearGradient id="beak" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffda7c"/>
+          <stop offset="1" stop-color="#f3a44d"/>
+        </linearGradient>
+        <radialGradient id="sunGlow">
+          <stop offset="0" stop-color="#fff5c9" stop-opacity=".8"/>
+          <stop offset="1" stop-color="#fff5c9" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+          <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#3c4840" flood-opacity=".18"/>
+        </filter>
+        <filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
+        <pattern id="grain" width="140" height="140" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="18" r="1" fill="#624b36" opacity=".09"/>
+          <circle cx="68" cy="42" r=".8" fill="#fff" opacity=".3"/>
+          <circle cx="112" cy="93" r="1.2" fill="#624b36" opacity=".07"/>
+          <circle cx="38" cy="122" r=".7" fill="#fff" opacity=".25"/>
+        </pattern>
+        <g id="spokes" stroke="#c8d4cc" stroke-width="3" opacity=".9">
+          <path d="M-116 0H116M0-116V116M-82-82L82 82M-82 82L82-82M-108-43L108 43M-108 43L108-43M-43-108L43 108M-43 108L43-108"/>
+          <circle r="106" fill="none" stroke-width="2"/>
+        </g>
+        <g id="grassTuft" fill="none" stroke-linecap="round">
+          <path d="M0 0Q-5-24-17-35M0 0Q1-30 7-45M0 0Q11-23 23-29" stroke="#506f51" stroke-width="5"/>
+          <path d="M0 0Q-1-19-9-27M0 0Q13-15 17-18" stroke="#78915c" stroke-width="3"/>
+        </g>
+        <g id="cloudLayerA" fill="#fff8e8">
+          <path d="M80 180c20-33 64-31 78-5 32-18 70 3 69 32H53c-3-18 10-29 27-27Z"/>
+          <path d="M560 115c12-23 45-25 57-6 28-10 53 7 51 28H535c-2-13 9-23 25-22Z" opacity=".65"/>
+        </g>
+        <g id="cloudLayerB" fill="#fff8e8">
+          <path d="M-120 285c23-31 62-28 76-2 35-17 69 4 69 32h-185c-2-17 16-32 40-30Z"/>
+          <path d="M840 105c16-25 51-24 63-2 26-12 55 4 55 27H817c-2-13 9-25 23-25Z"/>
+        </g>
+      </defs>
+
+      <!-- Sky and distant coast -->
+      <rect width="1440" height="900" fill="url(#sky)"/>
+      <circle cx="1160" cy="220" r="210" fill="url(#sunGlow)"/>
+      <circle cx="1160" cy="220" r="83" fill="#fff0b0" opacity=".94"/>
+      <g class="cloud-a" opacity=".72">
+        <use href="#cloudLayerA"/>
+        <use href="#cloudLayerA" x="1440"/>
+      </g>
+      <g class="cloud-b" opacity=".52">
+        <use href="#cloudLayerB"/>
+        <use href="#cloudLayerB" x="1440"/>
+      </g>
+      <g class="gull" fill="none" stroke="#766d60" stroke-width="4" stroke-linecap="round" opacity=".7">
+        <path d="M300 275q15-15 30 0 15-15 30 0"/>
+        <path d="M390 225q10-10 20 0 10-10 20 0"/>
+      </g>
+      <path d="M0 455Q115 405 235 448T480 443T730 448T1010 438T1440 452V590H0Z" fill="#8ea89b" opacity=".7"/>
+      <path d="M0 488Q180 453 350 486T700 480T1040 487T1440 474V620H0Z" fill="url(#sea)"/>
+      <g class="sea-glint" fill="none" stroke="#e7ead0" stroke-width="5" stroke-linecap="round">
+        <path d="M105 521h105m45 26h150m430-34h110m130 41h170m80-29h110"/>
+        <path d="M40 563h150m250-19h80m320 22h140" opacity=".6"/>
+      </g>
+      <path d="M0 590Q220 574 430 593T850 589T1440 590V670H0Z" fill="#d8c28a"/>
+      <path d="M0 614Q250 596 500 614T1000 610T1440 613V672H0Z" fill="#a8ae72"/>
+
+      <!-- Moving roadside details -->
+      <g opacity=".9">
+        <g class="grass" transform="translate(80 647)"><use href="#grassTuft"/></g>
+        <g class="grass" transform="translate(1260 646) scale(1.2)"><use href="#grassTuft"/></g>
+        <g class="grass" transform="translate(1420 646)"><use href="#grassTuft"/></g>
+        <g transform="translate(220 640)" stroke="#6c7c54" stroke-width="4" stroke-linecap="round">
+          <path d="M0 0v-24m0 12-10-8m10 3 9-9"/><circle cy="-29" r="6" fill="#f5d677" stroke="none"/>
+        </g>
+        <g transform="translate(1120 643)" stroke="#6c7c54" stroke-width="4" stroke-linecap="round">
+          <path d="M0 0v-22m0 11 9-8"/><circle cy="-27" r="5" fill="#fff1c4" stroke="none"/>
+        </g>
+      </g>
+
+      <!-- Road -->
+      <path d="M0 659Q360 643 720 657T1440 654V900H0Z" fill="url(#road)"/>
+      <path d="M0 665Q360 649 720 663T1440 660" fill="none" stroke="#f7e4b5" stroke-width="7" opacity=".85"/>
+      <g class="road-dashes" stroke="#e8d6a4" stroke-width="9" stroke-linecap="round" opacity=".72">
+        <path d="M-200 815h110M40 815h110M280 815h110M520 815h110M760 815h110M1000 815h110M1240 815h110M1480 815h110"/>
+      </g>
+      <ellipse cx="717" cy="759" rx="343" ry="24" fill="#162f31" opacity=".3" filter="url(#blur)"/>
+
+      <!-- Bicycle wheels -->
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(490 620)">
+          <circle r="132" fill="#f8eccb" fill-opacity=".08" stroke="#203638" stroke-width="19"/>
+          <circle r="120" fill="none" stroke="#e9dfc3" stroke-width="5"/>
+          <g class="wheel-spin"><use href="#spokes"/></g>
+          <circle r="15" fill="#d4a958" stroke="#31494a" stroke-width="6"/>
+        </g>
+        <g transform="translate(930 620)">
+          <circle r="132" fill="#f8eccb" fill-opacity=".08" stroke="#203638" stroke-width="19"/>
+          <circle r="120" fill="none" stroke="#e9dfc3" stroke-width="5"/>
+          <g class="wheel-spin"><use href="#spokes"/></g>
+          <circle r="15" fill="#d4a958" stroke="#31494a" stroke-width="6"/>
+        </g>
+
+        <!-- Rear leg, behind frame -->
+        <path id="backLeg" d="M690 475 Q650 535 683 594" fill="none" stroke="#d98a42" stroke-width="17"/>
+        <path id="backFoot" d="M665 602h35" fill="none" stroke="#e5a04d" stroke-width="12"/>
+
+        <!-- Frame -->
+        <g fill="none">
+          <path d="M490 620 640 444 710 620 490 620M640 444 842 455 710 620M842 455 930 620" stroke="#204b49" stroke-width="17"/>
+          <path d="M490 620 640 444 710 620 490 620M640 444 842 455 710 620M842 455 930 620" stroke="#4f9a83" stroke-width="10"/>
+          <path d="M640 444 626 405" stroke="#d7d5bd" stroke-width="11"/>
+          <path d="M842 455 826 394 880 382" stroke="#d7d5bd" stroke-width="11"/>
+          <path d="M873 378h35" stroke="#263d3e" stroke-width="15"/>
+          <path d="M880 378c22-3 30 8 27 24" stroke="#263d3e" stroke-width="8"/>
+          <path d="M490 620 710 620" stroke="#d6ad5b" stroke-width="5" opacity=".8"/>
+        </g>
+        <path d="M596 400q34-14 70 0l-7 16h-57Z" fill="#503c32"/>
+        <path d="M604 399q30-8 55 0" fill="none" stroke="#8c6850" stroke-width="5"/>
+        <circle cx="710" cy="620" r="37" fill="#d9bd79" stroke="#31494a" stroke-width="7"/>
+        <circle cx="710" cy="620" r="24" fill="none" stroke="#94733d" stroke-width="3" stroke-dasharray="3 6"/>
+        <g id="crank" stroke="#31494a" stroke-width="8" stroke-linecap="round">
+          <path d="M710 620v-43"/>
+          <path d="M710 620v43" opacity=".45"/>
+        </g>
+
+        <!-- Pelican -->
+        <g class="rider-bob" filter="url(#softShadow)">
+          <!-- Tail -->
+          <path d="M583 409q-79-23-115 11 54 5 91 37-48-3-71 17 67 13 120-14Z" fill="#e6e6d7" stroke="#536661" stroke-width="4"/>
+          <!-- Body -->
+          <path d="M571 403c5-72 65-119 132-107 53 9 86 52 76 100-11 55-70 94-132 81-48-10-82-35-76-74Z" fill="url(#feather)" stroke="#536661" stroke-width="5"/>
+          <!-- Far wing -->
+          <path d="M707 365q62 12 91 49-36 29-82 9" fill="#dce1d3" stroke="#536661" stroke-width="4"/>
+          <!-- Neck -->
+          <path d="M741 401c20-45 19-94 5-133-10-29 2-67 38-79 35-12 72 7 75 41 3 30-22 51-44 44-14-4-20-16-18-28-1 20-10 37-29 49-27 18-33 53-31 87Z" fill="url(#feather)" stroke="#536661" stroke-width="5"/>
+          <!-- Head -->
+          <path d="M785 191c31-23 81-10 91 20 9 27-9 55-38 60-31 6-60-11-64-38-2-17 2-31 11-42Z" fill="#fffdf2" stroke="#536661" stroke-width="5"/>
+          <!-- Crest -->
+          <path d="M795 190q-12-28 5-37 0 19 14 26-2-23 14-26-6 17 2 28" fill="#f7f1df" stroke="#536661" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Pouch -->
+          <path d="M850 229 1068 247q-28 87-112 90-69 2-106-65Z" fill="url(#pouch)" stroke="#9b603b" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M876 271q75 40 151 3" fill="none" stroke="#d87942" stroke-width="3" opacity=".55"/>
+          <!-- Beak -->
+          <path d="M844 213q101-1 224 34-105 20-224 10-24-18 0-44Z" fill="url(#beak)" stroke="#9b603b" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M859 230q93 1 188 18" fill="none" stroke="#bd753c" stroke-width="3"/>
+          <path d="M1068 247q13 0 12 8l-15 5" fill="#e28a3f"/>
+          <!-- Eye -->
+          <g class="blink">
+            <circle cx="829" cy="211" r="13" fill="#f2c76b"/>
+            <circle cx="831" cy="211" r="7" fill="#243b3b"/>
+            <circle cx="834" cy="208" r="2.5" fill="#fff"/>
+          </g>
+          <path d="M810 190q15-9 29-2" fill="none" stroke="#536661" stroke-width="4" stroke-linecap="round"/>
+          <!-- Scarf collar -->
+          <path d="M756 298q36 18 72-6l7 23q-40 28-80 5Z" fill="#d9503f" stroke="#833e35" stroke-width="4"/>
+          <g class="scarf-tail">
+            <path d="M758 310q-47 8-90-13l-20 22q53 29 111 13Z" fill="#e35c47" stroke="#833e35" stroke-width="4"/>
+            <path d="M755 316q-42 20-78 17l-6 20q47 7 91-16Z" fill="#bf4438" stroke="#833e35" stroke-width="3"/>
+          </g>
+          <!-- Near wing reaching handlebar -->
+          <path d="M637 348c39-30 96-20 128 12 27 27 57 22 87 11-3 28-32 43-65 40-33-3-48-24-76-27-23-3-42 5-57 17-17-16-25-36-17-53Z" fill="url(#wing)" stroke="#536661" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M660 373q30 31 68 28m-57-11q22 22 46 21m-33-9q13 13 28 14" fill="none" stroke="#aab9ae" stroke-width="4" stroke-linecap="round"/>
+          <!-- Wingtip gripping bar -->
+          <path d="M849 371q18-9 31 2l4 13q-16 8-31-2Z" fill="#eef0e3" stroke="#536661" stroke-width="4"/>
+        </g>
+
+        <!-- Front leg, above frame -->
+        <path id="frontLeg" d="M711 478 Q765 530 738 590" fill="none" stroke="#efaa54" stroke-width="19" stroke-linecap="round"/>
+        <path id="frontFoot" d="M722 603h39" fill="none" stroke="#f3b45f" stroke-width="13" stroke-linecap="round"/>
+        <g id="frontPedal"><path d="M-20 0h40" stroke="#253b3c" stroke-width="9" stroke-linecap="round"/></g>
+        <g id="backPedal"><path d="M-20 0h40" stroke="#253b3c" stroke-width="8" stroke-linecap="round"/></g>
+      </g>
+
+      <!-- Foreground accents -->
+      <g class="grass" transform="translate(-8 884) scale(1.8)"><use href="#grassTuft"/></g>
+      <g class="grass" transform="translate(1370 890) scale(2.1)"><use href="#grassTuft"/></g>
+      <rect width="1440" height="900" fill="url(#grain)" pointer-events="none"/>
+      <g class="title" fill="#314d49">
+        <text x="65" y="86" font-family="Georgia, serif" font-size="22" letter-spacing="7">COASTAL CRUISE</text>
+        <path d="M66 106h72" stroke="#d76c4f" stroke-width="4" stroke-linecap="round"/>
+        <text x="65" y="137" font-family="Microsoft YaHei, sans-serif" font-size="14" letter-spacing="4" opacity=".7">鹈鹕的海岸骑行</text>
+      </g>
+    </svg>
+    <button class="control" id="toggle" type="button" aria-label="暂停动画" aria-pressed="false">
+      <svg id="toggleIcon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" fill="currentColor"/></svg>
+      <span id="toggleText">暂停</span>
+    </button>
+  </main>
+
+  <script>
+    (() => {
+      const scene = document.getElementById('scene');
+      const toggle = document.getElementById('toggle');
+      const icon = document.getElementById('toggleIcon');
+      const text = document.getElementById('toggleText');
+      const frontLeg = document.getElementById('frontLeg');
+      const backLeg = document.getElementById('backLeg');
+      const frontFoot = document.getElementById('frontFoot');
+      const backFoot = document.getElementById('backFoot');
+      const frontPedal = document.getElementById('frontPedal');
+      const backPedal = document.getElementById('backPedal');
+      const crank = document.getElementById('crank');
+      const cx = 710, cy = 620, radius = 43;
+      const period = 1250;
+      let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let elapsed = 0;
+      let previous = performance.now();
+
+      function knee(hip, foot, upper, lower, bend) {
+        const dx = foot.x - hip.x, dy = foot.y - hip.y;
+        const distance = Math.min(Math.hypot(dx, dy), upper + lower - .01);
+        const angle = Math.atan2(dy, dx);
+        const cosine = Math.max(-1, Math.min(1, (upper * upper + distance * distance - lower * lower) / (2 * upper * distance)));
+        const jointAngle = angle + Math.acos(cosine) * bend;
+        return { x: hip.x + Math.cos(jointAngle) * upper, y: hip.y + Math.sin(jointAngle) * upper };
+      }
+
+      function drawLeg(path, footPath, hip, pedal, bend, footDirection) {
+        const joint = knee(hip, pedal, 89, 91, bend);
+        path.setAttribute('d', `M${hip.x} ${hip.y} Q${joint.x - 5} ${joint.y + 5} ${pedal.x} ${pedal.y - 7}`);
+        const fx = pedal.x + footDirection * 13;
+        footPath.setAttribute('d', `M${pedal.x - 8} ${pedal.y + 2} Q${fx} ${pedal.y - 4} ${fx + footDirection * 20} ${pedal.y + 3}`);
+      }
+
+      function render(now) {
+        const delta = now - previous;
+        previous = now;
+        if (!paused) elapsed += delta;
+        const angle = elapsed / period * Math.PI * 2 - Math.PI / 2;
+        const bob = Math.sin(angle * 2) * 5;
+        const front = { x: cx + Math.cos(angle) * radius, y: cy + Math.sin(angle) * radius };
+        const back = { x: cx - Math.cos(angle) * radius, y: cy - Math.sin(angle) * radius };
+        drawLeg(frontLeg, frontFoot, { x: 704, y: 474 + bob }, front, 1, 1);
+        drawLeg(backLeg, backFoot, { x: 680, y: 470 + bob }, back, 1, 1);
+        frontPedal.setAttribute('transform', `translate(${front.x} ${front.y})`);
+        backPedal.setAttribute('transform', `translate(${back.x} ${back.y})`);
+        crank.setAttribute('transform', `rotate(${angle * 180 / Math.PI + 90} ${cx} ${cy})`);
+        requestAnimationFrame(render);
+      }
+
+      function updateButton() {
+        scene.classList.toggle('paused', paused);
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.setAttribute('aria-label', paused ? '播放动画' : '暂停动画');
+        text.textContent = paused ? '播放' : '暂停';
+        icon.innerHTML = paused
+          ? '<path d="M5 2.5 13 8l-8 5.5z" fill="currentColor"/>'
+          : '<path d="M4 3h3v10H4zm5 0h3v10H9z" fill="currentColor"/>';
+      }
+
+      toggle.addEventListener('click', () => { paused = !paused; updateButton(); });
+      document.addEventListener('keydown', event => {
+        if (event.code === 'Space' && event.target === document.body) {
+          event.preventDefault();
+          paused = !paused;
+          updateButton();
+        }
+      });
+      updateButton();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

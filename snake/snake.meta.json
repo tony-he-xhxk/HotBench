@@ -22,7 +22,8 @@
     "MiniMax-M3.1-Flash.workbuddy",
     "MiniMax-M3.1-Flash.trae-cn",
     "Hy4.workbuddy",
-    "step-5.workbuddy"
+    "step-5.workbuddy",
+    "step-5.trae-cn"
   ],
   "lights": {
     "deepseek-v41-flash.codex.1": "green",
@@ -43,6 +44,7 @@
     "DeepSeek-V4.1-Flash-1017.trae-cn.1": "green",
     "DeepSeek-V4.1-Flash-1017.deepseek-harness.1": "green",
     "Hy4.workbuddy.1": "green",
-    "step-5.workbuddy.1": "green"
+    "step-5.workbuddy.1": "green",
+    "step-5.trae-cn.1": "green"
   }
 }
