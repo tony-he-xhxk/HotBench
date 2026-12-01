@@ -36,6 +36,8 @@
     "MiniMax-M3.1-Flash.trae-cn.2": "green",
     "DeepSeek-V4.1-Flash-1017.trae-cn.1": "green",
     "DeepSeek-V4.1-Flash-1017.deepseek-harness.1":"red",
-    "DeepSeek-V4.1-Flash-1017.deepseek-harness.2":"green"
+    "DeepSeek-V4.1-Flash-1017.deepseek-harness.2":"green",
+    "step-5.workbuddy.1":"red",
+    "step-5.workbuddy.2":"red"
   }
 }
