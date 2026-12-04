@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>熊猫外卖骑手</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    background: #f2f5f7; color: #24313a;
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  }
+  .stage {
+    width: min(1200px, 100%); background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 8px 28px rgba(20, 40, 60, .12);
+  }
+  svg { display: block; width: 100%; height: auto; }
+
+  .sign  { font-size: 26px; font-weight: 700; fill: #fff; text-anchor: middle; }
+  .plate { font-size: 14px; font-weight: 700; fill: #fff; text-anchor: middle; }
+  .boxText { font-size: 20px; font-weight: 800; fill: #8a4b00; text-anchor: middle; }
+  .bannerText { font-size: 38px; font-weight: 800; fill: #fff; text-anchor: middle; }
+
+  /* ============ 动画：全部为有限次数，播放一次后停在终态 ============ */
+
+  /* 镜头右移：行驶 → 等红灯(停) → 继续行驶 → 楼下停车 */
+  @keyframes scroll {
+    0%      { transform: translateX(0);       animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+    30.77%  { transform: translateX(-1520px); animation-timing-function: linear; }
+    40.77%  { transform: translateX(-1520px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+    100%    { transform: translateX(-4740px); }
+  }
+  /* 远景视差 */
+  @keyframes scrollFar {
+    0%      { transform: translateX(0);       animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+    30.77%  { transform: translateX(-426px);  animation-timing-function: linear; }
+    40.77%  { transform: translateX(-426px);  animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+    100%    { transform: translateX(-1327px); }
+  }
+  /* 车轮：转角与位移严格成比例 */
+  @keyframes spin {
+    0%      { transform: rotate(0deg);        animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+    30.77%  { transform: rotate(3629deg);     animation-timing-function: linear; }
+    40.77%  { transform: rotate(3629deg);     animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+    100%    { transform: rotate(11316deg); }
+  }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-90px); } }
+
+  /* 等红灯时抬头看信号灯 */
+  @keyframes look {
+    0%, 28%     { transform: rotate(0deg); }
+    31%, 39.5%  { transform: rotate(-10deg); }
+    42%, 100%   { transform: rotate(0deg); }
+  }
+  /* 信号灯：红 → 黄 → 绿 */
+  @keyframes redOff    { 0% { opacity: 1; }   36.92% { opacity: .18; } 100% { opacity: .18; } }
+  @keyframes yellowOn  { 0% { opacity: .18; } 36.92% { opacity: 1; }   40% { opacity: .18; } 100% { opacity: .18; } }
+  @keyframes greenOn   { 0% { opacity: .18; } 40% { opacity: 1; } 100% { opacity: 1; } }
+
+  /* 行人过斑马线 */
+  @keyframes walkDown { from { transform: translateY(0); } to { transform: translateY(210px); } }
+  @keyframes swingA { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+  @keyframes swingB { 0%, 100% { transform: rotate(22deg); } 50% { transform: rotate(-22deg); } }
+
+  /* 送达：抬手 + 文字弹出 */
+  @keyframes armUp   { from { transform: rotate(0deg); }   to { transform: rotate(-62deg); } }
+  @keyframes armWave { 0%, 100% { transform: rotate(-62deg); } 50% { transform: rotate(-36deg); } }
+  @keyframes popIn {
+    0%   { transform: scale(.4); opacity: 0; }
+    60%  { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .banner { opacity: 0; }
+  .l-yellow, .l-green { opacity: .18; }
+
+  .play .world  { animation: scroll 26s both; }
+  .play .far    { animation: scrollFar 26s both; }
+  .play .spin   { animation: spin 26s both; }
+  .play .bob    { animation: bob .5s ease-in-out 0s 16, bob .5s ease-in-out 10.6s 29 forwards; }
+  .play .cloud  { animation: drift 26s linear both; }
+  .play .head   { animation: look 26s ease-in-out both; }
+  .play .l-red    { animation: redOff 26s step-end both; }
+  .play .l-yellow { animation: yellowOn 26s step-end both; }
+  .play .l-green  { animation: greenOn 26s step-end both; }
+  .play .walker { animation: walkDown 3.2s linear 8s both; }
+  .play .legA   { animation: swingA .5s ease-in-out 8s 7 both; }
+  .play .legB   { animation: swingB .5s ease-in-out 8s 7 both; }
+  .play .arm    { animation: armUp .5s ease-out 26.1s both, armWave .45s ease-in-out 26.6s 4 forwards; }
+  .play .banner { animation: popIn .7s cubic-bezier(.2, .9, .3, 1.2) 26.3s both; }
+
+  /* ============ 按钮 ============ */
+  .bar { display: flex; align-items: center; gap: 14px; }
+  button {
+    font: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #1f6fb2;
+    border: 0; border-radius: 999px; padding: 10px 22px; cursor: pointer;
+    transition: background .15s, transform .1s;
+  }
+  button:hover { background: #185a94; }
+  button:active { transform: translateY(1px); }
+  .hint { font-size: 13px; color: #6b7a85; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+<svg id="scene" class="play" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="熊猫戴头盔骑电动车送外卖，沿街经过多家店铺，最后停在居民楼下">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe3f7"/>
+      <stop offset="1" stop-color="#eef8fc"/>
+    </linearGradient>
+
+    <!-- 人行道地砖 -->
+    <pattern id="tiles" width="64" height="42" patternUnits="userSpaceOnUse">
+      <rect width="64" height="42" fill="#e7e3db"/>
+      <path d="M0 0H64M0 0V42" stroke="#d5d0c6" stroke-width="2"/>
+    </pattern>
+    <!-- 斑马线 -->
+    <pattern id="zebra" x="1980" y="478" width="200" height="18" patternUnits="userSpaceOnUse">
+      <rect width="200" height="9" fill="#f4f4f4"/>
+    </pattern>
+    <!-- 居民楼窗格 -->
+    <pattern id="winGrid" x="57" y="146" width="108" height="42" patternUnits="userSpaceOnUse">
+      <rect width="52" height="28" fill="#bfe0ee" stroke="#a08b6f" stroke-width="2"/>
+      <line x1="26" y1="0" x2="26" y2="28" stroke="#a08b6f" stroke-width="2"/>
+      <rect x="-4" y="28" width="60" height="6" fill="#cdb99c"/>
+    </pattern>
+
+    <!-- 各家店铺的遮阳棚条纹 -->
+    <pattern id="awnR" width="26" height="28" patternUnits="userSpaceOnUse"><rect width="26" height="28" fill="#fff"/><rect width="13" height="28" fill="#d94f3d"/></pattern>
+    <pattern id="awnG" width="26" height="28" patternUnits="userSpaceOnUse"><rect width="26" height="28" fill="#fff"/><rect width="13" height="28" fill="#3d9970"/></pattern>
+    <pattern id="awnP" width="26" height="28" patternUnits="userSpaceOnUse"><rect width="26" height="28" fill="#fff"/><rect width="13" height="28" fill="#e8799c"/></pattern>
+    <pattern id="awnT" width="26" height="28" patternUnits="userSpaceOnUse"><rect width="26" height="28" fill="#fff"/><rect width="13" height="28" fill="#2b8a9c"/></pattern>
+    <pattern id="awnO" width="26" height="28" patternUnits="userSpaceOnUse"><rect width="26" height="28" fill="#fff"/><rect width="13" height="28" fill="#e8913a"/></pattern>
+    <pattern id="awnY" width="26" height="28" patternUnits="userSpaceOnUse"><rect width="26" height="28" fill="#fff"/><rect width="13" height="28" fill="#d9a441"/></pattern>
+    <pattern id="awnV" width="26" height="28" patternUnits="userSpaceOnUse"><rect width="26" height="28" fill="#fff"/><rect width="13" height="28" fill="#8e5ea2"/></pattern>
+    <pattern id="awnB" width="26" height="28" patternUnits="userSpaceOnUse"><rect width="26" height="28" fill="#fff"/><rect width="13" height="28" fill="#3f6fb5"/></pattern>
+
+    <!-- 远景楼群（一段 1300px，铺两遍） -->
+    <g id="farBlock">
+      <rect x="0"    y="170" width="150" height="260" fill="#d3e0ea"/>
+      <rect x="160"  y="120" width="120" height="310" fill="#c9d8e4"/>
+      <rect x="290"  y="190" width="170" height="240" fill="#dbe6ee"/>
+      <rect x="470"  y="140" width="130" height="290" fill="#cddbe6"/>
+      <rect x="610"  y="200" width="160" height="230" fill="#d6e2eb"/>
+      <rect x="780"  y="110" width="140" height="320" fill="#c6d6e2"/>
+      <rect x="930"  y="180" width="150" height="250" fill="#d9e4ec"/>
+      <rect x="1090" y="150" width="120" height="280" fill="#cfdce7"/>
+      <rect x="1220" y="195" width="80"  height="235" fill="#dbe6ee"/>
+    </g>
+
+    <!-- 行道树 -->
+    <g id="tree">
+      <rect x="-7" y="352" width="14" height="100" rx="4" fill="#8a6a4b"/>
+      <circle cx="0"   cy="316" r="42" fill="#4f9d5d"/>
+      <circle cx="-28" cy="340" r="30" fill="#5cae69"/>
+      <circle cx="28"  cy="340" r="30" fill="#5cae69"/>
+      <circle cx="-12" cy="298" r="22" fill="#6bbd77"/>
+    </g>
+    <!-- 路灯 -->
+    <g id="lamp">
+      <rect x="-4" y="240" width="8" height="212" fill="#7b838c"/>
+      <path d="M0 244 Q0 222 26 222" stroke="#7b838c" stroke-width="7" fill="none"/>
+      <rect x="20" y="218" width="26" height="10" rx="4" fill="#59616a"/>
+      <ellipse cx="33" cy="233" rx="9" ry="4" fill="#fff3b0"/>
+    </g>
+    <!-- 车轮 -->
+    <g id="wheel">
+      <circle r="24" fill="#2a2c31"/>
+      <circle r="15" fill="#e4e7ea"/>
+      <path d="M-15 0H15M0 -15V15M-10.6 -10.6L10.6 10.6M-10.6 10.6L10.6 -10.6" stroke="#9aa1a8" stroke-width="2.5"/>
+      <circle r="4.5" fill="#6b727a"/>
+    </g>
+  </defs>
+
+  <!-- ================= 天空 ================= -->
+  <rect width="1200" height="620" fill="url(#sky)"/>
+  <circle cx="1060" cy="86" r="40" fill="#ffe08a"/>
+  <circle cx="1060" cy="86" r="56" fill="#ffe08a" opacity=".28"/>
+  <g class="cloud">
+    <g fill="#fff" opacity=".92">
+      <ellipse cx="210" cy="80" rx="52" ry="20"/><ellipse cx="248" cy="66" rx="36" ry="20"/><ellipse cx="176" cy="70" rx="28" ry="16"/>
+      <ellipse cx="640" cy="56" rx="46" ry="17"/><ellipse cx="676" cy="46" rx="30" ry="16"/>
+      <ellipse cx="1240" cy="120" rx="50" ry="18"/><ellipse cx="1276" cy="108" rx="32" ry="17"/>
+    </g>
+  </g>
+
+  <!-- ================= 远景（视差层） ================= -->
+  <g class="far">
+    <use href="#farBlock" x="0"/>
+    <use href="#farBlock" x="1300"/>
+  </g>
+
+  <!-- ================= 街道（世界坐标 0 ~ 6000） ================= -->
+  <g class="world">
+    <rect x="0" y="430" width="6000" height="42" fill="url(#tiles)"/>
+    <rect x="0" y="466" width="6000" height="6" fill="#c6c1b7"/>
+    <rect x="0" y="472" width="6000" height="148" fill="#7b808c"/>
+    <line x1="0" y1="540" x2="6000" y2="540" stroke="#f2f2f2" stroke-width="5" stroke-dasharray="46 34"/>
+    <!-- 停止线 + 斑马线 -->
+    <rect x="1920" y="546" width="10" height="72" fill="#f4f4f4"/>
+    <rect x="1980" y="478" width="200" height="142" fill="url(#zebra)"/>
+
+    <!-- 1 老王牛肉面 -->
+    <g transform="translate(120,0)">
+      <rect x="0" y="240" width="300" height="190" fill="#f6e7cf"/>
+      <rect x="18" y="198" width="264" height="44" rx="8" fill="#c0392b"/>
+      <text x="150" y="230" class="sign">老王牛肉面</text>
+      <rect x="-8" y="246" width="316" height="28" rx="5" fill="url(#awnR)"/>
+      <rect x="24" y="292" width="152" height="100" rx="4" fill="#d5eef7" stroke="#8fa3ae" stroke-width="3"/>
+      <path d="M56 352H144A44 34 0 0 1 56 352Z" fill="#fff" stroke="#c0392b" stroke-width="3"/>
+      <path d="M70 340q8 -10 16 0t16 0t16 0" fill="none" stroke="#e8b84b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M84 322q6 -10 0 -20M104 322q6 -10 0 -20M124 322q6 -10 0 -20" fill="none" stroke="#c9d6dd" stroke-width="3" stroke-linecap="round"/>
+      <rect x="200" y="292" width="76" height="138" fill="#7b4a2d"/>
+      <rect x="208" y="300" width="60" height="62" fill="#d5eef7"/>
+      <circle cx="264" cy="378" r="3.5" fill="#f1d27a"/>
+    </g>
+
+    <!-- 2 鲜果便利店 -->
+    <g transform="translate(480,0)">
+      <rect x="0" y="240" width="300" height="190" fill="#eef6ea"/>
+      <rect x="18" y="198" width="264" height="44" rx="8" fill="#2e8b57"/>
+      <text x="150" y="230" class="sign">鲜果便利店</text>
+      <rect x="-8" y="246" width="316" height="28" rx="5" fill="url(#awnG)"/>
+      <rect x="24" y="292" width="152" height="100" rx="4" fill="#d5eef7" stroke="#8fa3ae" stroke-width="3"/>
+      <circle cx="64"  cy="352" r="18" fill="#e8534a"/>
+      <circle cx="104" cy="356" r="16" fill="#f2a03d"/>
+      <circle cx="142" cy="352" r="18" fill="#8ecb5a"/>
+      <path d="M64 334q4 -8 10 -8M104 340q4 -8 10 -8M142 334q4 -8 10 -8" fill="none" stroke="#3f7d3a" stroke-width="3" stroke-linecap="round"/>
+      <rect x="44" y="372" width="120" height="8" rx="3" fill="#b98454"/>
+      <rect x="200" y="292" width="76" height="138" fill="#3f6b4f"/>
+      <rect x="208" y="300" width="60" height="62" fill="#d5eef7"/>
+      <circle cx="264" cy="378" r="3.5" fill="#f1d27a"/>
+    </g>
+
+    <!-- 3 熊猫奶茶 -->
+    <g transform="translate(840,0)">
+      <rect x="0" y="240" width="300" height="190" fill="#fdf1f5"/>
+      <rect x="18" y="198" width="264" height="44" rx="8" fill="#e8799c"/>
+      <text x="150" y="230" class="sign">熊猫奶茶</text>
+      <rect x="-8" y="246" width="316" height="28" rx="5" fill="url(#awnP)"/>
+      <rect x="24" y="292" width="152" height="100" rx="4" fill="#d5eef7" stroke="#8fa3ae" stroke-width="3"/>
+      <path d="M78 318H126L120 384H84Z" fill="#fff" stroke="#e8799c" stroke-width="3"/>
+      <rect x="74" y="310" width="56" height="10" rx="4" fill="#e8799c"/>
+      <path d="M108 310L118 296" stroke="#8a5a44" stroke-width="4" stroke-linecap="round"/>
+      <rect x="86" y="334" width="32" height="22" rx="4" fill="#f8c8d6"/>
+      <circle cx="92"  cy="374" r="4" fill="#4a3428"/>
+      <circle cx="104" cy="376" r="4" fill="#4a3428"/>
+      <circle cx="114" cy="372" r="4" fill="#4a3428"/>
+      <rect x="200" y="292" width="76" height="138" fill="#a85a72"/>
+      <rect x="208" y="300" width="60" height="62" fill="#d5eef7"/>
+      <circle cx="264" cy="378" r="3.5" fill="#f1d27a"/>
+    </g>
+
+    <!-- 4 益民大药房 -->
+    <g transform="translate(1208,0)">
+      <rect x="0" y="240" width="300" height="190" fill="#f1f7f4"/>
+      <rect x="18" y="198" width="264" height="44" rx="8" fill="#1a7f5a"/>
+      <text x="150" y="230" class="sign">益民大药房</text>
+      <rect x="-8" y="246" width="316" height="28" rx="5" fill="url(#awnT)"/>
+      <rect x="24" y="292" width="152" height="100" rx="4" fill="#d5eef7" stroke="#8fa3ae" stroke-width="3"/>
+      <rect x="88" y="306" width="24" height="72" rx="4" fill="#1a9c6b"/>
+      <rect x="64" y="330" width="72" height="24" rx="4" fill="#1a9c6b"/>
+      <rect x="200" y="292" width="76" height="138" fill="#2c5e4a"/>
+      <rect x="208" y="300" width="60" height="62" fill="#d5eef7"/>
+      <circle cx="264" cy="378" r="3.5" fill="#f1d27a"/>
+    </g>
+
+    <use href="#tree" x="60"/>
+    <use href="#tree" x="1590"/>
+    <use href="#lamp" x="1700"/>
+
+    <!-- 信号灯 -->
+    <g transform="translate(2260,0)">
+      <rect x="-4" y="252" width="8" height="200" fill="#6b727a"/>
+      <rect x="-18" y="238" width="36" height="86" rx="8" fill="#2a2c31"/>
+      <circle class="l-red"    cx="0" cy="256" r="10" fill="#ff4d4d"/>
+      <circle class="l-yellow" cx="0" cy="281" r="10" fill="#ffc93c"/>
+      <circle class="l-green"  cx="0" cy="306" r="10" fill="#3ddc84"/>
+    </g>
+    <use href="#tree" x="2340"/>
+
+    <!-- 5 老李修车 -->
+    <g transform="translate(2400,0)">
+      <rect x="0" y="240" width="300" height="190" fill="#f7ecdc"/>
+      <rect x="18" y="198" width="264" height="44" rx="8" fill="#e8913a"/>
+      <text x="150" y="230" class="sign">老李修车</text>
+      <rect x="-8" y="246" width="316" height="28" rx="5" fill="url(#awnO)"/>
+      <rect x="24" y="292" width="152" height="100" rx="4" fill="#d5eef7" stroke="#8fa3ae" stroke-width="3"/>
+      <circle cx="78" cy="342" r="26" fill="none" stroke="#3a3a3a" stroke-width="7"/>
+      <circle cx="78" cy="342" r="8"  fill="#3a3a3a"/>
+      <path d="M78 316V368M52 342H104" stroke="#3a3a3a" stroke-width="3"/>
+      <path d="M126 374L146 332" stroke="#6b7780" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="150" cy="322" r="10" fill="none" stroke="#6b7780" stroke-width="6"/>
+      <rect x="200" y="292" width="76" height="138" fill="#8a5a2b"/>
+      <rect x="208" y="300" width="60" height="62" fill="#d5eef7"/>
+      <circle cx="264" cy="378" r="3.5" fill="#f1d27a"/>
+    </g>
+
+    <!-- 6 麦香包子铺 -->
+    <g transform="translate(2760,0)">
+      <rect x="0" y="240" width="300" height="190" fill="#fcf4e2"/>
+      <rect x="18" y="198" width="264" height="44" rx="8" fill="#d9a441"/>
+      <text x="150" y="230" class="sign">麦香包子铺</text>
+      <rect x="-8" y="246" width="316" height="28" rx="5" fill="url(#awnY)"/>
+      <rect x="24" y="292" width="152" height="100" rx="4" fill="#d5eef7" stroke="#8fa3ae" stroke-width="3"/>
+      <rect x="58" y="342" width="84" height="40" rx="6" fill="#c99a5b"/>
+      <rect x="54" y="334" width="92" height="10" rx="4" fill="#b07f45"/>
+      <circle cx="76"  cy="326" r="13" fill="#fff"/>
+      <circle cx="100" cy="322" r="13" fill="#fff"/>
+      <circle cx="124" cy="326" r="13" fill="#fff"/>
+      <path d="M84 302q6 -8 0 -14M116 302q6 -8 0 -14" fill="none" stroke="#cfd8de" stroke-width="3" stroke-linecap="round"/>
+      <rect x="200" y="292" width="76" height="138" fill="#8a6a2b"/>
+      <rect x="208" y="300" width="60" height="62" fill="#d5eef7"/>
+      <circle cx="264" cy="378" r="3.5" fill="#f1d27a"/>
+    </g>
+
+    <!-- 7 一朵花店 -->
+    <g transform="translate(3120,0)">
+      <rect x="0" y="240" width="300" height="190" fill="#f7f0f9"/>
+      <rect x="18" y="198" width="264" height="44" rx="8" fill="#8e5ea2"/>
+      <text x="150" y="230" class="sign">一朵花店</text>
+      <rect x="-8" y="246" width="316" height="28" rx="5" fill="url(#awnV)"/>
+      <rect x="24" y="292" width="152" height="100" rx="4" fill="#d5eef7" stroke="#8fa3ae" stroke-width="3"/>
+      <path d="M70 384V340M100 384V330M130 384V340" stroke="#4f9d5d" stroke-width="4"/>
+      <circle cx="70"  cy="332" r="13" fill="#ff8fa3"/><circle cx="70"  cy="332" r="5" fill="#ffe08a"/>
+      <circle cx="100" cy="322" r="14" fill="#ffd166"/><circle cx="100" cy="322" r="5" fill="#e07a3a"/>
+      <circle cx="130" cy="332" r="13" fill="#c792ea"/><circle cx="130" cy="332" r="5" fill="#ffe08a"/>
+      <rect x="200" y="292" width="76" height="138" fill="#5d3f6b"/>
+      <rect x="208" y="300" width="60" height="62" fill="#d5eef7"/>
+      <circle cx="264" cy="378" r="3.5" fill="#f1d27a"/>
+    </g>
+
+    <!-- 8 星河书店 -->
+    <g transform="translate(3480,0)">
+      <rect x="0" y="240" width="300" height="190" fill="#eaf4f6"/>
+      <rect x="18" y="198" width="264" height="44" rx="8" fill="#2b7a8f"/>
+      <text x="150" y="230" class="sign">星河书店</text>
+      <rect x="-8" y="246" width="316" height="28" rx="5" fill="url(#awnT)"/>
+      <rect x="24" y="292" width="152" height="100" rx="4" fill="#d5eef7" stroke="#8fa3ae" stroke-width="3"/>
+      <rect x="52"  y="316" width="16" height="62" fill="#e8534a"/>
+      <rect x="70"  y="322" width="14" height="56" fill="#f2a03d"/>
+      <rect x="86"  y="312" width="18" height="66" fill="#3f7fc4"/>
+      <rect x="106" y="326" width="14" height="52" fill="#8ecb5a"/>
+      <rect x="122" y="318" width="16" height="60" fill="#8e5ea2"/>
+      <rect x="140" y="330" width="14" height="48" fill="#2b7a8f"/>
+      <rect x="200" y="292" width="76" height="138" fill="#1f5564"/>
+      <rect x="208" y="300" width="60" height="62" fill="#d5eef7"/>
+      <circle cx="264" cy="378" r="3.5" fill="#f1d27a"/>
+    </g>
+
+    <!-- 邮筒 / 长椅 / 垃圾桶 -->
+    <g transform="translate(3840,0)">
+      <rect x="-3" y="430" width="6" height="22" fill="#6b727a"/>
+      <rect x="-14" y="392" width="28" height="40" rx="6" fill="#2f7d5b"/>
+      <rect x="-17" y="386" width="34" height="10" rx="4" fill="#256349"/>
+      <rect x="-9"  y="406" width="18" height="4" fill="#1d4d38"/>
+    </g>
+    <g transform="translate(3900,0)">
+      <rect x="0"  y="420" width="90" height="8" rx="3" fill="#b98454"/>
+      <rect x="0"  y="404" width="90" height="6" rx="3" fill="#a67448"/>
+      <rect x="8"  y="428" width="6"  height="24" fill="#6b727a"/>
+      <rect x="76" y="428" width="6"  height="24" fill="#6b727a"/>
+    </g>
+    <g transform="translate(4012,0)">
+      <rect x="0" y="410" width="22" height="42" rx="4" fill="#4c8f6a"/>
+      <rect x="26" y="410" width="22" height="42" rx="4" fill="#3f7fc4"/>
+      <rect x="-2" y="404" width="26" height="8" rx="3" fill="#356b4d"/>
+      <rect x="24" y="404" width="26" height="8" rx="3" fill="#2f5f94"/>
+    </g>
+    <use href="#tree" x="4070"/>
+
+    <!-- 9 便民五金 -->
+    <g transform="translate(4090,0)">
+      <rect x="0" y="240" width="300" height="190" fill="#f4f1ea"/>
+      <rect x="18" y="198" width="264" height="44" rx="8" fill="#b7791f"/>
+      <text x="150" y="230" class="sign">便民五金</text>
+      <rect x="-8" y="246" width="316" height="28" rx="5" fill="url(#awnO)"/>
+      <rect x="24" y="292" width="152" height="100" rx="4" fill="#d5eef7" stroke="#8fa3ae" stroke-width="3"/>
+      <path d="M80 314l22 13v26l-22 13l-22 -13v-26z" fill="none" stroke="#6b7780" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="80" cy="340" r="9" fill="#6b7780"/>
+      <rect x="116" y="334" width="44" height="14" rx="3" fill="#8a9199"/>
+      <rect x="130" y="318" width="16" height="16" fill="#8a9199"/>
+      <rect x="200" y="292" width="76" height="138" fill="#6b5a3a"/>
+      <rect x="208" y="300" width="60" height="62" fill="#d5eef7"/>
+      <circle cx="264" cy="378" r="3.5" fill="#f1d27a"/>
+    </g>
+
+    <!-- 10 阳光洗衣 -->
+    <g transform="translate(4430,0)">
+      <rect x="0" y="240" width="300" height="190" fill="#eef3fa"/>
+      <rect x="18" y="198" width="264" height="44" rx="8" fill="#3f6fb5"/>
+      <text x="150" y="230" class="sign">阳光洗衣</text>
+      <rect x="-8" y="246" width="316" height="28" rx="5" fill="url(#awnB)"/>
+      <rect x="24" y="292" width="152" height="100" rx="4" fill="#d5eef7" stroke="#8fa3ae" stroke-width="3"/>
+      <rect x="70" y="308" width="60" height="74" rx="6" fill="#fff" stroke="#3f6fb5" stroke-width="4"/>
+      <circle cx="100" cy="352" r="18" fill="#bfe3f7" stroke="#3f6fb5" stroke-width="4"/>
+      <circle cx="84"  cy="320" r="4" fill="#3f6fb5"/>
+      <rect x="108" y="316" width="14" height="7" rx="3" fill="#3f6fb5"/>
+      <rect x="200" y="292" width="76" height="138" fill="#2f4f7a"/>
+      <rect x="208" y="300" width="60" height="62" fill="#d5eef7"/>
+      <circle cx="264" cy="378" r="3.5" fill="#f1d27a"/>
+    </g>
+
+    <use href="#tree" x="4790"/>
+    <use href="#tree" x="4880"/>
+
+    <!-- ===== 终点：幸福里 3 号楼 ===== -->
+    <g transform="translate(4950,0)">
+      <rect x="0" y="130" width="600" height="300" fill="#eadbc4"/>
+      <rect x="-10" y="118" width="620" height="18" rx="3" fill="#b5674a"/>
+      <rect x="2" y="146" width="594" height="210" fill="url(#winGrid)"/>
+      <!-- 底层窗 -->
+      <g fill="#bfe0ee" stroke="#a08b6f" stroke-width="2">
+        <rect x="57"  y="384" width="52" height="30"/>
+        <rect x="273" y="384" width="52" height="30"/>
+        <rect x="381" y="384" width="52" height="30"/>
+        <rect x="489" y="384" width="52" height="30"/>
+      </g>
+      <!-- 单元门 -->
+      <rect x="150" y="372" width="60" height="58" fill="#7a5a44"/>
+      <rect x="156" y="378" width="22" height="52" fill="#bfe0ee"/>
+      <rect x="182" y="378" width="22" height="52" fill="#bfe0ee"/>
+      <rect x="135" y="356" width="90" height="18" rx="4" fill="#2f7d5b"/>
+      <text x="180" y="370" class="plate">3号楼</text>
+    </g>
+    <use href="#tree" x="5620"/>
+    <!-- 隔壁 4 号楼（画面边缘） -->
+    <g transform="translate(5700,0)">
+      <rect x="0" y="150" width="400" height="280" fill="#e3d5c2"/>
+      <rect x="-10" y="138" width="420" height="18" rx="3" fill="#a85f44"/>
+      <g fill="#bfe0ee" stroke="#a08b6f" stroke-width="2">
+        <rect x="40"  y="170" width="52" height="30"/><rect x="150" y="170" width="52" height="30"/>
+        <rect x="40"  y="216" width="52" height="30"/><rect x="150" y="216" width="52" height="30"/>
+        <rect x="40"  y="262" width="52" height="30"/><rect x="150" y="262" width="52" height="30"/>
+        <rect x="40"  y="308" width="52" height="30"/><rect x="150" y="308" width="52" height="30"/>
+        <rect x="40"  y="384" width="52" height="30"/><rect x="150" y="384" width="52" height="30"/>
+      </g>
+    </g>
+
+    <!-- 行人：红灯时走斑马线 -->
+    <g transform="translate(2080,466)"><g class="walker">
+      <g transform="translate(0,-30)"><g class="legA"><line x1="0" y1="0" x2="-5" y2="30" stroke="#3b4a5c" stroke-width="8" stroke-linecap="round"/></g></g>
+      <g transform="translate(0,-30)"><g class="legB"><line x1="0" y1="0" x2="5"  y2="30" stroke="#2c3a4a" stroke-width="8" stroke-linecap="round"/></g></g>
+      <line x1="-11" y1="-58" x2="-19" y2="-36" stroke="#c9664c" stroke-width="7" stroke-linecap="round"/>
+      <line x1="11"  y1="-58" x2="19"  y2="-36" stroke="#c9664c" stroke-width="7" stroke-linecap="round"/>
+      <rect x="-11" y="-66" width="22" height="40" rx="7" fill="#e07a5f"/>
+      <circle cx="0" cy="-76" r="11" fill="#f2c9a4"/>
+      <path d="M-11 -78A11 11 0 0 1 11 -78Z" fill="#4a3b32"/>
+    </g></g>
+  </g>
+
+  <!-- ================= 熊猫骑手（屏幕坐标固定） ================= -->
+  <g transform="translate(300,582)">
+    <ellipse cx="0" cy="2" rx="88" ry="7" fill="#000" opacity=".16"/>
+    <g class="bob">
+      <!-- 车轮 -->
+      <g transform="translate(-56,-24)"><g class="spin"><use href="#wheel"/></g></g>
+      <g transform="translate(56,-24)"><g class="spin"><use href="#wheel"/></g></g>
+      <!-- 挡泥板 -->
+      <path d="M-86 -30A30 30 0 0 1 -26 -30" fill="none" stroke="#155a94" stroke-width="7" stroke-linecap="round"/>
+      <path d="M26 -30A30 30 0 0 1 86 -30"  fill="none" stroke="#155a94" stroke-width="7" stroke-linecap="round"/>
+      <!-- 车身 -->
+      <rect x="-98" y="-74" width="82" height="32" rx="14" fill="#1f6fb2"/>
+      <rect x="-46" y="-46" width="84" height="10" rx="4"  fill="#1f6fb2"/>
+      <path d="M26 -44L42 -44L58 -102L46 -104Z" fill="#1f6fb2"/>
+      <path d="M34 -46L48 -100" stroke="#155a94" stroke-width="3"/>
+      <circle cx="60" cy="-78" r="7" fill="#fff6b8" stroke="#155a94" stroke-width="2"/>
+      <!-- 车把 + 后视镜 -->
+      <path d="M52 -112L48 -132" stroke="#30343a" stroke-width="3"/>
+      <ellipse cx="46" cy="-137" rx="9" ry="6" fill="#dfe8ee" stroke="#30343a" stroke-width="2"/>
+      <rect x="42" y="-112" width="32" height="8" rx="4" fill="#30343a"/>
+      <!-- 座垫 + 货架 + 外卖箱 -->
+      <rect x="-86"  y="-88" width="62" height="16" rx="8" fill="#30343a"/>
+      <rect x="-140" y="-82" width="66" height="8"  rx="3" fill="#7b838c"/>
+      <rect x="-138" y="-140" width="62" height="58" rx="7" fill="#ffc629"/>
+      <rect x="-138" y="-140" width="62" height="14" rx="7" fill="#f0a202"/>
+      <rect x="-138" y="-130" width="62" height="4"  fill="#e08e00"/>
+      <text x="-107" y="-98" class="boxText">外卖</text>
+
+      <!-- 熊猫 -->
+      <path d="M-56 -90L-24 -74L-8 -50" fill="none" stroke="#1b1b1f" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="-4" cy="-48" rx="11" ry="6" fill="#1b1b1f"/>
+      <ellipse cx="-54" cy="-116" rx="30" ry="34" fill="#fff" stroke="#1b1b1f" stroke-width="2"/>
+      <!-- 反光背心 -->
+      <path d="M-84 -134Q-54 -146 -24 -134L-22 -98Q-54 -90 -86 -98Z" fill="#c9e83a"/>
+      <path d="M-84 -119H-23M-85 -107H-22" stroke="#eef3f6" stroke-width="5"/>
+      <!-- 手臂（肩部为轴） -->
+      <g transform="translate(-38,-130)"><g class="arm">
+        <path d="M0 0L38 14L106 22" fill="none" stroke="#1b1b1f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="106" cy="22" r="8" fill="#1b1b1f"/>
+      </g></g>
+      <!-- 头 -->
+      <g transform="translate(-46,-166)"><g class="head">
+        <circle cx="-27" cy="-14" r="10" fill="#1b1b1f"/>
+        <circle cx="27"  cy="-14" r="10" fill="#1b1b1f"/>
+        <circle r="28" fill="#fff" stroke="#1b1b1f" stroke-width="2"/>
+        <ellipse cx="-8" cy="2" rx="8.5" ry="11" transform="rotate(-18 -8 2)" fill="#1b1b1f"/>
+        <ellipse cx="16" cy="2" rx="8.5" ry="11" transform="rotate(18 16 2)"  fill="#1b1b1f"/>
+        <circle cx="-6" cy="0" r="3.4" fill="#fff"/><circle cx="-5" cy="0" r="1.6" fill="#1b1b1f"/>
+        <circle cx="17" cy="0" r="3.4" fill="#fff"/><circle cx="18" cy="0" r="1.6" fill="#1b1b1f"/>
+        <ellipse cx="6" cy="11" rx="5.5" ry="4" fill="#1b1b1f"/>
+        <path d="M1 17Q6 22 11 17" fill="none" stroke="#1b1b1f" stroke-width="2" stroke-linecap="round"/>
+        <!-- 安全头盔 + 系好的下颌带 -->
+        <path d="M-32 -8A32 32 0 0 1 32 -8Z" fill="#ff5a36"/>
+        <path d="M-32 -8A32 32 0 0 1 32 -8" fill="none" stroke="#d8401f" stroke-width="3"/>
+        <path d="M26 -9L43 -5L27 -2Z" fill="#d8401f"/>
+        <path d="M-18 -24A26 26 0 0 1 12 -29" fill="none" stroke="#ff9c85" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-31 -8Q-29 14 -6 26" fill="none" stroke="#59636e" stroke-width="3.5"/>
+        <path d="M31 -8Q29 14 6 26"   fill="none" stroke="#59636e" stroke-width="3.5"/>
+        <rect x="-6" y="22" width="12" height="7" rx="2" fill="#3a424b"/>
+      </g></g>
+    </g>
+  </g>
+
+  <!-- ================= 送达提示 ================= -->
+  <g transform="translate(600,64)"><g class="banner">
+    <rect x="-205" y="-38" width="410" height="76" rx="38" fill="#1fa971"/>
+    <circle cx="-162" cy="0" r="23" fill="#fff"/>
+    <path d="M-173 0l9 9l18 -19" fill="none" stroke="#1fa971" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="26" y="14" class="bannerText">外卖已送达！</text>
+  </g></g>
+</svg>
+</div>
+
+<div class="bar">
+  <button id="replay" type="button">重播动画</button>
+  <span class="hint">动画只播放一次，点击按钮可重新播放</span>
+</div>
+
+<script>
+  // 手动重播：去掉播放类 → 强制重排 → 重新加上（不会自动循环）
+  (function () {
+    var scene = document.getElementById('scene');
+    document.getElementById('replay').addEventListener('click', function () {
+      scene.classList.remove('play');
+      void scene.getBoundingClientRect();
+      void document.body.offsetHeight;
+      scene.classList.add('play');
+    });
+  })();
+</script>
+</body>
+</html>

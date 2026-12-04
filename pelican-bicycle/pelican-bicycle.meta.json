@@ -40,6 +40,9 @@
     "step-5.workbuddy.1":"red",
     "step-5.workbuddy.2":"red",
     "step-5.trae-cn.1":"red",
-    "step-5.trae-cn.2":"green"
+    "step-5.trae-cn.2":"green",
+    "minimax-m4.workbuddy.1":"green",
+    "minimax-m4.trae-cn.1":"red",
+    "minimax-m4.trae-cn.2":"green"
   }
 }

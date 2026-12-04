@@ -6,7 +6,8 @@
   "entryOrder": [
     "DeepSeek-V4.1-Flash-1017.codex",
     "DeepSeek-V4.1-Flash-1017.workbuddy",
-    "DeepSeek-V4.1-Flash-1017.trae-cn"
+    "DeepSeek-V4.1-Flash-1017.trae-cn",
+    "minimax-m4.workbuddy"
   ],
   "lights": {
     "DeepSeek-V4.1-Flash-1017.codex.1": "red",
@@ -14,6 +15,8 @@
     "DeepSeek-V4.1-Flash-1017.workbuddy.1": "green",
     "DeepSeek-V4.1-Flash-1017.trae-cn.1": "red",
     "DeepSeek-V4.1-Flash-1017.trae-cn.2": "red",
-    "DeepSeek-V4.1-Flash-1017.trae-cn.3": "red"
+    "DeepSeek-V4.1-Flash-1017.trae-cn.3": "red",
+    "minimax-m4.workbuddy.1": "red",
+    "minimax-m4.workbuddy.2": "green"
   }
 }
