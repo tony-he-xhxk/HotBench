@@ -737,7 +737,8 @@
           ? '待测 · #' + String(pick.row.image.id).padStart(2, '0')
           : (pick.kind === 'easy' ? '易' : '难') + ' · #' +
             String(pick.row.image.id).padStart(2, '0') + ' · ' + formatRate(pick.row.rate);
-        return '<div class="meme-home-mosaic-img"><img src="' + escapeHtml(pick.row.image.image) +
+        return '<div class="meme-home-mosaic-img"><img src="' +
+          escapeHtml(pick.row.image.thumb || pick.row.image.image) +
           '" alt="第 ' + pick.row.image.id + ' 题梗图" loading="lazy">' +
           '<span class="meme-home-pick is-' + pick.kind + '">' + escapeHtml(label) + '</span></div>';
       }).join('') + '</div>' +
@@ -757,7 +758,7 @@
     var top = memeTopModels(project);
     return '<div class="meme-home-editorial">' +
       '<div class="meme-home-hero">' +
-        (hero ? '<img src="' + escapeHtml(hero.image) + '" alt="精选梗图" loading="lazy">' : '') +
+        (hero ? '<img src="' + escapeHtml(hero.thumb || hero.image) + '" alt="精选梗图" loading="lazy">' : '') +
         '<span>本期精选 · #' + String(hero ? hero.id : 1).padStart(2, '0') + '</span>' +
       '</div>' +
       '<div class="meme-home-editorial-side">' +
@@ -771,7 +772,7 @@
           }).join('') : '<p class="empty-tip">排行榜等待实测</p>') +
         '</div>' +
         '<div class="meme-home-thumbs">' + images.slice(0, 4).map(function (image) {
-          return '<img src="' + escapeHtml(image.image) + '" alt="第 ' + image.id + ' 题" loading="lazy">';
+          return '<img src="' + escapeHtml(image.thumb || image.image) + '" alt="第 ' + image.id + ' 题" loading="lazy">';
         }).join('') + '</div>' +
       '</div>' +
     '</div>';
@@ -781,7 +782,7 @@
     var top = memeTopModels(project);
     return '<div class="meme-home-strip">' +
       '<div class="meme-home-strip-images">' + (project.images || []).slice(0, 6).map(function (image) {
-        return '<div><img src="' + escapeHtml(image.image) + '" alt="第 ' + image.id + ' 题" loading="lazy">' +
+        return '<div><img src="' + escapeHtml(image.thumb || image.image) + '" alt="第 ' + image.id + ' 题" loading="lazy">' +
           '<span>#' + String(image.id).padStart(2, '0') + '</span></div>';
       }).join('') + '</div>' +
       '<div class="meme-home-strip-footer">' +

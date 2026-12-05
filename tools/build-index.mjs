@@ -266,9 +266,11 @@ function scan() {
           : [];
         const images = imageNames.map((name) => {
           const id = Number(name.replace(/\.webp$/i, ''));
+          const thumbPath = join(memeDir, 'thumbs', name);
           return {
             id: id,
             image: toUrl(join(memeDir, name)),
+            thumb: existsSync(thumbPath) ? toUrl(thumbPath) : '',
             points: Array.isArray((pointsData.points || {})[String(id)])
               ? pointsData.points[String(id)]
               : []

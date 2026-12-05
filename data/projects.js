@@ -1266,6 +1266,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 1,
           "image": "meme-bench/meme/1.webp",
+          "thumb": "meme-bench/meme/thumbs/1.webp",
           "points": [
             "创新学会是垃圾"
           ]
@@ -1273,6 +1274,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 2,
           "image": "meme-bench/meme/2.webp",
+          "thumb": "meme-bench/meme/thumbs/2.webp",
           "points": [
             "点数和质量"
           ]
@@ -1280,6 +1282,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 3,
           "image": "meme-bench/meme/3.webp",
+          "thumb": "meme-bench/meme/thumbs/3.webp",
           "points": [
             "图案反转"
           ]
@@ -1287,6 +1290,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 4,
           "image": "meme-bench/meme/4.webp",
+          "thumb": "meme-bench/meme/thumbs/4.webp",
           "points": [
             "被AI迷惑",
             "看啥都是AI"
@@ -1295,6 +1299,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 5,
           "image": "meme-bench/meme/5.webp",
+          "thumb": "meme-bench/meme/thumbs/5.webp",
           "points": [
             "望子成龙",
             "Chrome小恐龙"
@@ -1303,6 +1308,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 6,
           "image": "meme-bench/meme/6.webp",
+          "thumb": "meme-bench/meme/thumbs/6.webp",
           "points": [
             "无限不循环"
           ]
@@ -1310,6 +1316,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 7,
           "image": "meme-bench/meme/7.webp",
+          "thumb": "meme-bench/meme/thumbs/7.webp",
           "points": [
             "便是和大便"
           ]
@@ -1317,6 +1324,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 8,
           "image": "meme-bench/meme/8.webp",
+          "thumb": "meme-bench/meme/thumbs/8.webp",
           "points": [
             "71%都是水"
           ]
@@ -1324,6 +1332,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 9,
           "image": "meme-bench/meme/9.webp",
+          "thumb": "meme-bench/meme/thumbs/9.webp",
           "points": [
             "知识圆圈"
           ]
@@ -1331,6 +1340,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 10,
           "image": "meme-bench/meme/10.webp",
+          "thumb": "meme-bench/meme/thumbs/10.webp",
           "points": [
             "一样衣服一样人"
           ]
@@ -1338,6 +1348,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 11,
           "image": "meme-bench/meme/11.webp",
+          "thumb": "meme-bench/meme/thumbs/11.webp",
           "points": [
             "证件和布双关"
           ]
@@ -1345,6 +1356,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 12,
           "image": "meme-bench/meme/12.webp",
+          "thumb": "meme-bench/meme/thumbs/12.webp",
           "points": [
             "情感婉拒与物理直男"
           ]
@@ -1352,6 +1364,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 13,
           "image": "meme-bench/meme/13.webp",
+          "thumb": "meme-bench/meme/thumbs/13.webp",
           "points": [
             "插头插墙上"
           ]
@@ -1359,6 +1372,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 14,
           "image": "meme-bench/meme/14.webp",
+          "thumb": "meme-bench/meme/thumbs/14.webp",
           "points": [
             "朋友圈展现最好一面"
           ]
@@ -1366,6 +1380,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 15,
           "image": "meme-bench/meme/15.webp",
+          "thumb": "meme-bench/meme/thumbs/15.webp",
           "points": [
             "西兰花竖中指"
           ]
@@ -1373,6 +1388,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 16,
           "image": "meme-bench/meme/16.webp",
+          "thumb": "meme-bench/meme/thumbs/16.webp",
           "points": [
             "刘德华解冻"
           ]
@@ -1380,6 +1396,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 17,
           "image": "meme-bench/meme/17.webp",
+          "thumb": "meme-bench/meme/thumbs/17.webp",
           "points": [
             "稻田=米饭",
             "母鸡=炸鸡",
@@ -1389,6 +1406,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 18,
           "image": "meme-bench/meme/18.webp",
+          "thumb": "meme-bench/meme/thumbs/18.webp",
           "points": [
             "八大人体系统"
           ]
@@ -1396,6 +1414,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 19,
           "image": "meme-bench/meme/19.webp",
+          "thumb": "meme-bench/meme/thumbs/19.webp",
           "points": [
             "三次才成功",
             "第一次角度不对"
@@ -1404,6 +1423,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 20,
           "image": "meme-bench/meme/20.webp",
+          "thumb": "meme-bench/meme/thumbs/20.webp",
           "points": [
             "对联与方向"
           ]
@@ -1411,6 +1431,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 21,
           "image": "meme-bench/meme/21.webp",
+          "thumb": "meme-bench/meme/thumbs/21.webp",
           "points": [
             "CD光盘图标"
           ]
@@ -1418,6 +1439,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 22,
           "image": "meme-bench/meme/22.webp",
+          "thumb": "meme-bench/meme/thumbs/22.webp",
           "points": [
             "从雄心勃勃到心存侥幸"
           ]
@@ -1425,6 +1447,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 23,
           "image": "meme-bench/meme/23.webp",
+          "thumb": "meme-bench/meme/thumbs/23.webp",
           "points": [
             "解锁看全文"
           ]
@@ -1432,6 +1455,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 24,
           "image": "meme-bench/meme/24.webp",
+          "thumb": "meme-bench/meme/thumbs/24.webp",
           "points": [
             "＜和＞被看成尖括号"
           ]
@@ -1439,6 +1463,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 25,
           "image": "meme-bench/meme/25.webp",
+          "thumb": "meme-bench/meme/thumbs/25.webp",
           "points": [
             "疯狂星期四"
           ]
@@ -1446,6 +1471,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 26,
           "image": "meme-bench/meme/26.webp",
+          "thumb": "meme-bench/meme/thumbs/26.webp",
           "points": [
             "用白猫当雪人"
           ]
@@ -1453,6 +1479,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 27,
           "image": "meme-bench/meme/27.webp",
+          "thumb": "meme-bench/meme/thumbs/27.webp",
           "points": [
             "2的0次方是1"
           ]
@@ -1460,6 +1487,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 28,
           "image": "meme-bench/meme/28.webp",
+          "thumb": "meme-bench/meme/thumbs/28.webp",
           "points": [
             "对“乙酰胺”积分"
           ]
@@ -1467,6 +1495,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 29,
           "image": "meme-bench/meme/29.webp",
+          "thumb": "meme-bench/meme/thumbs/29.webp",
           "points": [
             "这里蛋不是鸡蛋"
           ]
@@ -1474,6 +1503,7 @@ window.HOTBENCH_DATA = {
         {
           "id": 30,
           "image": "meme-bench/meme/30.webp",
+          "thumb": "meme-bench/meme/thumbs/30.webp",
           "points": [
             "la（拉）do（倒）"
           ]
