@@ -1,0 +1,474 @@
+{
+  "_说明": "scores 的题号直接对应 meme/<题号>.webp。models[].name 是网页显示名，models[].id 是评分和本地命名使用的稳定 ID。scores 的键是题号（1–30），值是 { 模型id: 0|1|2|3 }。0=图片信息识别错误；1=信息正确但没抓到梗点；2=抓住部分梗点；3=抓住全部梗点。attempts 保存完成用时、原始分、用时系数和最终分：0–40 分钟原分，超过 40 且不超过 60 分钟乘 50%，超过 60 分钟最终 0 分。",
+  "models": [
+    {
+      "id": "space-bunny",
+      "name": "Space-Bunny",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "Hy4",
+      "name": "Hy4",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "DeepSeek-V4.1-Flash-1017",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "hy4-flash",
+      "name": "Hy4 flash",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "MiniMax-M3.1-Flash",
+      "name": "MiniMax-M3.1-Flash",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax-M4",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "step-5",
+      "name": "Step-5",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "mimo-v2.6-pro",
+      "name": "MiMo-V2.6-Pro",
+      "harness": "workbuddy"
+    }
+  ],
+  "scores": {
+    "1": {
+      "space-bunny": 0,
+      "Hy4": 0,
+      "DeepSeek-V4.1-Flash-1017": 0,
+      "hy4-flash": 0,
+      "MiniMax-M3.1-Flash": 0,
+      "minimax-m4": 0,
+      "step-5": 0,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "2": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 1,
+      "minimax-m4": 3,
+      "step-5": 1,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "3": {
+      "space-bunny": 1,
+      "Hy4": 0,
+      "DeepSeek-V4.1-Flash-1017": 1,
+      "hy4-flash": 1,
+      "MiniMax-M3.1-Flash": 1,
+      "minimax-m4": 1,
+      "step-5": 1,
+      "glm-5.3-flash": 1,
+      "mimo-v2.6-pro": 1
+    },
+    "4": {
+      "space-bunny": 1,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 3,
+      "glm-5.3-flash": 0,
+      "mimo-v2.6-pro": 0
+    },
+    "5": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 2,
+      "hy4-flash": 2,
+      "MiniMax-M3.1-Flash": 2,
+      "minimax-m4": 0,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "6": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "7": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 0,
+      "hy4-flash": 0,
+      "MiniMax-M3.1-Flash": 0,
+      "minimax-m4": 3,
+      "step-5": 1,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 1
+    },
+    "8": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "9": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "10": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 1,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 1,
+      "minimax-m4": 1,
+      "step-5": 1,
+      "glm-5.3-flash": 1,
+      "mimo-v2.6-pro": 3
+    },
+    "11": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 0,
+      "MiniMax-M3.1-Flash": 1,
+      "minimax-m4": 1,
+      "step-5": 3,
+      "glm-5.3-flash": 1,
+      "mimo-v2.6-pro": 3
+    },
+    "12": {
+      "space-bunny": 1,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 2,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "13": {
+      "space-bunny": 0,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 0,
+      "minimax-m4": 0,
+      "step-5": 0,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "14": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 0,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "15": {
+      "space-bunny": 1,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 0,
+      "minimax-m4": 3,
+      "step-5": 0,
+      "glm-5.3-flash": 0,
+      "mimo-v2.6-pro": 3
+    },
+    "16": {
+      "space-bunny": 1,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 1,
+      "MiniMax-M3.1-Flash": 1,
+      "minimax-m4": 1,
+      "step-5": 0,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 1
+    },
+    "17": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 1,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "18": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "19": {
+      "space-bunny": 1,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 0,
+      "hy4-flash": 1,
+      "MiniMax-M3.1-Flash": 0,
+      "minimax-m4": 3,
+      "step-5": 0,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "20": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "21": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 0,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "22": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 1,
+      "minimax-m4": 1,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "23": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 1,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "24": {
+      "space-bunny": 1,
+      "Hy4": 1,
+      "DeepSeek-V4.1-Flash-1017": 1,
+      "hy4-flash": 2,
+      "MiniMax-M3.1-Flash": 1,
+      "minimax-m4": 1,
+      "step-5": 1,
+      "glm-5.3-flash": 1,
+      "mimo-v2.6-pro": 1
+    },
+    "25": {
+      "space-bunny": 1,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 1,
+      "MiniMax-M3.1-Flash": 1,
+      "minimax-m4": 3,
+      "step-5": 1,
+      "glm-5.3-flash": 1,
+      "mimo-v2.6-pro": 3
+    },
+    "26": {
+      "space-bunny": 0,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 3,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "27": {
+      "space-bunny": 0,
+      "Hy4": 1,
+      "DeepSeek-V4.1-Flash-1017": 1,
+      "hy4-flash": 0,
+      "MiniMax-M3.1-Flash": 0,
+      "minimax-m4": 3,
+      "step-5": 1,
+      "glm-5.3-flash": 0,
+      "mimo-v2.6-pro": 3
+    },
+    "28": {
+      "space-bunny": 1,
+      "Hy4": 1,
+      "DeepSeek-V4.1-Flash-1017": 1,
+      "hy4-flash": 1,
+      "MiniMax-M3.1-Flash": 1,
+      "minimax-m4": 3,
+      "step-5": 0,
+      "glm-5.3-flash": 1,
+      "mimo-v2.6-pro": 1
+    },
+    "29": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 3,
+      "step-5": 0,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    },
+    "30": {
+      "space-bunny": 3,
+      "Hy4": 3,
+      "DeepSeek-V4.1-Flash-1017": 0,
+      "hy4-flash": 3,
+      "MiniMax-M3.1-Flash": 3,
+      "minimax-m4": 1,
+      "step-5": 0,
+      "glm-5.3-flash": 3,
+      "mimo-v2.6-pro": 3
+    }
+  },
+  "attempts": {
+    "space-bunny": {
+      "rawScore": 60,
+      "rawMax": 90,
+      "finalScore": 30,
+      "finalMax": 90,
+      "finalRate": 33.33333333333333,
+      "minutes": 44,
+      "multiplier": 0.5,
+      "status": "time_penalty"
+    },
+    "Hy4": {
+      "rawScore": 78,
+      "rawMax": 90,
+      "finalScore": 78,
+      "finalMax": 90,
+      "finalRate": 86.66666666666667,
+      "minutes": 7,
+      "multiplier": 1,
+      "status": "completed"
+    },
+    "DeepSeek-V4.1-Flash-1017": {
+      "rawScore": 67,
+      "rawMax": 90,
+      "finalScore": 67,
+      "finalMax": 90,
+      "finalRate": 74.44444444444444,
+      "minutes": 1,
+      "multiplier": 1,
+      "status": "completed"
+    },
+    "hy4-flash": {
+      "rawScore": 61,
+      "rawMax": 90,
+      "finalScore": 61,
+      "finalMax": 90,
+      "finalRate": 67.77777777777779,
+      "minutes": 4,
+      "multiplier": 1,
+      "status": "completed"
+    },
+    "MiniMax-M3.1-Flash": {
+      "rawScore": 53,
+      "rawMax": 90,
+      "finalScore": 53,
+      "finalMax": 90,
+      "finalRate": 58.88888888888889,
+      "minutes": 35,
+      "multiplier": 1,
+      "status": "completed"
+    },
+    "minimax-m4": {
+      "rawScore": 65,
+      "rawMax": 90,
+      "finalScore": 65,
+      "finalMax": 90,
+      "finalRate": 72.22222222222221,
+      "minutes": 7,
+      "multiplier": 1,
+      "status": "completed"
+    },
+    "step-5": {
+      "rawScore": 48,
+      "rawMax": 90,
+      "finalScore": 48,
+      "finalMax": 90,
+      "finalRate": 53.333333333333336,
+      "minutes": 2,
+      "multiplier": 1,
+      "status": "completed"
+    },
+    "glm-5.3-flash": {
+      "rawScore": 69,
+      "rawMax": 90,
+      "finalScore": 69,
+      "finalMax": 90,
+      "finalRate": 76.66666666666667,
+      "minutes": 15,
+      "multiplier": 1,
+      "status": "completed"
+    },
+    "mimo-v2.6-pro": {
+      "rawScore": 77,
+      "rawMax": 90,
+      "finalScore": 77,
+      "finalMax": 90,
+      "finalRate": 85.55555555555556,
+      "minutes": 30,
+      "multiplier": 1,
+      "status": "completed"
+    }
+  }
+}

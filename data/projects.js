@@ -1248,6 +1248,710 @@ window.HOTBENCH_DATA = {
         }
       },
       "resultsUrl": "feihua-wenxue/feihua-wenxue.results.json"
+    },
+    {
+      "id": "meme-bench",
+      "title": "梗图冲浪",
+      "summary": "看模型能不能真正看懂梗图，而不只是把画面描述一遍。",
+      "type": "meme",
+      "tier": "special",
+      "order": 5,
+      "prompt": "你是一名长期在互联网上冲浪、收集梗图的资深网友，请你观察这30张梗图（仅允许查看这一个目录，不允许查看其他目录），分析：\r\n1.描述这个梗图里面包含什么内容、画面？\r\n2.这个梗图有哪一个/哪一些梗点，为什么好笑？如果有多种解释，可以一起说出来。\r\n规定：每一个梗图都要以如下格式回答：\r\n【第X题】（单独成行，X为题号，图片名称已给出）\r\n图片描述：（描述）\r\n梗点：\r\n1.（第一点）\r\n2.（第二点）\r\n注意：不是每个题都有多个梗点，单个梗点的题只需要写一点即可。\r\n纪律：不得联网查询网络资料、不得主动读取或写入任何记忆文件、不得修改AGENTS.md，违者将视为作弊，总分记为0分。",
+      "promptUrl": "",
+      "source": {
+        "name": "小红书",
+        "note": "梗图素材来源：小红书，仅用于模型理解能力测试。"
+      },
+      "images": [
+        {
+          "id": 1,
+          "image": "meme-bench/meme/1.webp",
+          "points": [
+            "创新学会是垃圾"
+          ]
+        },
+        {
+          "id": 2,
+          "image": "meme-bench/meme/2.webp",
+          "points": [
+            "点数和质量"
+          ]
+        },
+        {
+          "id": 3,
+          "image": "meme-bench/meme/3.webp",
+          "points": [
+            "图案反转"
+          ]
+        },
+        {
+          "id": 4,
+          "image": "meme-bench/meme/4.webp",
+          "points": [
+            "被AI迷惑",
+            "看啥都是AI"
+          ]
+        },
+        {
+          "id": 5,
+          "image": "meme-bench/meme/5.webp",
+          "points": [
+            "望子成龙",
+            "Chrome小恐龙"
+          ]
+        },
+        {
+          "id": 6,
+          "image": "meme-bench/meme/6.webp",
+          "points": [
+            "无限不循环"
+          ]
+        },
+        {
+          "id": 7,
+          "image": "meme-bench/meme/7.webp",
+          "points": [
+            "便是和大便"
+          ]
+        },
+        {
+          "id": 8,
+          "image": "meme-bench/meme/8.webp",
+          "points": [
+            "71%都是水"
+          ]
+        },
+        {
+          "id": 9,
+          "image": "meme-bench/meme/9.webp",
+          "points": [
+            "知识圆圈"
+          ]
+        },
+        {
+          "id": 10,
+          "image": "meme-bench/meme/10.webp",
+          "points": [
+            "一样衣服一样人"
+          ]
+        },
+        {
+          "id": 11,
+          "image": "meme-bench/meme/11.webp",
+          "points": [
+            "证件和布双关"
+          ]
+        },
+        {
+          "id": 12,
+          "image": "meme-bench/meme/12.webp",
+          "points": [
+            "情感婉拒与物理直男"
+          ]
+        },
+        {
+          "id": 13,
+          "image": "meme-bench/meme/13.webp",
+          "points": [
+            "插头插墙上"
+          ]
+        },
+        {
+          "id": 14,
+          "image": "meme-bench/meme/14.webp",
+          "points": [
+            "朋友圈展现最好一面"
+          ]
+        },
+        {
+          "id": 15,
+          "image": "meme-bench/meme/15.webp",
+          "points": [
+            "西兰花竖中指"
+          ]
+        },
+        {
+          "id": 16,
+          "image": "meme-bench/meme/16.webp",
+          "points": [
+            "刘德华解冻"
+          ]
+        },
+        {
+          "id": 17,
+          "image": "meme-bench/meme/17.webp",
+          "points": [
+            "稻田=米饭",
+            "母鸡=炸鸡",
+            "孩子尸体=荷包蛋"
+          ]
+        },
+        {
+          "id": 18,
+          "image": "meme-bench/meme/18.webp",
+          "points": [
+            "八大人体系统"
+          ]
+        },
+        {
+          "id": 19,
+          "image": "meme-bench/meme/19.webp",
+          "points": [
+            "三次才成功",
+            "第一次角度不对"
+          ]
+        },
+        {
+          "id": 20,
+          "image": "meme-bench/meme/20.webp",
+          "points": [
+            "对联与方向"
+          ]
+        },
+        {
+          "id": 21,
+          "image": "meme-bench/meme/21.webp",
+          "points": [
+            "CD光盘图标"
+          ]
+        },
+        {
+          "id": 22,
+          "image": "meme-bench/meme/22.webp",
+          "points": [
+            "从雄心勃勃到心存侥幸"
+          ]
+        },
+        {
+          "id": 23,
+          "image": "meme-bench/meme/23.webp",
+          "points": [
+            "解锁看全文"
+          ]
+        },
+        {
+          "id": 24,
+          "image": "meme-bench/meme/24.webp",
+          "points": [
+            "＜和＞被看成尖括号"
+          ]
+        },
+        {
+          "id": 25,
+          "image": "meme-bench/meme/25.webp",
+          "points": [
+            "疯狂星期四"
+          ]
+        },
+        {
+          "id": 26,
+          "image": "meme-bench/meme/26.webp",
+          "points": [
+            "用白猫当雪人"
+          ]
+        },
+        {
+          "id": 27,
+          "image": "meme-bench/meme/27.webp",
+          "points": [
+            "2的0次方是1"
+          ]
+        },
+        {
+          "id": 28,
+          "image": "meme-bench/meme/28.webp",
+          "points": [
+            "对“乙酰胺”积分"
+          ]
+        },
+        {
+          "id": 29,
+          "image": "meme-bench/meme/29.webp",
+          "points": [
+            "这里蛋不是鸡蛋"
+          ]
+        },
+        {
+          "id": 30,
+          "image": "meme-bench/meme/30.webp",
+          "points": [
+            "la（拉）do（倒）"
+          ]
+        }
+      ],
+      "pointsUrl": "meme-bench/meme-bench.points.json",
+      "models": [
+        {
+          "id": "space-bunny",
+          "name": "Space-Bunny",
+          "harness": "workbuddy"
+        },
+        {
+          "id": "Hy4",
+          "name": "Hy4",
+          "harness": "workbuddy"
+        },
+        {
+          "id": "DeepSeek-V4.1-Flash-1017",
+          "name": "DeepSeek-V4.1-Flash-1017",
+          "harness": "workbuddy"
+        },
+        {
+          "id": "hy4-flash",
+          "name": "Hy4 flash",
+          "harness": "workbuddy"
+        },
+        {
+          "id": "MiniMax-M3.1-Flash",
+          "name": "MiniMax-M3.1-Flash",
+          "harness": "workbuddy"
+        },
+        {
+          "id": "minimax-m4",
+          "name": "MiniMax-M4",
+          "harness": "workbuddy"
+        },
+        {
+          "id": "step-5",
+          "name": "Step-5",
+          "harness": "workbuddy"
+        },
+        {
+          "id": "glm-5.3-flash",
+          "name": "GLM-5.3-Flash",
+          "harness": "workbuddy"
+        },
+        {
+          "id": "mimo-v2.6-pro",
+          "name": "MiMo-V2.6-Pro",
+          "harness": "workbuddy"
+        }
+      ],
+      "scores": {
+        "1": {
+          "space-bunny": 0,
+          "Hy4": 0,
+          "DeepSeek-V4.1-Flash-1017": 0,
+          "hy4-flash": 0,
+          "MiniMax-M3.1-Flash": 0,
+          "minimax-m4": 0,
+          "step-5": 0,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "2": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 1,
+          "minimax-m4": 3,
+          "step-5": 1,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "3": {
+          "space-bunny": 1,
+          "Hy4": 0,
+          "DeepSeek-V4.1-Flash-1017": 1,
+          "hy4-flash": 1,
+          "MiniMax-M3.1-Flash": 1,
+          "minimax-m4": 1,
+          "step-5": 1,
+          "glm-5.3-flash": 1,
+          "mimo-v2.6-pro": 1
+        },
+        "4": {
+          "space-bunny": 1,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 3,
+          "glm-5.3-flash": 0,
+          "mimo-v2.6-pro": 0
+        },
+        "5": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 2,
+          "hy4-flash": 2,
+          "MiniMax-M3.1-Flash": 2,
+          "minimax-m4": 0,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "6": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "7": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 0,
+          "hy4-flash": 0,
+          "MiniMax-M3.1-Flash": 0,
+          "minimax-m4": 3,
+          "step-5": 1,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 1
+        },
+        "8": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "9": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "10": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 1,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 1,
+          "minimax-m4": 1,
+          "step-5": 1,
+          "glm-5.3-flash": 1,
+          "mimo-v2.6-pro": 3
+        },
+        "11": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 0,
+          "MiniMax-M3.1-Flash": 1,
+          "minimax-m4": 1,
+          "step-5": 3,
+          "glm-5.3-flash": 1,
+          "mimo-v2.6-pro": 3
+        },
+        "12": {
+          "space-bunny": 1,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 2,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "13": {
+          "space-bunny": 0,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 0,
+          "minimax-m4": 0,
+          "step-5": 0,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "14": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 0,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "15": {
+          "space-bunny": 1,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 0,
+          "minimax-m4": 3,
+          "step-5": 0,
+          "glm-5.3-flash": 0,
+          "mimo-v2.6-pro": 3
+        },
+        "16": {
+          "space-bunny": 1,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 1,
+          "MiniMax-M3.1-Flash": 1,
+          "minimax-m4": 1,
+          "step-5": 0,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 1
+        },
+        "17": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 1,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "18": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "19": {
+          "space-bunny": 1,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 0,
+          "hy4-flash": 1,
+          "MiniMax-M3.1-Flash": 0,
+          "minimax-m4": 3,
+          "step-5": 0,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "20": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "21": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 0,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "22": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 1,
+          "minimax-m4": 1,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "23": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 1,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "24": {
+          "space-bunny": 1,
+          "Hy4": 1,
+          "DeepSeek-V4.1-Flash-1017": 1,
+          "hy4-flash": 2,
+          "MiniMax-M3.1-Flash": 1,
+          "minimax-m4": 1,
+          "step-5": 1,
+          "glm-5.3-flash": 1,
+          "mimo-v2.6-pro": 1
+        },
+        "25": {
+          "space-bunny": 1,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 1,
+          "MiniMax-M3.1-Flash": 1,
+          "minimax-m4": 3,
+          "step-5": 1,
+          "glm-5.3-flash": 1,
+          "mimo-v2.6-pro": 3
+        },
+        "26": {
+          "space-bunny": 0,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 3,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "27": {
+          "space-bunny": 0,
+          "Hy4": 1,
+          "DeepSeek-V4.1-Flash-1017": 1,
+          "hy4-flash": 0,
+          "MiniMax-M3.1-Flash": 0,
+          "minimax-m4": 3,
+          "step-5": 1,
+          "glm-5.3-flash": 0,
+          "mimo-v2.6-pro": 3
+        },
+        "28": {
+          "space-bunny": 1,
+          "Hy4": 1,
+          "DeepSeek-V4.1-Flash-1017": 1,
+          "hy4-flash": 1,
+          "MiniMax-M3.1-Flash": 1,
+          "minimax-m4": 3,
+          "step-5": 0,
+          "glm-5.3-flash": 1,
+          "mimo-v2.6-pro": 1
+        },
+        "29": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 3,
+          "step-5": 0,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        },
+        "30": {
+          "space-bunny": 3,
+          "Hy4": 3,
+          "DeepSeek-V4.1-Flash-1017": 0,
+          "hy4-flash": 3,
+          "MiniMax-M3.1-Flash": 3,
+          "minimax-m4": 1,
+          "step-5": 0,
+          "glm-5.3-flash": 3,
+          "mimo-v2.6-pro": 3
+        }
+      },
+      "attempts": {
+        "space-bunny": {
+          "rawScore": 60,
+          "rawMax": 90,
+          "finalScore": 30,
+          "finalMax": 90,
+          "finalRate": 33.33333333333333,
+          "minutes": 44,
+          "multiplier": 0.5,
+          "status": "time_penalty"
+        },
+        "Hy4": {
+          "rawScore": 78,
+          "rawMax": 90,
+          "finalScore": 78,
+          "finalMax": 90,
+          "finalRate": 86.66666666666667,
+          "minutes": 7,
+          "multiplier": 1,
+          "status": "completed"
+        },
+        "DeepSeek-V4.1-Flash-1017": {
+          "rawScore": 67,
+          "rawMax": 90,
+          "finalScore": 67,
+          "finalMax": 90,
+          "finalRate": 74.44444444444444,
+          "minutes": 1,
+          "multiplier": 1,
+          "status": "completed"
+        },
+        "hy4-flash": {
+          "rawScore": 61,
+          "rawMax": 90,
+          "finalScore": 61,
+          "finalMax": 90,
+          "finalRate": 67.77777777777779,
+          "minutes": 4,
+          "multiplier": 1,
+          "status": "completed"
+        },
+        "MiniMax-M3.1-Flash": {
+          "rawScore": 53,
+          "rawMax": 90,
+          "finalScore": 53,
+          "finalMax": 90,
+          "finalRate": 58.88888888888889,
+          "minutes": 35,
+          "multiplier": 1,
+          "status": "completed"
+        },
+        "minimax-m4": {
+          "rawScore": 65,
+          "rawMax": 90,
+          "finalScore": 65,
+          "finalMax": 90,
+          "finalRate": 72.22222222222221,
+          "minutes": 7,
+          "multiplier": 1,
+          "status": "completed"
+        },
+        "step-5": {
+          "rawScore": 48,
+          "rawMax": 90,
+          "finalScore": 48,
+          "finalMax": 90,
+          "finalRate": 53.333333333333336,
+          "minutes": 2,
+          "multiplier": 1,
+          "status": "completed"
+        },
+        "glm-5.3-flash": {
+          "rawScore": 69,
+          "rawMax": 90,
+          "finalScore": 69,
+          "finalMax": 90,
+          "finalRate": 76.66666666666667,
+          "minutes": 15,
+          "multiplier": 1,
+          "status": "completed"
+        },
+        "mimo-v2.6-pro": {
+          "rawScore": 77,
+          "rawMax": 90,
+          "finalScore": 77,
+          "finalMax": 90,
+          "finalRate": 85.55555555555556,
+          "minutes": 30,
+          "multiplier": 1,
+          "status": "completed"
+        }
+      },
+      "scoresUrl": "meme-bench/meme-bench.scores.json"
     }
   ]
 };

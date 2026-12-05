@@ -24,7 +24,7 @@
    重新生成时会被保留。
    ============================================================ */
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -143,6 +143,22 @@ function findResults(projectDir, projectId) {
   return found ? join(projectDir, found) : null;
 }
 
+function findMemeScores(projectDir, projectId) {
+  const preferred = join(projectDir, projectId + '.scores.json');
+  if (existsSync(preferred)) return preferred;
+  const found = readdirSync(projectDir)
+    .find((name) => name.toLowerCase().endsWith('.scores.json'));
+  return found ? join(projectDir, found) : null;
+}
+
+function findMemePoints(projectDir, projectId) {
+  const preferred = join(projectDir, projectId + '.points.json');
+  if (existsSync(preferred)) return preferred;
+  const found = readdirSync(projectDir)
+    .find((name) => name.toLowerCase().endsWith('.points.json'));
+  return found ? join(projectDir, found) : null;
+}
+
 function readJson(file, label) {
   try {
     const parsed = JSON.parse(readFileSync(file, 'utf8'));
@@ -229,8 +245,62 @@ function scan() {
       const old = previousProjects.get(projectId) || {};
       const metaFile = findMeta(projectDir, projectId);
       const meta = metaFile ? readJson(metaFile, 'meta') : {};
+      /* 素材与评分可以先行准备；标记 draft 的项目在网页设计完成前不参与构建。 */
+      if (meta.draft === true) return;
       const chances = Number(meta.chances) || 0;
       const preview = String(meta.preview || old.preview || '').trim().toLowerCase();
+
+      /* 梗图题：<项目>.scores.json + meme/*.webp + <项目>.points.json */
+      const memeScoresFile = findMemeScores(projectDir, projectId);
+      if (memeScoresFile) {
+        const promptFile = findPrompt(projectDir, projectId);
+        const pointsFile = findMemePoints(projectDir, projectId);
+        const pointsData = pointsFile ? readJson(pointsFile, 'points') : {};
+        const scoresData = readJson(memeScoresFile, 'scores');
+        const memeDir = join(projectDir, 'meme');
+        const imageNames = existsSync(memeDir)
+          ? readdirSync(memeDir, { withFileTypes: true })
+            .filter((entry) => entry.isFile() && /^\d+\.webp$/i.test(entry.name))
+            .map((entry) => entry.name)
+            .sort((a, b) => Number(a.replace(/\D/g, '')) - Number(b.replace(/\D/g, '')))
+          : [];
+        const images = imageNames.map((name) => {
+          const id = Number(name.replace(/\.webp$/i, ''));
+          return {
+            id: id,
+            image: toUrl(join(memeDir, name)),
+            points: Array.isArray((pointsData.points || {})[String(id)])
+              ? pointsData.points[String(id)]
+              : []
+          };
+        });
+        const models = Array.isArray(scoresData.models) ? scoresData.models : [];
+        models.forEach((model) => {
+          const id = String(model.id || '').trim();
+          const name = String(model.name || '').trim();
+          if (id && name && (!modelLabels[id] || modelLabels[id] === id)) {
+            modelLabels[id] = name;
+          }
+        });
+        projects.push({
+          id: projectId,
+          title: old.title || '梗图冲浪',
+          summary: old.summary || '看模型能不能真正看懂梗图，而不只是把画面描述一遍。',
+          type: 'meme',
+          tier: 'special',
+          order: Number(meta.order) || Number(old.order) || 0,
+          prompt: promptFile ? readFileSync(promptFile, 'utf8').trim() : (old.prompt || ''),
+          promptUrl: '',
+          source: pointsData.source || {},
+          images: images,
+          pointsUrl: pointsFile ? toUrl(pointsFile) : '',
+          models: models,
+          scores: (scoresData.scores && typeof scoresData.scores === 'object') ? scoresData.scores : {},
+          attempts: (scoresData.attempts && typeof scoresData.attempts === 'object') ? scoresData.attempts : {},
+          scoresUrl: toUrl(memeScoresFile)
+        });
+        return;
+      }
 
       /* 文字题：有 <项目>.results.json 时，不扫描实测目录，直接构造成绩单型项目 */
       const resultsFile = findResults(projectDir, projectId);
@@ -505,6 +575,93 @@ function validateData(data) {
       issues.push(project.id + '：项目 ID 重复');
     }
     projectIds.add(project.id);
+
+    if (project.type === 'meme') {
+      if (!String(project.prompt || '').trim()) issues.push(project.id + '：缺少 prompt');
+      if (!project.source || !project.source.note) issues.push(project.id + '：缺少图片来源说明');
+
+      const images = Array.isArray(project.images) ? project.images : [];
+      if (!images.length) issues.push(project.id + '：图片数量不能为 0');
+      images.forEach((image, index) => {
+        if (image.id !== index + 1) {
+          issues.push(project.id + '：图片编号必须从 1 开始连续，当前第 ' + (index + 1) +
+            ' 项是 #' + image.id);
+        }
+        if (!image.image || !existsSync(join(root, image.image))) {
+          issues.push(project.id + ' / #' + image.id + '：图片文件不存在');
+        }
+        if (!Array.isArray(image.points) || !image.points.length) {
+          issues.push(project.id + ' / #' + image.id + '：缺少梗点');
+        }
+      });
+
+      const models = Array.isArray(project.models) ? project.models : [];
+      const modelIds = new Set();
+      models.forEach((model) => {
+        const id = String(model.id || '').trim();
+        const name = String(model.name || '').trim();
+        const harness = String(model.harness || '').trim();
+        if (!id || !name || !harness) {
+          issues.push(project.id + '：模型必须包含 id / name / harness');
+        }
+        if (id && modelIds.has(id)) issues.push(project.id + '：模型 id 重复：' + id);
+        if (id) modelIds.add(id);
+      });
+
+      const scores = project.scores && typeof project.scores === 'object' ? project.scores : {};
+      const rawByModel = new Map();
+      Object.keys(scores).forEach((questionId) => {
+        const number = Number(questionId);
+        if (!Number.isInteger(number) || number < 1 || number > images.length) {
+          issues.push(project.id + '：评分题号越界：' + questionId);
+          return;
+        }
+        Object.keys(scores[questionId] || {}).forEach((modelId) => {
+          const value = scores[questionId][modelId];
+          if (!modelIds.has(modelId)) {
+            issues.push(project.id + ' / #' + questionId + '：评分引用了未登记模型 ' + modelId);
+          }
+          if (!Number.isInteger(value) || value < 0 || value > 3) {
+            issues.push(project.id + ' / #' + questionId + ' / ' + modelId +
+              '：分数必须是 0、1、2 或 3');
+          } else {
+            rawByModel.set(modelId, (rawByModel.get(modelId) || 0) + value);
+          }
+        });
+      });
+
+      const attempts = project.attempts && typeof project.attempts === 'object'
+        ? project.attempts
+        : {};
+      models.forEach((model) => {
+        const attempt = attempts[model.id];
+        if (!attempt) {
+          issues.push(project.id + ' / ' + model.id + '：缺少 attempts 用时记录');
+          return;
+        }
+        const minutes = Number(attempt.minutes);
+        if (!Number.isFinite(minutes) || minutes < 0) {
+          issues.push(project.id + ' / ' + model.id + '：完成用时必须是不小于 0 的分钟数');
+        }
+        if (attempt.rawScore !== null && attempt.rawScore !== undefined) {
+          const expectedRaw = rawByModel.get(model.id) || 0;
+          if (Number(attempt.rawScore) !== expectedRaw) {
+            issues.push(project.id + ' / ' + model.id + '：原始分与逐题分合计不一致');
+          }
+        }
+        const maxScore = images.length * 3;
+        const expectedFinal = minutes > 60
+          ? 0
+          : (minutes > 40 ? (rawByModel.get(model.id) || 0) * 0.5 : (rawByModel.get(model.id) || 0));
+        if (Math.abs(Number(attempt.finalScore) - expectedFinal) > 0.001) {
+          issues.push(project.id + ' / ' + model.id + '：最终分与用时折算规则不一致');
+        }
+        if (Number(attempt.finalMax) !== maxScore) {
+          issues.push(project.id + ' / ' + model.id + '：finalMax 应为 ' + maxScore);
+        }
+      });
+      return;
+    }
 
     if (project.type === 'text') {
       if (!String(project.prompt || '').trim()) issues.push(project.id + '：缺少 prompt');
@@ -811,6 +968,7 @@ function main() {
     ' */\n' +
     'window.HOTBENCH_DATA = ' + JSON.stringify(data, null, 2) + ';\n';
 
+  if (existsSync(outFile)) copyFileSync(outFile, outFile + '.bak');
   writeFileSync(outFile, body, 'utf8');
 
   /* 为每个项目生成 /<项目>/index.html 详情页 */

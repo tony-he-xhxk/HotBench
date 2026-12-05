@@ -24,6 +24,8 @@
 
   /* 文字赛题的完整 prompt 由说明与全部题目合并而成，点击后在大弹窗中阅读。 */
   var textPrompts = {};
+  var memeImages = {};
+  var MEME_HOME_SCHEME = new URLSearchParams(window.location.search).get('memeHome') || 'mosaic';
 
   var el = {
     projects: document.getElementById('projects'),
@@ -525,8 +527,342 @@
     return node;
   }
 
+  /* ---------- 梗图题 ---------- */
+
+  function memeRateClass(rate) {
+    return rate >= 75 ? 'meme-high' : (rate >= 60 ? 'meme-mid' : 'meme-low');
+  }
+
+  function memeRules() {
+    return '每题满分 3 分：图片信息识别错误或没识别出来得 0 分；信息识别正确但没抓到梗点得 1 分；' +
+      '抓住部分梗点得 2 分；抓住全部梗点得 3 分。单次原始满分 90 分。' +
+      '完成用时超过 40 分钟，最终分按 50% 折算；超过 60 分钟，最终分记 0。';
+  }
+
+  function memeTotals(project) {
+    var images = project.images || [];
+    var scores = project.scores || {};
+    var attempts = project.attempts || {};
+    var max = images.length * 3;
+
+    return (project.models || []).map(function (model) {
+      var rawScore = 0;
+      var answered = 0;
+      images.forEach(function (image) {
+        var value = (scores[String(image.id)] || {})[model.id];
+        if (value === 0 || value === 1 || value === 2 || value === 3) {
+          rawScore += value;
+          answered += 1;
+        }
+      });
+
+      var attempt = attempts[model.id] || {};
+      var minutes = Number(attempt.minutes);
+      var hasMinutes = Number.isFinite(minutes);
+      var finalScore = attempt.finalScore === null || attempt.finalScore === undefined
+        ? rawScore
+        : Number(attempt.finalScore);
+      var finalMax = Number(attempt.finalMax) || max;
+      return {
+        model: model,
+        rawScore: attempt.rawScore === null ? null : rawScore,
+        rawMax: max,
+        rawRate: attempt.rawScore === null || !max ? null : (rawScore / max) * 100,
+        finalScore: finalScore,
+        finalMax: finalMax,
+        finalRate: finalMax ? (finalScore / finalMax) * 100 : 0,
+        minutes: hasMinutes ? minutes : null,
+        answered: answered,
+        attempt: attempt
+      };
+    }).filter(function (item) {
+      return item.answered > 0 || Object.keys(item.attempt).length > 0;
+    }).sort(function (a, b) {
+      return b.finalRate - a.finalRate || a.model.name.localeCompare(b.model.name);
+    });
+  }
+
+  function memeOverall(project) {
+    var totals = memeTotals(project);
+    var total = totals.reduce(function (sum, item) { return sum + item.finalScore; }, 0);
+    var max = totals.reduce(function (sum, item) { return sum + item.finalMax; }, 0);
+    return { total: total, max: max, rate: max ? (total / max) * 100 : 0 };
+  }
+
+  function memeQuestionRates(project, totals) {
+    var scores = project.scores || {};
+    var scoredModels = totals.filter(function (item) { return item.answered > 0; });
+    return (project.images || []).map(function (image) {
+      var sum = scoredModels.reduce(function (total, item) {
+        var value = (scores[String(image.id)] || {})[item.model.id];
+        return total + (value === 0 || value === 1 || value === 2 || value === 3 ? value : 0);
+      }, 0);
+      return {
+        image: image,
+        rate: scoredModels.length ? (sum / (scoredModels.length * 3)) * 100 : null
+      };
+    });
+  }
+
+  function memeBarHtml(item) {
+    var finalPct = Math.max(0, Math.min(100, item.finalRate));
+    var penalty = item.minutes !== null && item.minutes > 40;
+    var lostPct = 0;
+    var label = '';
+
+    if (item.minutes !== null && item.minutes > 60) {
+      lostPct = Math.max(0, 100 - finalPct);
+      label = '回答超过60min扣除100%';
+    } else if (item.minutes !== null && item.minutes > 40) {
+      var rawPct = item.rawRate === null ? finalPct : Math.max(finalPct, Math.min(100, item.rawRate));
+      lostPct = Math.max(0, rawPct - finalPct);
+      label = '回答超过40min扣除50%';
+    }
+
+    var lost = penalty
+      ? '<span class="meme-bar-lost" style="left:' + finalPct.toFixed(2) +
+        '%;width:' + lostPct.toFixed(2) + '%"><span>' + escapeHtml(label) + '</span></span>'
+      : '';
+    return '<div class="meme-bar">' +
+      '<span class="meme-bar-fill ' + memeRateClass(item.finalRate) +
+        '" style="width:' + finalPct.toFixed(2) + '%"></span>' + lost +
+    '</div>';
+  }
+
+  function memeLeaderboard(totals) {
+    if (!totals.length) return '<p class="empty-tip">还没有模型成绩。</p>';
+
+    return '<div class="leaderboard">' + totals.map(function (item, index) {
+      var cls = memeRateClass(item.finalRate);
+      var sub = item.minutes === null
+        ? '最终 ' + item.finalScore + ' / ' + item.finalMax + ' 分'
+        : '最终 ' + item.finalScore + ' / ' + item.finalMax + ' 分 · 用时 ' + item.minutes + ' 分钟';
+      if (item.rawScore !== null && item.minutes !== null && item.minutes > 40) {
+        sub += ' · 原分 ' + item.rawScore + ' / ' + item.rawMax;
+      }
+      if (item.minutes !== null && item.minutes > 60) sub = '最终 0 / ' + item.finalMax + ' 分 · 用时 ' + item.minutes + ' 分钟';
+
+      return '<div class="lb-row meme-row">' +
+        '<div class="lb-rank' + (index < 3 ? ' top' : '') + '">' + (index + 1) + '</div>' +
+        '<div class="lb-who">' +
+          '<div class="lb-name">' + escapeHtml(item.model.name) +
+            '<span class="harness-tag">× ' + escapeHtml(harnessLabel(item.model.harness)) + '</span></div>' +
+          '<div class="lb-sub">' + escapeHtml(sub) + '</div>' +
+        '</div>' +
+        memeBarHtml(item) +
+        '<div class="lb-rate ' + cls + '">' + formatRate(item.finalRate) + '</div>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function memeGalleryHtml(project, totals) {
+    var rates = memeQuestionRates(project, totals);
+    var source = project.source || {};
+    var sourceLine = source.note || (source.name ? '素材来源：' + source.name : '');
+
+    return '<section class="meme-gallery-section">' +
+      '<div class="meme-gallery-head">' +
+        '<div><h3 class="text-section-title">30 张梗图逐题情况</h3>' +
+          (sourceLine ? '<p class="meme-source">' + escapeHtml(sourceLine) + '</p>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="meme-gallery">' + rates.map(function (row) {
+        var image = row.image;
+        var title = '第 ' + image.id + ' 题梗图';
+        memeImages[project.id + ':' + image.id] = { src: image.image, title: title };
+        return '<article class="meme-card">' +
+          '<button class="meme-thumb" type="button" data-meme-project="' + escapeHtml(project.id) +
+            '" data-meme-id="' + image.id + '" data-title="' + escapeHtml(title) + '">' +
+            '<span class="meme-img-window"><img src="' + escapeHtml(image.image) +
+              '" alt="' + escapeHtml(title) + '" loading="lazy"></span>' +
+            '<span class="meme-thumb-zoom">点击看大图</span>' +
+          '</button>' +
+          '<div class="meme-card-body">' +
+            '<div class="meme-card-meta">' +
+              '<strong>#' + String(image.id).padStart(2, '0') + '</strong>' +
+              '<span class="meme-qrate ' + (row.rate === null ? 'pending' : memeRateClass(row.rate)) + '">' +
+                (row.rate === null ? '本题得分率待测' : '本题得分率 ' + formatRate(row.rate)) +
+              '</span>' +
+            '</div>' +
+            '<div class="meme-points">' +
+              (image.points || []).map(function (point) {
+                return '<span class="meme-point">' + escapeHtml(point) + '</span>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('') + '</div>' +
+    '</section>';
+  }
+
+  function memeTopModels(project) {
+    return memeTotals(project).slice(0, 3);
+  }
+
+  function memeHomeMosaic(project) {
+    var top = memeTopModels(project);
+    var rates = memeQuestionRates(project, memeTotals(project)).filter(function (row) {
+      return row.rate !== null;
+    });
+    var easiest = rates.slice().sort(function (a, b) {
+      return b.rate - a.rate || a.image.id - b.image.id;
+    }).slice(0, 3);
+    var hardest = rates.slice().sort(function (a, b) {
+      return a.rate - b.rate || a.image.id - b.image.id;
+    }).slice(0, 3).reverse();
+    var pickedIds = {};
+    var picks = [];
+
+    easiest.forEach(function (row) {
+      if (!pickedIds[row.image.id]) {
+        pickedIds[row.image.id] = true;
+        picks.push({ row: row, kind: 'easy' });
+      }
+    });
+    hardest.forEach(function (row) {
+      if (!pickedIds[row.image.id]) {
+        pickedIds[row.image.id] = true;
+        picks.push({ row: row, kind: 'hard' });
+      }
+    });
+    if (!picks.length) {
+      picks = (project.images || []).slice(0, 6).map(function (image) {
+        return { row: { image: image, rate: null }, kind: 'pending' };
+      });
+    }
+
+    return '<div class="meme-home-mosaic">' +
+      '<div class="meme-home-mosaic-grid">' + picks.map(function (pick) {
+        var label = pick.kind === 'pending'
+          ? '待测 · #' + String(pick.row.image.id).padStart(2, '0')
+          : (pick.kind === 'easy' ? '易' : '难') + ' · #' +
+            String(pick.row.image.id).padStart(2, '0') + ' · ' + formatRate(pick.row.rate);
+        return '<div class="meme-home-mosaic-img"><img src="' + escapeHtml(pick.row.image.image) +
+          '" alt="第 ' + pick.row.image.id + ' 题梗图" loading="lazy">' +
+          '<span class="meme-home-pick is-' + pick.kind + '">' + escapeHtml(label) + '</span></div>';
+      }).join('') + '</div>' +
+      '<div class="meme-home-summary">' +
+        '<div><strong>' + (project.images || []).length + '</strong><span>张梗图</span></div>' +
+        '<div><strong>' + (project.models || []).length + '</strong><span>位选手</span></div>' +
+        '<div class="meme-home-best"><span>当前最佳</span><strong>' +
+          (top[0] ? escapeHtml(top[0].model.name) + ' ' + formatRate(top[0].finalRate) : '等待实测') +
+        '</strong></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function memeHomeEditorial(project) {
+    var images = project.images || [];
+    var hero = images[21] || images[0];
+    var top = memeTopModels(project);
+    return '<div class="meme-home-editorial">' +
+      '<div class="meme-home-hero">' +
+        (hero ? '<img src="' + escapeHtml(hero.image) + '" alt="精选梗图" loading="lazy">' : '') +
+        '<span>本期精选 · #' + String(hero ? hero.id : 1).padStart(2, '0') + '</span>' +
+      '</div>' +
+      '<div class="meme-home-editorial-side">' +
+        '<h3>看看模型是不是真的懂梗</h3>' +
+        '<p>' + images.length + ' 张梗图 · ' + (project.models || []).length + ' 位选手 · 原始满分 ' +
+          (images.length * 3) + ' 分</p>' +
+        '<div class="meme-home-top3">' +
+          (top.length ? top.map(function (item, index) {
+            return '<div><span>' + (index + 1) + '</span><b>' + escapeHtml(item.model.name) +
+              '</b><em class="' + memeRateClass(item.finalRate) + '">' + formatRate(item.finalRate) + '</em></div>';
+          }).join('') : '<p class="empty-tip">排行榜等待实测</p>') +
+        '</div>' +
+        '<div class="meme-home-thumbs">' + images.slice(0, 4).map(function (image) {
+          return '<img src="' + escapeHtml(image.image) + '" alt="第 ' + image.id + ' 题" loading="lazy">';
+        }).join('') + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function memeHomeStrip(project) {
+    var top = memeTopModels(project);
+    return '<div class="meme-home-strip">' +
+      '<div class="meme-home-strip-images">' + (project.images || []).slice(0, 6).map(function (image) {
+        return '<div><img src="' + escapeHtml(image.image) + '" alt="第 ' + image.id + ' 题" loading="lazy">' +
+          '<span>#' + String(image.id).padStart(2, '0') + '</span></div>';
+      }).join('') + '</div>' +
+      '<div class="meme-home-strip-footer">' +
+        '<span>' + (project.images || []).length + ' 张梗图 · ' + (project.models || []).length + ' 位选手</span>' +
+        '<span>' + (top[0] ? '当前第一：' + escapeHtml(top[0].model.name) + ' · ' + formatRate(top[0].finalRate) : '等待模型实测') + '</span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function memeHomePreview(project) {
+    if (MEME_HOME_SCHEME === 'editorial') return memeHomeEditorial(project);
+    if (MEME_HOME_SCHEME === 'strip') return memeHomeStrip(project);
+    return memeHomeMosaic(project);
+  }
+
+  function buildMemeProject(project, mode) {
+    var images = project.images || [];
+    var models = project.models || [];
+    var totals = memeTotals(project);
+    var overall = memeOverall(project);
+    var detail = mode === 'detail';
+    var maxScore = images.length * 3;
+    var chips = [
+      images.length + ' 张梗图',
+      models.length + ' 位选手',
+      '原始满分 ' + maxScore
+    ].map(function (text) {
+      return '<span class="chip">' + escapeHtml(text) + '</span>';
+    }).join('');
+
+    var promptBox = '';
+    if (project.prompt) {
+      textPrompts[project.id] = {
+        title: (project.title || project.id) + ' · 完整 prompt',
+        text: project.prompt
+      };
+      promptBox = '<button class="prompt-long" type="button" data-prompt-project="' +
+        escapeHtml(project.id) + '">由于原始 prompt 太长，请点击此处查看完整内容</button>';
+    }
+
+    var body = detail
+      ? '<p class="project-rules">' + escapeHtml(memeRules()) + '</p>' +
+        '<section class="text-section"><h3 class="text-section-title">模型得分排行榜</h3>' +
+          memeLeaderboard(totals) +
+        '</section>' +
+        memeGalleryHtml(project, totals)
+      : memeHomePreview(project) +
+        '<div class="more-row"><a class="more-link" href="' +
+          encodeURIComponent(project.id) + '/">查看更多 →</a></div>';
+
+    var node = document.createElement('article');
+    node.className = 'project meme-project';
+    node.dataset.project = project.id;
+    node.innerHTML = '' +
+      '<div class="project-head">' +
+        '<div class="project-info">' +
+          '<div class="project-name-row">' +
+            '<h2 class="project-name">' + escapeHtml(project.title || project.id) + '</h2>' +
+            '<span class="special-badge meme-badge">特别赛题 · 梗图理解</span>' +
+          '</div>' +
+          (project.title && project.title !== project.id
+            ? '<p class="project-title">' + escapeHtml(project.id) + '</p>'
+            : '') +
+          '<div class="project-meta">' + chips + '</div>' +
+        '</div>' +
+        '<div class="score-box">' +
+          '<span class="score-label">总得分率</span>' +
+          '<strong class="score-value">' + (overall.max ? formatRate(overall.rate) : '待测') + '</strong>' +
+          '<span class="score-detail">' + overall.total + ' / ' + overall.max + ' 分</span>' +
+        '</div>' +
+      '</div>' +
+      promptBox +
+      body;
+
+    refreshProject(node, project);
+    return node;
+  }
+
   function buildProject(project, mode) {
     if (project.type === 'text') return buildTextProject(project, mode);
+    if (project.type === 'meme') return buildMemeProject(project, mode);
 
     var runs = project.runs || [];
     var models = unique(runs.map(function (run) { return run.model; }));
@@ -808,6 +1144,17 @@
     el.lbClose.focus();
   }
 
+  function openLightboxImage(file, title) {
+    el.lbTitle.textContent = title || '';
+    el.lbOpen.hidden = false;
+    el.lbOpen.setAttribute('href', file);
+    el.lbBody.innerHTML = '<div class="meme-lightbox-image"><img src="' +
+      escapeHtml(file) + '" alt="' + escapeHtml(title || '') + '"></div>';
+    el.lightbox.hidden = false;
+    document.body.classList.add('lightbox-open');
+    el.lbClose.focus();
+  }
+
   /* 异常文本：放大后显示完整内容，不提供「在新标签页打开」 */
   function openLightboxText(title, text, variant) {
     el.lbTitle.textContent = title || '';
@@ -949,12 +1296,12 @@
     applyFilter();
 
     var totalRuns = 0;
-    var textCount = 0;
+    var scoredCount = 0;
     var modelSet = [];
     var harnessSet = [];
     projects.forEach(function (project) {
-      if (project.type === 'text') {
-        textCount += 1;
+      if (project.type === 'text' || project.type === 'meme') {
+        scoredCount += 1;
         (project.models || []).forEach(function (model) {
           if (modelSet.indexOf(model.id) === -1) modelSet.push(model.id);
           if (model.harness && harnessSet.indexOf(model.harness) === -1) harnessSet.push(model.harness);
@@ -968,7 +1315,7 @@
       });
     });
     el.heroNote.textContent = projects.length + ' 个 benchmark · ' + totalRuns + ' 次实测' +
-      (textCount ? ' · ' + textCount + ' 个文字题' : '') + ' · ' +
+      (scoredCount ? ' · ' + scoredCount + ' 个计分题' : '') + ' · ' +
       modelSet.length + ' 个模型 × ' + harnessSet.length + ' 个 Harness';
   }
 
@@ -1001,6 +1348,15 @@
 
   /* 事件委托：点预览图放大 */
   el.projects.addEventListener('click', function (event) {
+    var memeThumb = event.target.closest ? event.target.closest('.meme-thumb') : null;
+    if (memeThumb) {
+      var key = memeThumb.getAttribute('data-meme-project') + ':' +
+        memeThumb.getAttribute('data-meme-id');
+      var meme = memeImages[key];
+      if (meme) openLightboxImage(meme.src, meme.title);
+      return;
+    }
+
     var promptButton = event.target.closest ? event.target.closest('[data-prompt-project]') : null;
     if (promptButton) {
       var prompt = textPrompts[promptButton.getAttribute('data-prompt-project')];

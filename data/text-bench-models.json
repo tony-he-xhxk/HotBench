@@ -1,0 +1,60 @@
+{
+  "_说明": "文字理解与梗图理解 benchmark 共用的模型目录。id 是稳定本地键；name 是网页显示名；scores 文件只保存该题实际参赛的模型。",
+  "models": [
+    {
+      "id": "DeepSeek-V4.1-Flash-1017",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "hy4-preview",
+      "name": "Hy4-Preview",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "Hy4",
+      "name": "Hy4",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "mimo-v2.6-pro",
+      "name": "MiMo-V2.6-Pro",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "MiniMax-M3.1-Flash",
+      "name": "MiniMax-M3.1-Flash",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "space-bunny",
+      "name": "Space-Bunny",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "step-5-preview",
+      "name": "Step-5-Preview",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "hy4-flash",
+      "name": "Hy4 flash",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "step-5",
+      "name": "Step-5",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax-M4",
+      "harness": "workbuddy"
+    }
+  ]
+}
