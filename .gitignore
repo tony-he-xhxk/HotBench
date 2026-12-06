@@ -21,6 +21,7 @@ _*.md
 
 # ===== AI 助手本地数据 =====
 .workbuddy/
+AGENTS.md
 
 # ===== 依赖（当前站点无需构建，仅备将来使用）=====
 node_modules/
