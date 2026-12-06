@@ -17,6 +17,7 @@ tmp/
 *.log
 *.bak
 *.local.html
+_*.md
 
 # ===== 依赖（当前站点无需构建，仅备将来使用）=====
 node_modules/
