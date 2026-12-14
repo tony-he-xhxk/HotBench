@@ -55,6 +55,11 @@
       "id": "minimax-m4",
       "name": "MiniMax-M4",
       "harness": "workbuddy"
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "harness": "workbuddy"
     }
   ]
 }

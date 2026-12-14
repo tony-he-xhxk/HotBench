@@ -3,6 +3,11 @@
   "chances": 2,
   "preview": "live",
   "order": 2,
+  "entryOrder": [
+    "deepseek-v4-1-flash-1214.workbuddy",
+    "deepseek-v4-1-flash-1214.deepseek-harness",
+    "deepseek-v4-1-flash-1214.codex"
+  ],
   "lights": {
     "deepseek-v41-flash.codex.1": "red",
     "deepseek-v41-flash.codex.2": "green",
@@ -43,6 +48,11 @@
     "step-5.trae-cn.2":"green",
     "minimax-m4.workbuddy.1":"green",
     "minimax-m4.trae-cn.1":"red",
-    "minimax-m4.trae-cn.2":"green"
+    "minimax-m4.trae-cn.2":"green",
+    "deepseek-v4-1-flash-1214.workbuddy.1":"green",
+    "deepseek-v4-1-flash-1214.deepseek-harness.1":"red",
+    "deepseek-v4-1-flash-1214.deepseek-harness.2":"green",
+    "deepseek-v4-1-flash-1214.codex.1":"red",
+    "deepseek-v4-1-flash-1214.codex.2":"green"
   }
 }

@@ -23,7 +23,8 @@ window.HOTBENCH_DATA = {
       "Hy4": "Hy4",
       "hy4-flash": "Hy4 flash",
       "step-5": "Step-5",
-      "minimax-m4": "MiniMax-M4"
+      "minimax-m4": "MiniMax-M4",
+      "deepseek-v4-1-flash-1214": "DeepSeek-V4.1-Flash-1214"
     },
     "harnesses": {
       "codex": "Codex",
@@ -72,7 +73,10 @@ window.HOTBENCH_DATA = {
         "step-5.workbuddy",
         "step-5.trae-cn",
         "minimax-m4.workbuddy",
-        "minimax-m4.trae-cn"
+        "minimax-m4.trae-cn",
+        "deepseek-v4-1-flash-1214.workbuddy",
+        "deepseek-v4-1-flash-1214.deepseek-harness",
+        "deepseek-v4-1-flash-1214.codex"
       ],
       "reviews": {
         "deepseek-v41-flash.codex": "一轮通过。蛇是一格一格跳的复古手感，但蛇身连贯、画面干净。",
@@ -96,10 +100,40 @@ window.HOTBENCH_DATA = {
         "step-5.workbuddy": "一轮通过，逻辑正确，没有延迟。",
         "step-5.trae-cn": "一轮通过，逻辑正确，没有延迟。",
         "minimax-m4.workbuddy": "一轮通过，逻辑正确，没有延迟，但是蛇没画眼睛。",
-        "minimax-m4.trae-cn": "一轮通过，逻辑正确，没有延迟，但是蛇没画眼睛。"
+        "minimax-m4.trae-cn": "一轮通过，逻辑正确，没有延迟，但是蛇没画眼睛。",
+        "deepseek-v4-1-flash-1214.workbuddy": "一轮通过，逻辑正确，没有延迟，蛇连贯运动，旁边的提示文字做得很好；还做了吃到东西时候的特效和三档速度，不错。",
+        "deepseek-v4-1-flash-1214.deepseek-harness": "逻辑正确，没有延迟，但是有没必要的Hero文案，将游戏挤在右侧小区域内，体验感不够好；移动端操作手感不好。",
+        "deepseek-v4-1-flash-1214.codex": "逻辑正确，没有延迟，但是宽屏下提示文案中'SPACE'溢出所在胶囊。"
       },
       "reviewsUrl": "snake/snake.reviews.json",
       "runs": [
+        {
+          "id": "deepseek-v4-1-flash-1214.codex.1",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "codex",
+          "attempt": 1,
+          "file": "snake/snake.deepseek-v4-1-flash-1214.codex.1/snake.deepseek-v4-1-flash-1214.codex.1.html",
+          "shot": "snake/snake.deepseek-v4-1-flash-1214.codex.1/snake.deepseek-v4-1-flash-1214.codex.1.webp",
+          "tone": "yellow"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1214.deepseek-harness.1",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "deepseek-harness",
+          "attempt": 1,
+          "file": "snake/snake.deepseek-v4-1-flash-1214.deepseek-harness.1/snake.deepseek-v4-1-flash-1214.deepseek-harness.1.html",
+          "shot": "snake/snake.deepseek-v4-1-flash-1214.deepseek-harness.1/snake.deepseek-v4-1-flash-1214.deepseek-harness.1.webp",
+          "tone": "yellow"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1214.workbuddy.1",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "workbuddy",
+          "attempt": 1,
+          "file": "snake/snake.deepseek-v4-1-flash-1214.workbuddy.1/snake.deepseek-v4-1-flash-1214.workbuddy.1.html",
+          "shot": "snake/snake.deepseek-v4-1-flash-1214.workbuddy.1/snake.deepseek-v4-1-flash-1214.workbuddy.1.webp",
+          "tone": "green"
+        },
         {
           "id": "DeepSeek-V4.1-Flash-1017.codex.1",
           "model": "DeepSeek-V4.1-Flash-1017",
@@ -310,7 +344,11 @@ window.HOTBENCH_DATA = {
       "chances": 2,
       "preview": "live",
       "order": 2,
-      "entryOrder": [],
+      "entryOrder": [
+        "deepseek-v4-1-flash-1214.workbuddy",
+        "deepseek-v4-1-flash-1214.deepseek-harness",
+        "deepseek-v4-1-flash-1214.codex"
+      ],
       "reviews": {
         "deepseek-v41-flash.codex": "第 1 轮就画得很完整，只是多了一只碍眼的骑行水壶；第 2 轮修掉后两轮内过关。",
         "deepseek-v41-flash.workbuddy": "第 1 轮鹈鹕的腿直接飞出去了，第 2 轮完全修好，纠错速度不错。",
@@ -333,10 +371,53 @@ window.HOTBENCH_DATA = {
         "step-5.workbuddy": "第 1 轮自行车未与地面平行；脚没在动；远端的腿和近端的腿都在车架的同一侧，应在两侧；风吹的方向错了。第 2 轮风吹的方向还是没修好，后面轮子视觉效果很奇怪，仍然不通过。",
         "step-5.trae-cn": "第 1 轮云飘的方向错误并且跳变，鹈鹕眼睛在某时刻也跳一下；第 2 轮修复完毕。",
         "minimax-m4.workbuddy": "第 1 轮运动逻辑和空间位置都正确，一轮通过。",
-        "minimax-m4.trae-cn": "第 1 轮脖子和头部的灰色描边层以及冠羽原本放在头部摆动组之外，没有随头一起摆动；第 2 轮修复完成。"
+        "minimax-m4.trae-cn": "第 1 轮脖子和头部的灰色描边层以及冠羽原本放在头部摆动组之外，没有随头一起摆动；第 2 轮修复完成。",
+        "deepseek-v4-1-flash-1214.workbuddy": "第 1 轮运动逻辑和空间位置都正确，另外还做了三档速度和暂停播放态，顺利通过。",
+        "deepseek-v4-1-flash-1214.deepseek-harness": "第 1 轮鹈鹕喉囊上多了一根橙线，云朵移动方向错误；第 2 轮修复完成，通过。",
+        "deepseek-v4-1-flash-1214.codex": "第 1 轮风吹动方向错误，远端腿和车架的遮挡关系不对，前后挡泥板均有一端悬空；第 2 轮修复完成。"
       },
       "reviewsUrl": "pelican-bicycle/pelican-bicycle.reviews.json",
       "runs": [
+        {
+          "id": "deepseek-v4-1-flash-1214.codex.1",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "codex",
+          "attempt": 1,
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4-1-flash-1214.codex.1/pelican-bicycle.deepseek-v4-1-flash-1214.codex.1.html",
+          "tone": "red"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1214.codex.2",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "codex",
+          "attempt": 2,
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4-1-flash-1214.codex.2/pelican-bicycle.deepseek-v4-1-flash-1214.codex.2.html",
+          "tone": "green"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1214.deepseek-harness.1",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "deepseek-harness",
+          "attempt": 1,
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4-1-flash-1214.deepseek-harness.1/pelican-bicycle.deepseek-v4-1-flash-1214.deepseek-harness.1.html",
+          "tone": "red"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1214.deepseek-harness.2",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "deepseek-harness",
+          "attempt": 2,
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4-1-flash-1214.deepseek-harness.2/pelican-bicycle.deepseek-v4-1-flash-1214.deepseek-harness.2.html",
+          "tone": "green"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1214.workbuddy.1",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "workbuddy",
+          "attempt": 1,
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4-1-flash-1214.workbuddy.1/pelican-bicycle.deepseek-v4-1-flash-1214.workbuddy.1.html",
+          "tone": "green"
+        },
         {
           "id": "DeepSeek-V4.1-Flash-1017.codex.1",
           "model": "DeepSeek-V4.1-Flash-1017",
@@ -675,16 +756,42 @@ window.HOTBENCH_DATA = {
         "DeepSeek-V4.1-Flash-1017.codex",
         "DeepSeek-V4.1-Flash-1017.workbuddy",
         "DeepSeek-V4.1-Flash-1017.trae-cn",
-        "minimax-m4.workbuddy"
+        "minimax-m4.workbuddy",
+        "deepseek-v4-1-flash-1214.workbuddy"
       ],
       "reviews": {
         "DeepSeek-V4.1-Flash-1017.codex": "第 1 轮，自动车停在了面馆，离居民楼还有一段距离就显示已送达，第 2 轮修复完毕。",
         "DeepSeek-V4.1-Flash-1017.workbuddy": "第 1 轮逻辑全部正常，一轮通关。",
         "DeepSeek-V4.1-Flash-1017.trae-cn": "前两轮均因思考过程太长超出限制，被Harness异常打断，两轮均无成品即视为放弃第3轮参赛，最终没有成品。",
-        "minimax-m4.workbuddy": "第 1 轮红绿灯朝向不对，视觉上像是行人的红绿灯，行人闯红灯了；第 2 轮红绿灯朝向修正，通关。"
+        "minimax-m4.workbuddy": "第 1 轮红绿灯朝向不对，视觉上像是行人的红绿灯，行人闯红灯了；第 2 轮红绿灯朝向修正，通关。",
+        "deepseek-v4-1-flash-1214.workbuddy": "第 1 轮车牌朝向不对，第 2 轮车牌朝向仍不对，并且连接的车牌的杆与车身脱节，第 3 轮修复过关。"
       },
       "reviewsUrl": "panda-waimai/panda-waimai.reviews.json",
       "runs": [
+        {
+          "id": "deepseek-v4-1-flash-1214.workbuddy.1",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "workbuddy",
+          "attempt": 1,
+          "file": "panda-waimai/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.1/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.1.html",
+          "tone": "red"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1214.workbuddy.2",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "workbuddy",
+          "attempt": 2,
+          "file": "panda-waimai/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.2/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.2.html",
+          "tone": "red"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1214.workbuddy.3",
+          "model": "deepseek-v4-1-flash-1214",
+          "harness": "workbuddy",
+          "attempt": 3,
+          "file": "panda-waimai/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.3/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.3.html",
+          "tone": "green"
+        },
         {
           "id": "DeepSeek-V4.1-Flash-1017.codex.1",
           "model": "DeepSeek-V4.1-Flash-1017",
@@ -853,6 +960,11 @@ window.HOTBENCH_DATA = {
           "id": "minimax-m4",
           "name": "MiniMax-M4",
           "harness": "workbuddy"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1214",
+          "name": "DeepSeek-V4.1-Flash-1214",
+          "harness": "workbuddy"
         }
       ],
       "scores": {
@@ -867,7 +979,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "2": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -880,7 +993,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 1,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "3": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -893,7 +1007,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 0
+          "minimax-m4": 0,
+          "deepseek-v4-1-flash-1214": 1
         },
         "4": {
           "DeepSeek-V4.1-Flash-1017": 1,
@@ -906,7 +1021,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 1,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "5": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -919,7 +1035,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "6": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -932,7 +1049,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 0,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 0
         },
         "7": {
           "DeepSeek-V4.1-Flash-1017": 1,
@@ -945,7 +1063,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 0,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 1
+          "minimax-m4": 1,
+          "deepseek-v4-1-flash-1214": 2
         },
         "8": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -958,7 +1077,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "9": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -971,7 +1091,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 0,
           "hy4-flash": 2,
           "step-5": 0,
-          "minimax-m4": 0
+          "minimax-m4": 0,
+          "deepseek-v4-1-flash-1214": 2
         },
         "10": {
           "DeepSeek-V4.1-Flash-1017": 0,
@@ -984,7 +1105,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 0,
           "hy4-flash": 0,
           "step-5": 0,
-          "minimax-m4": 0
+          "minimax-m4": 0,
+          "deepseek-v4-1-flash-1214": 0
         },
         "11": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -997,7 +1119,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 1,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "12": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1010,7 +1133,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 1,
           "hy4-flash": 2,
           "step-5": 1,
-          "minimax-m4": 0
+          "minimax-m4": 0,
+          "deepseek-v4-1-flash-1214": 2
         },
         "13": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1023,7 +1147,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "14": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1036,7 +1161,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "15": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1049,7 +1175,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "16": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1062,7 +1189,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 0,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "17": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1075,7 +1203,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "18": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1088,7 +1217,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "19": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1101,7 +1231,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 1,
-          "minimax-m4": 1
+          "minimax-m4": 1,
+          "deepseek-v4-1-flash-1214": 0
         },
         "20": {
           "DeepSeek-V4.1-Flash-1017": 1,
@@ -1114,7 +1245,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 1,
           "step-5": 1,
-          "minimax-m4": 1
+          "minimax-m4": 1,
+          "deepseek-v4-1-flash-1214": 2
         },
         "21": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1127,7 +1259,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "22": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1140,7 +1273,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "23": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1153,7 +1287,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "24": {
           "DeepSeek-V4.1-Flash-1017": 0,
@@ -1166,7 +1301,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 0,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "25": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1179,7 +1315,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 1,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "26": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1192,7 +1329,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 0,
           "hy4-flash": 0,
           "step-5": 0,
-          "minimax-m4": 0
+          "minimax-m4": 0,
+          "deepseek-v4-1-flash-1214": 2
         },
         "27": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1205,7 +1343,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 0,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         },
         "28": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1218,7 +1357,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 0
         },
         "29": {
           "DeepSeek-V4.1-Flash-1017": 0,
@@ -1231,7 +1371,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 0,
           "hy4-flash": 0,
           "step-5": 2,
-          "minimax-m4": 0
+          "minimax-m4": 0,
+          "deepseek-v4-1-flash-1214": 2
         },
         "30": {
           "DeepSeek-V4.1-Flash-1017": 2,
@@ -1244,7 +1385,8 @@ window.HOTBENCH_DATA = {
           "step-5-preview": 2,
           "hy4-flash": 2,
           "step-5": 2,
-          "minimax-m4": 2
+          "minimax-m4": 2,
+          "deepseek-v4-1-flash-1214": 2
         }
       },
       "resultsUrl": "feihua-wenxue/feihua-wenxue.results.json"
@@ -1555,6 +1697,11 @@ window.HOTBENCH_DATA = {
           "id": "mimo-v2.6-pro",
           "name": "MiMo-V2.6-Pro",
           "harness": "workbuddy"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1214",
+          "name": "DeepSeek-V4.1-Flash-1214",
+          "harness": "workbuddy"
         }
       ],
       "scores": {
@@ -1567,7 +1714,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 0,
           "step-5": 0,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 0
         },
         "2": {
           "space-bunny": 3,
@@ -1578,7 +1726,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 1,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "3": {
           "space-bunny": 1,
@@ -1589,7 +1738,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 1,
           "step-5": 1,
           "glm-5.3-flash": 1,
-          "mimo-v2.6-pro": 1
+          "mimo-v2.6-pro": 1,
+          "deepseek-v4-1-flash-1214": 1
         },
         "4": {
           "space-bunny": 1,
@@ -1600,7 +1750,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 0,
-          "mimo-v2.6-pro": 0
+          "mimo-v2.6-pro": 0,
+          "deepseek-v4-1-flash-1214": 3
         },
         "5": {
           "space-bunny": 3,
@@ -1611,7 +1762,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 0,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "6": {
           "space-bunny": 3,
@@ -1622,7 +1774,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "7": {
           "space-bunny": 3,
@@ -1633,7 +1786,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 1,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 1
+          "mimo-v2.6-pro": 1,
+          "deepseek-v4-1-flash-1214": 3
         },
         "8": {
           "space-bunny": 3,
@@ -1644,7 +1798,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "9": {
           "space-bunny": 3,
@@ -1655,7 +1810,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "10": {
           "space-bunny": 3,
@@ -1666,7 +1822,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 1,
           "step-5": 1,
           "glm-5.3-flash": 1,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "11": {
           "space-bunny": 3,
@@ -1677,7 +1834,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 1,
           "step-5": 3,
           "glm-5.3-flash": 1,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "12": {
           "space-bunny": 1,
@@ -1688,7 +1846,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 2,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "13": {
           "space-bunny": 0,
@@ -1699,7 +1858,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 0,
           "step-5": 0,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "14": {
           "space-bunny": 3,
@@ -1710,7 +1870,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "15": {
           "space-bunny": 1,
@@ -1721,7 +1882,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 0,
           "glm-5.3-flash": 0,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "16": {
           "space-bunny": 1,
@@ -1732,7 +1894,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 1,
           "step-5": 0,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 1
+          "mimo-v2.6-pro": 1,
+          "deepseek-v4-1-flash-1214": 3
         },
         "17": {
           "space-bunny": 3,
@@ -1743,7 +1906,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "18": {
           "space-bunny": 3,
@@ -1754,7 +1918,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "19": {
           "space-bunny": 1,
@@ -1765,7 +1930,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 0,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "20": {
           "space-bunny": 3,
@@ -1776,7 +1942,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "21": {
           "space-bunny": 3,
@@ -1787,7 +1954,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 0,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "22": {
           "space-bunny": 3,
@@ -1798,7 +1966,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 1,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "23": {
           "space-bunny": 3,
@@ -1809,7 +1978,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 1,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "24": {
           "space-bunny": 1,
@@ -1820,7 +1990,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 1,
           "step-5": 1,
           "glm-5.3-flash": 1,
-          "mimo-v2.6-pro": 1
+          "mimo-v2.6-pro": 1,
+          "deepseek-v4-1-flash-1214": 1
         },
         "25": {
           "space-bunny": 1,
@@ -1831,7 +2002,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 1,
           "glm-5.3-flash": 1,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "26": {
           "space-bunny": 0,
@@ -1842,7 +2014,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "27": {
           "space-bunny": 0,
@@ -1853,7 +2026,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 1,
           "glm-5.3-flash": 0,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 0
         },
         "28": {
           "space-bunny": 1,
@@ -1864,7 +2038,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 0,
           "glm-5.3-flash": 1,
-          "mimo-v2.6-pro": 1
+          "mimo-v2.6-pro": 1,
+          "deepseek-v4-1-flash-1214": 3
         },
         "29": {
           "space-bunny": 3,
@@ -1875,7 +2050,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 3,
           "step-5": 0,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         },
         "30": {
           "space-bunny": 3,
@@ -1886,7 +2062,8 @@ window.HOTBENCH_DATA = {
           "minimax-m4": 1,
           "step-5": 0,
           "glm-5.3-flash": 3,
-          "mimo-v2.6-pro": 3
+          "mimo-v2.6-pro": 3,
+          "deepseek-v4-1-flash-1214": 3
         }
       },
       "attempts": {
@@ -1977,6 +2154,16 @@ window.HOTBENCH_DATA = {
           "finalMax": 90,
           "finalRate": 85.55555555555556,
           "minutes": 30,
+          "multiplier": 1,
+          "status": "completed"
+        },
+        "deepseek-v4-1-flash-1214": {
+          "rawScore": 80,
+          "rawMax": 90,
+          "finalScore": 80,
+          "finalMax": 90,
+          "finalRate": 88.88888888888889,
+          "minutes": 2,
           "multiplier": 1,
           "status": "completed"
         }
