@@ -20,14 +20,15 @@ function slugifyModelId(value) {
   return String(value || '')
     .trim()
     .toLowerCase()
-    .replace(/[.\s_]+/g, '-')
-    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/[\s_]+/g, '-')
+    .replace(/[^a-z0-9.-]+/g, '-')
     .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replace(/^[.-]+|[.-]+$/g, '');
 }
 
 function validModelId(value) {
-  return /^[a-z0-9][a-z0-9-]*$/.test(String(value || ''));
+  const text = String(value || '');
+  return /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/.test(text) && !/[.-]{2}/.test(text);
 }
 
 function resultFiles(root) {
@@ -248,11 +249,11 @@ export async function runTextBenchScore(options) {
     let id = '';
     while (!id) {
       const entered = (await terminal.ask(
-        '本地 ID（只允许小写字母、数字、短横线，回车用建议值）：'
+        '本地 ID（只允许小写字母、数字、短横线、点号，回车用建议值）：'
       )).trim();
       id = slugifyModelId(entered || suggestedId);
       if (!validModelId(id)) {
-        console.log('  本地 ID 不合法，请输入英文字母或数字开头的小写 slug。');
+        console.log('  本地 ID 不合法：需字母或数字开头和结尾，中间可含小写字母、数字、短横线、点号。');
         id = '';
         continue;
       }

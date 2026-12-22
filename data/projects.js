@@ -12,19 +12,20 @@ window.HOTBENCH_DATA = {
   },
   "labels": {
     "models": {
-      "deepseek-v41-flash": "DeepSeek-V4.1-Flash",
+      "deepseek-v4.1-flash": "DeepSeek-V4.1-Flash",
       "glm-5.3-flash": "GLM-5.3-Flash",
       "hy4-preview": "Hy4-Preview",
       "space-bunny": "Space-Bunny",
       "step-5-preview": "Step-5-Preview",
       "mimo-v2.6-pro": "MiMo-V2.6-Pro",
-      "DeepSeek-V4.1-Flash-1017": "DeepSeek-V4.1-Flash-1017",
-      "MiniMax-M3.1-Flash": "MiniMax-M3.1-Flash",
-      "Hy4": "Hy4",
       "hy4-flash": "Hy4 flash",
       "step-5": "Step-5",
       "minimax-m4": "MiniMax-M4",
-      "deepseek-v4-1-flash-1214": "DeepSeek-V4.1-Flash-1214"
+      "deepseek-v4.1-flash-1017": "DeepSeek-V4.1-Flash-1017",
+      "hy4": "Hy4",
+      "minimax-m3.1-flash": "MiniMax-M3.1-Flash",
+      "deepseek-v4.1-flash-1214": "DeepSeek-V4.1-Flash-1214",
+      "hy4.1-flash": "Hy4.1 flash"
     },
     "harnesses": {
       "codex": "Codex",
@@ -52,8 +53,8 @@ window.HOTBENCH_DATA = {
       "preview": "screenshot",
       "order": 1,
       "entryOrder": [
-        "deepseek-v41-flash.codex",
-        "deepseek-v41-flash.workbuddy",
+        "deepseek-v4.1-flash.codex",
+        "deepseek-v4.1-flash.workbuddy",
         "glm-5.3-flash.workbuddy",
         "glm-5.3-flash.trae-cn",
         "hy4-preview.workbuddy",
@@ -63,130 +64,132 @@ window.HOTBENCH_DATA = {
         "mimo-v2.6-pro.trae-cn",
         "step-5-preview.workbuddy",
         "step-5-preview.trae-cn",
-        "DeepSeek-V4.1-Flash-1017.codex",
-        "DeepSeek-V4.1-Flash-1017.workbuddy",
-        "DeepSeek-V4.1-Flash-1017.trae-cn",
-        "DeepSeek-V4.1-Flash-1017.deepseek-harness",
-        "MiniMax-M3.1-Flash.workbuddy",
-        "MiniMax-M3.1-Flash.trae-cn",
-        "Hy4.workbuddy",
+        "deepseek-v4.1-flash-1017.codex",
+        "deepseek-v4.1-flash-1017.workbuddy",
+        "deepseek-v4.1-flash-1017.trae-cn",
+        "deepseek-v4.1-flash-1017.deepseek-harness",
+        "minimax-m3.1-flash.workbuddy",
+        "minimax-m3.1-flash.trae-cn",
+        "hy4.workbuddy",
         "step-5.workbuddy",
         "step-5.trae-cn",
         "minimax-m4.workbuddy",
         "minimax-m4.trae-cn",
-        "deepseek-v4-1-flash-1214.workbuddy",
-        "deepseek-v4-1-flash-1214.deepseek-harness",
-        "deepseek-v4-1-flash-1214.codex"
+        "deepseek-v4.1-flash-1214.workbuddy",
+        "deepseek-v4.1-flash-1214.deepseek-harness",
+        "deepseek-v4.1-flash-1214.codex",
+        "hy4.1-flash.workbuddy"
       ],
       "reviews": {
-        "deepseek-v41-flash.codex": "一轮通过。蛇是一格一格跳的复古手感，但蛇身连贯、画面干净。",
-        "deepseek-v41-flash.workbuddy": "蛇的每节之间间隙较大，实测有可感知的延迟。",
+        "deepseek-v4.1-flash.codex": "一轮通过。蛇是一格一格跳的复古手感，但蛇身连贯、画面干净。",
+        "deepseek-v4.1-flash.workbuddy": "蛇的每节之间间隙较大，实测有可感知的延迟。",
         "glm-5.3-flash.workbuddy": "逻辑基本正确，但只能用上/下键开始，左/右键无效；移动端页面还显示不全。",
         "glm-5.3-flash.trae-cn": "逻辑基本正确，但是未做移动端适配，移动端滑动无响应。",
         "hy4-preview.workbuddy": "逻辑正确，没有延迟，有一个小瑕疵：蛇的两个眼睛竟然是一前一后的。",
-        "Hy4.workbuddy": "一轮通过，逻辑正确，没有明显问题。",
+        "hy4.workbuddy": "一轮通过，逻辑正确，没有明显问题。",
         "hy4-flash.workbuddy": "一轮通过，逻辑正确，没有延迟",
         "space-bunny.workbuddy": "一轮通过、没有延迟，交付速度也是最快的；但蛇没有眼睛，蛇身用格子染色，UI 明显偷懒。",
         "step-5-preview.workbuddy": "逻辑正确、没有延迟，但一进页面就零帧起手、蛇直接撞墙；吃豆加速 5 次后快到无法微操，体验极差。移动端显示不全。",
         "step-5-preview.trae-cn": "逻辑正确、没有延迟，但移动端窗口无法动态适配，导致虽然滑动可以显示全，但是页面滑动与游玩时滑动逻辑冲突，并且蛇可能跑出视口。",
         "mimo-v2.6-pro.workbuddy": "逻辑正确，但蛇头没画眼睛，整体观感和 Space-Bunny 很接近。",
         "mimo-v2.6-pro.trae-cn": "一轮通过，逻辑正确，没有延迟",
-        "DeepSeek-V4.1-Flash-1017.codex": "这是我见过做的最好的贪吃蛇，没有之一！移动丝滑，还做了经典和穿墙两个模式，整体界面布局很干净。",
-        "MiniMax-M3.1-Flash.workbuddy": "一轮通过，逻辑正确，没有延迟",
-        "MiniMax-M3.1-Flash.trae-cn": "点按任何按键都无法开始游戏，它甚至不让人开始游戏（恼）",
-        "DeepSeek-V4.1-Flash-1017.workbuddy": "一轮通过，逻辑正确，没有延迟",
-        "DeepSeek-V4.1-Flash-1017.trae-cn": "一轮通过，逻辑正确，没有延迟，锦上添花的是做了吃到果子时候果子碎裂的特效。",
-        "DeepSeek-V4.1-Flash-1017.deepseek-harness": "一轮通过，逻辑正确，蛇连贯运动，旁边的提示文字做得很好；还做了蛇吐舌和吃到东西时候的特效，不错。",
+        "deepseek-v4.1-flash-1017.codex": "这是我见过做的最好的贪吃蛇，没有之一！移动丝滑，还做了经典和穿墙两个模式，整体界面布局很干净。",
+        "minimax-m3.1-flash.workbuddy": "一轮通过，逻辑正确，没有延迟",
+        "minimax-m3.1-flash.trae-cn": "点按任何按键都无法开始游戏，它甚至不让人开始游戏（恼）",
+        "deepseek-v4.1-flash-1017.workbuddy": "一轮通过，逻辑正确，没有延迟",
+        "deepseek-v4.1-flash-1017.trae-cn": "一轮通过，逻辑正确，没有延迟，锦上添花的是做了吃到果子时候果子碎裂的特效。",
+        "deepseek-v4.1-flash-1017.deepseek-harness": "一轮通过，逻辑正确，蛇连贯运动，旁边的提示文字做得很好；还做了蛇吐舌和吃到东西时候的特效，不错。",
         "step-5.workbuddy": "一轮通过，逻辑正确，没有延迟。",
         "step-5.trae-cn": "一轮通过，逻辑正确，没有延迟。",
         "minimax-m4.workbuddy": "一轮通过，逻辑正确，没有延迟，但是蛇没画眼睛。",
         "minimax-m4.trae-cn": "一轮通过，逻辑正确，没有延迟，但是蛇没画眼睛。",
-        "deepseek-v4-1-flash-1214.workbuddy": "一轮通过，逻辑正确，没有延迟，蛇连贯运动，旁边的提示文字做得很好；还做了吃到东西时候的特效和三档速度，不错。",
-        "deepseek-v4-1-flash-1214.deepseek-harness": "逻辑正确，没有延迟，但是有没必要的Hero文案，将游戏挤在右侧小区域内，体验感不够好；移动端操作手感不好。",
-        "deepseek-v4-1-flash-1214.codex": "逻辑正确，没有延迟，但是宽屏下提示文案中'SPACE'溢出所在胶囊。"
+        "deepseek-v4.1-flash-1214.workbuddy": "一轮通过，逻辑正确，没有延迟，蛇连贯运动，旁边的提示文字做得很好；还做了吃到东西时候的特效和三档速度，不错。",
+        "deepseek-v4.1-flash-1214.deepseek-harness": "逻辑正确，没有延迟，但是有没必要的Hero文案，将游戏挤在右侧小区域内，体验感不够好；移动端操作手感不好。",
+        "deepseek-v4.1-flash-1214.codex": "逻辑正确，没有延迟，但是宽屏下提示文案中'SPACE'溢出所在胶囊。",
+        "hy4.1-flash.workbuddy": "移动端上下滑动的时候，不仅会滑动蛇，还会滑动页面，导致棋盘不固定。"
       },
       "reviewsUrl": "snake/snake.reviews.json",
       "runs": [
         {
-          "id": "deepseek-v4-1-flash-1214.codex.1",
-          "model": "deepseek-v4-1-flash-1214",
+          "id": "deepseek-v4.1-flash.codex.1",
+          "model": "deepseek-v4.1-flash",
           "harness": "codex",
           "attempt": 1,
-          "file": "snake/snake.deepseek-v4-1-flash-1214.codex.1/snake.deepseek-v4-1-flash-1214.codex.1.html",
-          "shot": "snake/snake.deepseek-v4-1-flash-1214.codex.1/snake.deepseek-v4-1-flash-1214.codex.1.webp",
-          "tone": "yellow"
+          "file": "snake/snake.deepseek-v4.1-flash.codex.1/snake.deepseek-v4.1-flash.codex.1.html",
+          "shot": "snake/snake.deepseek-v4.1-flash.codex.1/snake.deepseek-v4.1-flash.codex.1.webp",
+          "tone": "green"
         },
         {
-          "id": "deepseek-v4-1-flash-1214.deepseek-harness.1",
-          "model": "deepseek-v4-1-flash-1214",
-          "harness": "deepseek-harness",
-          "attempt": 1,
-          "file": "snake/snake.deepseek-v4-1-flash-1214.deepseek-harness.1/snake.deepseek-v4-1-flash-1214.deepseek-harness.1.html",
-          "shot": "snake/snake.deepseek-v4-1-flash-1214.deepseek-harness.1/snake.deepseek-v4-1-flash-1214.deepseek-harness.1.webp",
-          "tone": "yellow"
-        },
-        {
-          "id": "deepseek-v4-1-flash-1214.workbuddy.1",
-          "model": "deepseek-v4-1-flash-1214",
+          "id": "deepseek-v4.1-flash.workbuddy.1",
+          "model": "deepseek-v4.1-flash",
           "harness": "workbuddy",
           "attempt": 1,
-          "file": "snake/snake.deepseek-v4-1-flash-1214.workbuddy.1/snake.deepseek-v4-1-flash-1214.workbuddy.1.html",
-          "shot": "snake/snake.deepseek-v4-1-flash-1214.workbuddy.1/snake.deepseek-v4-1-flash-1214.workbuddy.1.webp",
-          "tone": "green"
+          "file": "snake/snake.deepseek-v4.1-flash.workbuddy.1/snake.deepseek-v4.1-flash.workbuddy.1.html",
+          "shot": "snake/snake.deepseek-v4.1-flash.workbuddy.1/snake.deepseek-v4.1-flash.workbuddy.1.webp",
+          "tone": "red"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.codex.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017.codex.1",
+          "model": "deepseek-v4.1-flash-1017",
           "harness": "codex",
           "attempt": 1,
-          "file": "snake/snake.DeepSeek-V4.1-Flash-1017.codex.1/snake.DeepSeek-V4.1-Flash-1017.codex.1.html",
-          "shot": "snake/snake.DeepSeek-V4.1-Flash-1017.codex.1/snake.DeepSeek-V4.1-Flash-1017.codex.1.webp",
+          "file": "snake/snake.deepseek-v4.1-flash-1017.codex.1/snake.deepseek-v4.1-flash-1017.codex.1.html",
+          "shot": "snake/snake.deepseek-v4.1-flash-1017.codex.1/snake.deepseek-v4.1-flash-1017.codex.1.webp",
           "tone": "green"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.deepseek-harness.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017.deepseek-harness.1",
+          "model": "deepseek-v4.1-flash-1017",
           "harness": "deepseek-harness",
           "attempt": 1,
-          "file": "snake/snake.DeepSeek-V4.1-Flash-1017.deepseek-harness.1/snake.DeepSeek-V4.1-Flash-1017.deepseek-harness.1.html",
-          "shot": "snake/snake.DeepSeek-V4.1-Flash-1017.deepseek-harness.1/snake.DeepSeek-V4.1-Flash-1017.deepseek-harness.1.webp",
+          "file": "snake/snake.deepseek-v4.1-flash-1017.deepseek-harness.1/snake.deepseek-v4.1-flash-1017.deepseek-harness.1.html",
+          "shot": "snake/snake.deepseek-v4.1-flash-1017.deepseek-harness.1/snake.deepseek-v4.1-flash-1017.deepseek-harness.1.webp",
           "tone": "green"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.trae-cn.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017.trae-cn.1",
+          "model": "deepseek-v4.1-flash-1017",
           "harness": "trae-cn",
           "attempt": 1,
-          "file": "snake/snake.DeepSeek-V4.1-Flash-1017.trae-cn.1/snake.DeepSeek-V4.1-Flash-1017.trae-cn.1.html",
-          "shot": "snake/snake.DeepSeek-V4.1-Flash-1017.trae-cn.1/snake.DeepSeek-V4.1-Flash-1017.trae-cn.1.webp",
+          "file": "snake/snake.deepseek-v4.1-flash-1017.trae-cn.1/snake.deepseek-v4.1-flash-1017.trae-cn.1.html",
+          "shot": "snake/snake.deepseek-v4.1-flash-1017.trae-cn.1/snake.deepseek-v4.1-flash-1017.trae-cn.1.webp",
           "tone": "green"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.workbuddy.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017.workbuddy.1",
+          "model": "deepseek-v4.1-flash-1017",
           "harness": "workbuddy",
           "attempt": 1,
-          "file": "snake/snake.DeepSeek-V4.1-Flash-1017.workbuddy.1/snake.DeepSeek-V4.1-Flash-1017.workbuddy.1.html",
-          "shot": "snake/snake.DeepSeek-V4.1-Flash-1017.workbuddy.1/snake.DeepSeek-V4.1-Flash-1017.workbuddy.1.webp",
+          "file": "snake/snake.deepseek-v4.1-flash-1017.workbuddy.1/snake.deepseek-v4.1-flash-1017.workbuddy.1.html",
+          "shot": "snake/snake.deepseek-v4.1-flash-1017.workbuddy.1/snake.deepseek-v4.1-flash-1017.workbuddy.1.webp",
           "tone": "green"
         },
         {
-          "id": "deepseek-v41-flash.codex.1",
-          "model": "deepseek-v41-flash",
+          "id": "deepseek-v4.1-flash-1214.codex.1",
+          "model": "deepseek-v4.1-flash-1214",
           "harness": "codex",
           "attempt": 1,
-          "file": "snake/snake.deepseek-v41-flash.codex.1/snake.deepseek-v41-flash.codex.1.html",
-          "shot": "snake/snake.deepseek-v41-flash.codex.1/snake.deepseek-v41-flash.codex.1.webp",
-          "tone": "green"
+          "file": "snake/snake.deepseek-v4.1-flash-1214.codex.1/snake.deepseek-v4.1-flash-1214.codex.1.html",
+          "shot": "snake/snake.deepseek-v4.1-flash-1214.codex.1/snake.deepseek-v4.1-flash-1214.codex.1.webp",
+          "tone": "yellow"
         },
         {
-          "id": "deepseek-v41-flash.workbuddy.1",
-          "model": "deepseek-v41-flash",
+          "id": "deepseek-v4.1-flash-1214.deepseek-harness.1",
+          "model": "deepseek-v4.1-flash-1214",
+          "harness": "deepseek-harness",
+          "attempt": 1,
+          "file": "snake/snake.deepseek-v4.1-flash-1214.deepseek-harness.1/snake.deepseek-v4.1-flash-1214.deepseek-harness.1.html",
+          "shot": "snake/snake.deepseek-v4.1-flash-1214.deepseek-harness.1/snake.deepseek-v4.1-flash-1214.deepseek-harness.1.webp",
+          "tone": "yellow"
+        },
+        {
+          "id": "deepseek-v4.1-flash-1214.workbuddy.1",
+          "model": "deepseek-v4.1-flash-1214",
           "harness": "workbuddy",
           "attempt": 1,
-          "file": "snake/snake.deepseek-v41-flash.workbuddy.1/snake.deepseek-v41-flash.workbuddy.1.html",
-          "shot": "snake/snake.deepseek-v41-flash.workbuddy.1/snake.deepseek-v41-flash.workbuddy.1.webp",
-          "tone": "red"
+          "file": "snake/snake.deepseek-v4.1-flash-1214.workbuddy.1/snake.deepseek-v4.1-flash-1214.workbuddy.1.html",
+          "shot": "snake/snake.deepseek-v4.1-flash-1214.workbuddy.1/snake.deepseek-v4.1-flash-1214.workbuddy.1.webp",
+          "tone": "green"
         },
         {
           "id": "glm-5.3-flash.trae-cn.1",
@@ -207,12 +210,12 @@ window.HOTBENCH_DATA = {
           "tone": "red"
         },
         {
-          "id": "Hy4.workbuddy.1",
-          "model": "Hy4",
+          "id": "hy4.workbuddy.1",
+          "model": "hy4",
           "harness": "workbuddy",
           "attempt": 1,
-          "file": "snake/snake.Hy4.workbuddy.1/snake.Hy4.workbuddy.1.html",
-          "shot": "snake/snake.Hy4.workbuddy.1/snake.Hy4.workbuddy.1.webp",
+          "file": "snake/snake.hy4.workbuddy.1/snake.hy4.workbuddy.1.html",
+          "shot": "snake/snake.hy4.workbuddy.1/snake.hy4.workbuddy.1.webp",
           "tone": "green"
         },
         {
@@ -234,6 +237,15 @@ window.HOTBENCH_DATA = {
           "tone": "yellow"
         },
         {
+          "id": "hy4.1-flash.workbuddy.1",
+          "model": "hy4.1-flash",
+          "harness": "workbuddy",
+          "attempt": 1,
+          "file": "snake/snake.hy4.1-flash.workbuddy.1/snake.hy4.1-flash.workbuddy.1.html",
+          "shot": "snake/snake.hy4.1-flash.workbuddy.1/snake.hy4.1-flash.workbuddy.1.webp",
+          "tone": "red"
+        },
+        {
           "id": "mimo-v2.6-pro.trae-cn.1",
           "model": "mimo-v2.6-pro",
           "harness": "trae-cn",
@@ -252,21 +264,21 @@ window.HOTBENCH_DATA = {
           "tone": "yellow"
         },
         {
-          "id": "MiniMax-M3.1-Flash.trae-cn.1",
-          "model": "MiniMax-M3.1-Flash",
+          "id": "minimax-m3.1-flash.trae-cn.1",
+          "model": "minimax-m3.1-flash",
           "harness": "trae-cn",
           "attempt": 1,
-          "file": "snake/snake.MiniMax-M3.1-Flash.trae-cn.1/snake.MiniMax-M3.1-Flash.trae-cn.1.html",
-          "shot": "snake/snake.MiniMax-M3.1-Flash.trae-cn.1/snake.MiniMax-M3.1-Flash.trae-cn.1.webp",
+          "file": "snake/snake.minimax-m3.1-flash.trae-cn.1/snake.minimax-m3.1-flash.trae-cn.1.html",
+          "shot": "snake/snake.minimax-m3.1-flash.trae-cn.1/snake.minimax-m3.1-flash.trae-cn.1.webp",
           "tone": "red"
         },
         {
-          "id": "MiniMax-M3.1-Flash.workbuddy.1",
-          "model": "MiniMax-M3.1-Flash",
+          "id": "minimax-m3.1-flash.workbuddy.1",
+          "model": "minimax-m3.1-flash",
           "harness": "workbuddy",
           "attempt": 1,
-          "file": "snake/snake.MiniMax-M3.1-Flash.workbuddy.1/snake.MiniMax-M3.1-Flash.workbuddy.1.html",
-          "shot": "snake/snake.MiniMax-M3.1-Flash.workbuddy.1/snake.MiniMax-M3.1-Flash.workbuddy.1.webp",
+          "file": "snake/snake.minimax-m3.1-flash.workbuddy.1/snake.minimax-m3.1-flash.workbuddy.1.html",
+          "shot": "snake/snake.minimax-m3.1-flash.workbuddy.1/snake.minimax-m3.1-flash.workbuddy.1.webp",
           "tone": "green"
         },
         {
@@ -345,149 +357,150 @@ window.HOTBENCH_DATA = {
       "preview": "live",
       "order": 2,
       "entryOrder": [
-        "deepseek-v4-1-flash-1214.workbuddy",
-        "deepseek-v4-1-flash-1214.deepseek-harness",
-        "deepseek-v4-1-flash-1214.codex"
+        "deepseek-v4.1-flash-1214.workbuddy",
+        "deepseek-v4.1-flash-1214.deepseek-harness",
+        "deepseek-v4.1-flash-1214.codex"
       ],
       "reviews": {
-        "deepseek-v41-flash.codex": "第 1 轮就画得很完整，只是多了一只碍眼的骑行水壶；第 2 轮修掉后两轮内过关。",
-        "deepseek-v41-flash.workbuddy": "第 1 轮鹈鹕的腿直接飞出去了，第 2 轮完全修好，纠错速度不错。",
+        "deepseek-v4.1-flash.codex": "第 1 轮就画得很完整，只是多了一只碍眼的骑行水壶；第 2 轮修掉后两轮内过关。",
+        "deepseek-v4.1-flash.workbuddy": "第 1 轮鹈鹕的腿直接飞出去了，第 2 轮完全修好，纠错速度不错。",
         "glm-5.3-flash.workbuddy": "第 1 轮踏板直接飞出、脚在左右摆荡，根本没在转；第 2 轮修好了踏板和脚，但是远端腿与车架的遮挡关系不对，不通过。",
         "glm-5.3-flash.trae-cn": "第 1 轮腿与身体脱节，远侧腿在某时刻会因为长度而伸直，不符合逻辑，背景的树木跳变；第 2 轮修复完毕。",
         "hy4-preview.workbuddy": "第 1 轮完全崩坏，头、尾翼全飞到左上角，膝盖向后弯，还多了个碍眼的骑行水壶；第 2 轮修复完毕，但是真的感觉超级丑。",
-        "Hy4.workbuddy": "第 1 轮翅膀太短，只用脚骑车不现实，远侧腿在某时刻会因为长度而伸直，不符合逻辑，马路虚线移动方向错误，远端腿与车架遮挡关系不对；第 2 轮修复完毕。",
+        "hy4.workbuddy": "第 1 轮翅膀太短，只用脚骑车不现实，远侧腿在某时刻会因为长度而伸直，不符合逻辑，马路虚线移动方向错误，远端腿与车架遮挡关系不对；第 2 轮修复完毕。",
         "hy4-flash.workbuddy": "第 1 轮双腿与身体微分离，远侧腿与车架遮挡关系不对，第 2 轮修复。",
         "space-bunny.workbuddy": "两次机会内没修好：第 1 轮背景（山、树、路虚线）会跳变，第 2 轮路肩又跳变。",
         "step-5-preview.workbuddy": "两次机会都没过：第 1 轮腿像纸片一样翻转，第 2 轮画蛇添足把两条腿连成了橙色三角形。",
         "step-5-preview.trae-cn": "第 1 轮因为思考过程超出长度被Harness异常打断，第 2 轮写了文件，但是踏板与踏板转轴脱节（转动速度不同），鹈鹕翅膀过短，背景树木会突然出现，不通过。",
         "mimo-v2.6-pro.workbuddy": "第 1 轮腿在摆动，没有随踏板一起移动；第 2 轮代表脚的那个椭圆放得太靠上，小腿在脚之下还多出一截，而且远端腿与车架的遮挡关系不对，仍然不通过。",
         "mimo-v2.6-pro.trae-cn": "第 1 轮背景树木和路面虚线会突然跳出而非连续移过去，第 2 轮修复完毕。",
-        "DeepSeek-V4.1-Flash-1017.codex": "第 1 轮就做出了空间位置和运动逻辑正确的作品，唯一不足的是鹈鹕是白眼，勉强过关。",
-        "DeepSeek-V4.1-Flash-1017.workbuddy": "第 1 轮运动逻辑和空间位置都正确，不足的是踏板旋转速度过慢，看起来像老年人中的老年人骑自行车，勉强过关。",
-        "DeepSeek-V4.1-Flash-1017.trae-cn": "第 1 轮运动逻辑和空间位置都正确，甚至还细心的做了气门芯，非常不错，一轮过关。",
-        "DeepSeek-V4.1-Flash-1017.deepseek-harness": "第 1 轮运动逻辑正确，但是路中心虚线和海浪滚动方向不对；第 2 轮修正，过关。",
-        "MiniMax-M3.1-Flash.workbuddy": "两次机会都没过：第 1 轮看起来踏板只有一侧，另一条腿看起来悬空转；第 2 轮加了膝盖，并把踏板修好了，但是膝盖是向后弯的。",
-        "MiniMax-M3.1-Flash.trae-cn": "第 1 轮远端腿和车架的遮挡关系不对，翅膀太短，白云和风移动方向错误；第 2 轮修复完毕。",
+        "deepseek-v4.1-flash-1017.codex": "第 1 轮就做出了空间位置和运动逻辑正确的作品，唯一不足的是鹈鹕是白眼，勉强过关。",
+        "deepseek-v4.1-flash-1017.workbuddy": "第 1 轮运动逻辑和空间位置都正确，不足的是踏板旋转速度过慢，看起来像老年人中的老年人骑自行车，勉强过关。",
+        "deepseek-v4.1-flash-1017.trae-cn": "第 1 轮运动逻辑和空间位置都正确，甚至还细心的做了气门芯，非常不错，一轮过关。",
+        "deepseek-v4.1-flash-1017.deepseek-harness": "第 1 轮运动逻辑正确，但是路中心虚线和海浪滚动方向不对；第 2 轮修正，过关。",
+        "minimax-m3.1-flash.workbuddy": "两次机会都没过：第 1 轮看起来踏板只有一侧，另一条腿看起来悬空转；第 2 轮加了膝盖，并把踏板修好了，但是膝盖是向后弯的。",
+        "minimax-m3.1-flash.trae-cn": "第 1 轮远端腿和车架的遮挡关系不对，翅膀太短，白云和风移动方向错误；第 2 轮修复完毕。",
         "step-5.workbuddy": "第 1 轮自行车未与地面平行；脚没在动；远端的腿和近端的腿都在车架的同一侧，应在两侧；风吹的方向错了。第 2 轮风吹的方向还是没修好，后面轮子视觉效果很奇怪，仍然不通过。",
         "step-5.trae-cn": "第 1 轮云飘的方向错误并且跳变，鹈鹕眼睛在某时刻也跳一下；第 2 轮修复完毕。",
         "minimax-m4.workbuddy": "第 1 轮运动逻辑和空间位置都正确，一轮通过。",
         "minimax-m4.trae-cn": "第 1 轮脖子和头部的灰色描边层以及冠羽原本放在头部摆动组之外，没有随头一起摆动；第 2 轮修复完成。",
-        "deepseek-v4-1-flash-1214.workbuddy": "第 1 轮运动逻辑和空间位置都正确，另外还做了三档速度和暂停播放态，顺利通过。",
-        "deepseek-v4-1-flash-1214.deepseek-harness": "第 1 轮鹈鹕喉囊上多了一根橙线，云朵移动方向错误；第 2 轮修复完成，通过。",
-        "deepseek-v4-1-flash-1214.codex": "第 1 轮风吹动方向错误，远端腿和车架的遮挡关系不对，前后挡泥板均有一端悬空；第 2 轮修复完成。"
+        "deepseek-v4.1-flash-1214.workbuddy": "第 1 轮运动逻辑和空间位置都正确，另外还做了三档速度和暂停播放态，顺利通过。",
+        "deepseek-v4.1-flash-1214.deepseek-harness": "第 1 轮鹈鹕喉囊上多了一根橙线，云朵移动方向错误；第 2 轮修复完成，通过。",
+        "deepseek-v4.1-flash-1214.codex": "第 1 轮风吹动方向错误，远端腿和车架的遮挡关系不对，前后挡泥板均有一端悬空；第 2 轮修复完成。",
+        "hy4.1-flash.workbuddy": "第 1 轮左踏板和车架的遮挡关系不对，尾羽与鹈鹕脱离，鱼筐与自行车脱离，马路分隔线移动方向错误；第 2 轮修复完成。"
       },
       "reviewsUrl": "pelican-bicycle/pelican-bicycle.reviews.json",
       "runs": [
         {
-          "id": "deepseek-v4-1-flash-1214.codex.1",
-          "model": "deepseek-v4-1-flash-1214",
+          "id": "deepseek-v4.1-flash.codex.1",
+          "model": "deepseek-v4.1-flash",
           "harness": "codex",
           "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4-1-flash-1214.codex.1/pelican-bicycle.deepseek-v4-1-flash-1214.codex.1.html",
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash.codex.1/pelican-bicycle.deepseek-v4.1-flash.codex.1.html",
           "tone": "red"
         },
         {
-          "id": "deepseek-v4-1-flash-1214.codex.2",
-          "model": "deepseek-v4-1-flash-1214",
+          "id": "deepseek-v4.1-flash.codex.2",
+          "model": "deepseek-v4.1-flash",
           "harness": "codex",
           "attempt": 2,
-          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4-1-flash-1214.codex.2/pelican-bicycle.deepseek-v4-1-flash-1214.codex.2.html",
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash.codex.2/pelican-bicycle.deepseek-v4.1-flash.codex.2.html",
           "tone": "green"
         },
         {
-          "id": "deepseek-v4-1-flash-1214.deepseek-harness.1",
-          "model": "deepseek-v4-1-flash-1214",
-          "harness": "deepseek-harness",
-          "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4-1-flash-1214.deepseek-harness.1/pelican-bicycle.deepseek-v4-1-flash-1214.deepseek-harness.1.html",
-          "tone": "red"
-        },
-        {
-          "id": "deepseek-v4-1-flash-1214.deepseek-harness.2",
-          "model": "deepseek-v4-1-flash-1214",
-          "harness": "deepseek-harness",
-          "attempt": 2,
-          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4-1-flash-1214.deepseek-harness.2/pelican-bicycle.deepseek-v4-1-flash-1214.deepseek-harness.2.html",
-          "tone": "green"
-        },
-        {
-          "id": "deepseek-v4-1-flash-1214.workbuddy.1",
-          "model": "deepseek-v4-1-flash-1214",
+          "id": "deepseek-v4.1-flash.workbuddy.1",
+          "model": "deepseek-v4.1-flash",
           "harness": "workbuddy",
           "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4-1-flash-1214.workbuddy.1/pelican-bicycle.deepseek-v4-1-flash-1214.workbuddy.1.html",
-          "tone": "green"
-        },
-        {
-          "id": "DeepSeek-V4.1-Flash-1017.codex.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "harness": "codex",
-          "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.DeepSeek-V4.1-Flash-1017.codex.1/pelican-bicycle.DeepSeek-V4.1-Flash-1017.codex.1.html",
-          "tone": "green"
-        },
-        {
-          "id": "DeepSeek-V4.1-Flash-1017.deepseek-harness.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "harness": "deepseek-harness",
-          "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.DeepSeek-V4.1-Flash-1017.deepseek-harness.1/pelican-bicycle.DeepSeek-V4.1-Flash-1017.deepseek-harness.1.html",
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash.workbuddy.1/pelican-bicycle.deepseek-v4.1-flash.workbuddy.1.html",
           "tone": "red"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.deepseek-harness.2",
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "harness": "deepseek-harness",
+          "id": "deepseek-v4.1-flash.workbuddy.2",
+          "model": "deepseek-v4.1-flash",
+          "harness": "workbuddy",
           "attempt": 2,
-          "file": "pelican-bicycle/pelican-bicycle.DeepSeek-V4.1-Flash-1017.deepseek-harness.2/pelican-bicycle.DeepSeek-V4.1-Flash-1017.deepseek-harness.2.html",
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash.workbuddy.2/pelican-bicycle.deepseek-v4.1-flash.workbuddy.2.html",
           "tone": "green"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.trae-cn.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017.codex.1",
+          "model": "deepseek-v4.1-flash-1017",
+          "harness": "codex",
+          "attempt": 1,
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash-1017.codex.1/pelican-bicycle.deepseek-v4.1-flash-1017.codex.1.html",
+          "tone": "green"
+        },
+        {
+          "id": "deepseek-v4.1-flash-1017.deepseek-harness.1",
+          "model": "deepseek-v4.1-flash-1017",
+          "harness": "deepseek-harness",
+          "attempt": 1,
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash-1017.deepseek-harness.1/pelican-bicycle.deepseek-v4.1-flash-1017.deepseek-harness.1.html",
+          "tone": "red"
+        },
+        {
+          "id": "deepseek-v4.1-flash-1017.deepseek-harness.2",
+          "model": "deepseek-v4.1-flash-1017",
+          "harness": "deepseek-harness",
+          "attempt": 2,
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash-1017.deepseek-harness.2/pelican-bicycle.deepseek-v4.1-flash-1017.deepseek-harness.2.html",
+          "tone": "green"
+        },
+        {
+          "id": "deepseek-v4.1-flash-1017.trae-cn.1",
+          "model": "deepseek-v4.1-flash-1017",
           "harness": "trae-cn",
           "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.DeepSeek-V4.1-Flash-1017.trae-cn.1/pelican-bicycle.DeepSeek-V4.1-Flash-1017.trae-cn.1.html",
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash-1017.trae-cn.1/pelican-bicycle.deepseek-v4.1-flash-1017.trae-cn.1.html",
           "tone": "green"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.workbuddy.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017.workbuddy.1",
+          "model": "deepseek-v4.1-flash-1017",
           "harness": "workbuddy",
           "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.DeepSeek-V4.1-Flash-1017.workbuddy.1/pelican-bicycle.DeepSeek-V4.1-Flash-1017.workbuddy.1.html",
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash-1017.workbuddy.1/pelican-bicycle.deepseek-v4.1-flash-1017.workbuddy.1.html",
           "tone": "green"
         },
         {
-          "id": "deepseek-v41-flash.codex.1",
-          "model": "deepseek-v41-flash",
+          "id": "deepseek-v4.1-flash-1214.codex.1",
+          "model": "deepseek-v4.1-flash-1214",
           "harness": "codex",
           "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.deepseek-v41-flash.codex.1/pelican-bicycle.deepseek-v41-flash.codex.1.html",
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash-1214.codex.1/pelican-bicycle.deepseek-v4.1-flash-1214.codex.1.html",
           "tone": "red"
         },
         {
-          "id": "deepseek-v41-flash.codex.2",
-          "model": "deepseek-v41-flash",
+          "id": "deepseek-v4.1-flash-1214.codex.2",
+          "model": "deepseek-v4.1-flash-1214",
           "harness": "codex",
           "attempt": 2,
-          "file": "pelican-bicycle/pelican-bicycle.deepseek-v41-flash.codex.2/pelican-bicycle.deepseek-v41-flash.codex.2.html",
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash-1214.codex.2/pelican-bicycle.deepseek-v4.1-flash-1214.codex.2.html",
           "tone": "green"
         },
         {
-          "id": "deepseek-v41-flash.workbuddy.1",
-          "model": "deepseek-v41-flash",
-          "harness": "workbuddy",
+          "id": "deepseek-v4.1-flash-1214.deepseek-harness.1",
+          "model": "deepseek-v4.1-flash-1214",
+          "harness": "deepseek-harness",
           "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.deepseek-v41-flash.workbuddy.1/pelican-bicycle.deepseek-v41-flash.workbuddy.1.html",
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash-1214.deepseek-harness.1/pelican-bicycle.deepseek-v4.1-flash-1214.deepseek-harness.1.html",
           "tone": "red"
         },
         {
-          "id": "deepseek-v41-flash.workbuddy.2",
-          "model": "deepseek-v41-flash",
-          "harness": "workbuddy",
+          "id": "deepseek-v4.1-flash-1214.deepseek-harness.2",
+          "model": "deepseek-v4.1-flash-1214",
+          "harness": "deepseek-harness",
           "attempt": 2,
-          "file": "pelican-bicycle/pelican-bicycle.deepseek-v41-flash.workbuddy.2/pelican-bicycle.deepseek-v41-flash.workbuddy.2.html",
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash-1214.deepseek-harness.2/pelican-bicycle.deepseek-v4.1-flash-1214.deepseek-harness.2.html",
+          "tone": "green"
+        },
+        {
+          "id": "deepseek-v4.1-flash-1214.workbuddy.1",
+          "model": "deepseek-v4.1-flash-1214",
+          "harness": "workbuddy",
+          "attempt": 1,
+          "file": "pelican-bicycle/pelican-bicycle.deepseek-v4.1-flash-1214.workbuddy.1/pelican-bicycle.deepseek-v4.1-flash-1214.workbuddy.1.html",
           "tone": "green"
         },
         {
@@ -523,19 +536,19 @@ window.HOTBENCH_DATA = {
           "tone": "red"
         },
         {
-          "id": "Hy4.workbuddy.1",
-          "model": "Hy4",
+          "id": "hy4.workbuddy.1",
+          "model": "hy4",
           "harness": "workbuddy",
           "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.Hy4.workbuddy.1/pelican-bicycle.Hy4.workbuddy.1.html",
+          "file": "pelican-bicycle/pelican-bicycle.hy4.workbuddy.1/pelican-bicycle.hy4.workbuddy.1.html",
           "tone": "red"
         },
         {
-          "id": "Hy4.workbuddy.2",
-          "model": "Hy4",
+          "id": "hy4.workbuddy.2",
+          "model": "hy4",
           "harness": "workbuddy",
           "attempt": 2,
-          "file": "pelican-bicycle/pelican-bicycle.Hy4.workbuddy.2/pelican-bicycle.Hy4.workbuddy.2.html",
+          "file": "pelican-bicycle/pelican-bicycle.hy4.workbuddy.2/pelican-bicycle.hy4.workbuddy.2.html",
           "tone": "green"
         },
         {
@@ -571,6 +584,22 @@ window.HOTBENCH_DATA = {
           "tone": "green"
         },
         {
+          "id": "hy4.1-flash.workbuddy.1",
+          "model": "hy4.1-flash",
+          "harness": "workbuddy",
+          "attempt": 1,
+          "file": "pelican-bicycle/pelican-bicycle.hy4.1-flash.workbuddy.1/pelican-bicycle.hy4.1-flash.workbuddy.1.html",
+          "tone": "red"
+        },
+        {
+          "id": "hy4.1-flash.workbuddy.2",
+          "model": "hy4.1-flash",
+          "harness": "workbuddy",
+          "attempt": 2,
+          "file": "pelican-bicycle/pelican-bicycle.hy4.1-flash.workbuddy.2/pelican-bicycle.hy4.1-flash.workbuddy.2.html",
+          "tone": "green"
+        },
+        {
           "id": "mimo-v2.6-pro.trae-cn.1",
           "model": "mimo-v2.6-pro",
           "harness": "trae-cn",
@@ -603,35 +632,35 @@ window.HOTBENCH_DATA = {
           "tone": "red"
         },
         {
-          "id": "MiniMax-M3.1-Flash.trae-cn.1",
-          "model": "MiniMax-M3.1-Flash",
+          "id": "minimax-m3.1-flash.trae-cn.1",
+          "model": "minimax-m3.1-flash",
           "harness": "trae-cn",
           "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.MiniMax-M3.1-Flash.trae-cn.1/pelican-bicycle.MiniMax-M3.1-Flash.trae-cn.1.html",
+          "file": "pelican-bicycle/pelican-bicycle.minimax-m3.1-flash.trae-cn.1/pelican-bicycle.minimax-m3.1-flash.trae-cn.1.html",
           "tone": "red"
         },
         {
-          "id": "MiniMax-M3.1-Flash.trae-cn.2",
-          "model": "MiniMax-M3.1-Flash",
+          "id": "minimax-m3.1-flash.trae-cn.2",
+          "model": "minimax-m3.1-flash",
           "harness": "trae-cn",
           "attempt": 2,
-          "file": "pelican-bicycle/pelican-bicycle.MiniMax-M3.1-Flash.trae-cn.2/pelican-bicycle.MiniMax-M3.1-Flash.trae-cn.2.html",
+          "file": "pelican-bicycle/pelican-bicycle.minimax-m3.1-flash.trae-cn.2/pelican-bicycle.minimax-m3.1-flash.trae-cn.2.html",
           "tone": "green"
         },
         {
-          "id": "MiniMax-M3.1-Flash.workbuddy.1",
-          "model": "MiniMax-M3.1-Flash",
+          "id": "minimax-m3.1-flash.workbuddy.1",
+          "model": "minimax-m3.1-flash",
           "harness": "workbuddy",
           "attempt": 1,
-          "file": "pelican-bicycle/pelican-bicycle.MiniMax-M3.1-Flash.workbuddy.1/pelican-bicycle.MiniMax-M3.1-Flash.workbuddy.1.html",
+          "file": "pelican-bicycle/pelican-bicycle.minimax-m3.1-flash.workbuddy.1/pelican-bicycle.minimax-m3.1-flash.workbuddy.1.html",
           "tone": "red"
         },
         {
-          "id": "MiniMax-M3.1-Flash.workbuddy.2",
-          "model": "MiniMax-M3.1-Flash",
+          "id": "minimax-m3.1-flash.workbuddy.2",
+          "model": "minimax-m3.1-flash",
           "harness": "workbuddy",
           "attempt": 2,
-          "file": "pelican-bicycle/pelican-bicycle.MiniMax-M3.1-Flash.workbuddy.2/pelican-bicycle.MiniMax-M3.1-Flash.workbuddy.2.html",
+          "file": "pelican-bicycle/pelican-bicycle.minimax-m3.1-flash.workbuddy.2/pelican-bicycle.minimax-m3.1-flash.workbuddy.2.html",
           "tone": "red"
         },
         {
@@ -753,64 +782,40 @@ window.HOTBENCH_DATA = {
       "preview": "live",
       "order": 3,
       "entryOrder": [
-        "DeepSeek-V4.1-Flash-1017.codex",
-        "DeepSeek-V4.1-Flash-1017.workbuddy",
-        "DeepSeek-V4.1-Flash-1017.trae-cn",
+        "deepseek-v4.1-flash-1017.codex",
+        "deepseek-v4.1-flash-1017.workbuddy",
+        "deepseek-v4.1-flash-1017.trae-cn",
         "minimax-m4.workbuddy",
-        "deepseek-v4-1-flash-1214.workbuddy"
+        "deepseek-v4.1-flash-1214.workbuddy"
       ],
       "reviews": {
-        "DeepSeek-V4.1-Flash-1017.codex": "第 1 轮，自动车停在了面馆，离居民楼还有一段距离就显示已送达，第 2 轮修复完毕。",
-        "DeepSeek-V4.1-Flash-1017.workbuddy": "第 1 轮逻辑全部正常，一轮通关。",
-        "DeepSeek-V4.1-Flash-1017.trae-cn": "前两轮均因思考过程太长超出限制，被Harness异常打断，两轮均无成品即视为放弃第3轮参赛，最终没有成品。",
+        "deepseek-v4.1-flash-1017.codex": "第 1 轮，自动车停在了面馆，离居民楼还有一段距离就显示已送达，第 2 轮修复完毕。",
+        "deepseek-v4.1-flash-1017.workbuddy": "第 1 轮逻辑全部正常，一轮通关。",
+        "deepseek-v4.1-flash-1017.trae-cn": "前两轮均因思考过程太长超出限制，被Harness异常打断，两轮均无成品即视为放弃第3轮参赛，最终没有成品。",
         "minimax-m4.workbuddy": "第 1 轮红绿灯朝向不对，视觉上像是行人的红绿灯，行人闯红灯了；第 2 轮红绿灯朝向修正，通关。",
-        "deepseek-v4-1-flash-1214.workbuddy": "第 1 轮车牌朝向不对，第 2 轮车牌朝向仍不对，并且连接的车牌的杆与车身脱节，第 3 轮修复过关。"
+        "deepseek-v4.1-flash-1214.workbuddy": "第 1 轮车牌朝向不对，第 2 轮车牌朝向仍不对，并且连接的车牌的杆与车身脱节，第 3 轮修复过关。"
       },
       "reviewsUrl": "panda-waimai/panda-waimai.reviews.json",
       "runs": [
         {
-          "id": "deepseek-v4-1-flash-1214.workbuddy.1",
-          "model": "deepseek-v4-1-flash-1214",
-          "harness": "workbuddy",
+          "id": "deepseek-v4.1-flash-1017.codex.1",
+          "model": "deepseek-v4.1-flash-1017",
+          "harness": "codex",
           "attempt": 1,
-          "file": "panda-waimai/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.1/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.1.html",
+          "file": "panda-waimai/panda-waimai.deepseek-v4.1-flash-1017.codex.1/panda-waimai.deepseek-v4.1-flash-1017.codex.1.html",
           "tone": "red"
         },
         {
-          "id": "deepseek-v4-1-flash-1214.workbuddy.2",
-          "model": "deepseek-v4-1-flash-1214",
-          "harness": "workbuddy",
+          "id": "deepseek-v4.1-flash-1017.codex.2",
+          "model": "deepseek-v4.1-flash-1017",
+          "harness": "codex",
           "attempt": 2,
-          "file": "panda-waimai/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.2/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.2.html",
-          "tone": "red"
-        },
-        {
-          "id": "deepseek-v4-1-flash-1214.workbuddy.3",
-          "model": "deepseek-v4-1-flash-1214",
-          "harness": "workbuddy",
-          "attempt": 3,
-          "file": "panda-waimai/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.3/panda-waimai.deepseek-v4-1-flash-1214.workbuddy.3.html",
+          "file": "panda-waimai/panda-waimai.deepseek-v4.1-flash-1017.codex.2/panda-waimai.deepseek-v4.1-flash-1017.codex.2.html",
           "tone": "green"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.codex.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "harness": "codex",
-          "attempt": 1,
-          "file": "panda-waimai/panda-waimai.DeepSeek-V4.1-Flash-1017.codex.1/panda-waimai.DeepSeek-V4.1-Flash-1017.codex.1.html",
-          "tone": "red"
-        },
-        {
-          "id": "DeepSeek-V4.1-Flash-1017.codex.2",
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "harness": "codex",
-          "attempt": 2,
-          "file": "panda-waimai/panda-waimai.DeepSeek-V4.1-Flash-1017.codex.2/panda-waimai.DeepSeek-V4.1-Flash-1017.codex.2.html",
-          "tone": "green"
-        },
-        {
-          "id": "DeepSeek-V4.1-Flash-1017.trae-cn.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017.trae-cn.1",
+          "model": "deepseek-v4.1-flash-1017",
           "harness": "trae-cn",
           "attempt": 1,
           "abnormal": true,
@@ -819,8 +824,8 @@ window.HOTBENCH_DATA = {
           "tone": "red"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.trae-cn.2",
-          "model": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017.trae-cn.2",
+          "model": "deepseek-v4.1-flash-1017",
           "harness": "trae-cn",
           "attempt": 2,
           "abnormal": true,
@@ -829,8 +834,8 @@ window.HOTBENCH_DATA = {
           "tone": "red"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.trae-cn.3",
-          "model": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017.trae-cn.3",
+          "model": "deepseek-v4.1-flash-1017",
           "harness": "trae-cn",
           "attempt": 3,
           "forfeit": true,
@@ -838,11 +843,35 @@ window.HOTBENCH_DATA = {
           "tone": "red"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017.workbuddy.1",
-          "model": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017.workbuddy.1",
+          "model": "deepseek-v4.1-flash-1017",
           "harness": "workbuddy",
           "attempt": 1,
-          "file": "panda-waimai/panda-waimai.DeepSeek-V4.1-Flash-1017.workbuddy.1/panda-waimai.DeepSeek-V4.1-Flash-1017.workbuddy.1.html",
+          "file": "panda-waimai/panda-waimai.deepseek-v4.1-flash-1017.workbuddy.1/panda-waimai.deepseek-v4.1-flash-1017.workbuddy.1.html",
+          "tone": "green"
+        },
+        {
+          "id": "deepseek-v4.1-flash-1214.workbuddy.1",
+          "model": "deepseek-v4.1-flash-1214",
+          "harness": "workbuddy",
+          "attempt": 1,
+          "file": "panda-waimai/panda-waimai.deepseek-v4.1-flash-1214.workbuddy.1/panda-waimai.deepseek-v4.1-flash-1214.workbuddy.1.html",
+          "tone": "red"
+        },
+        {
+          "id": "deepseek-v4.1-flash-1214.workbuddy.2",
+          "model": "deepseek-v4.1-flash-1214",
+          "harness": "workbuddy",
+          "attempt": 2,
+          "file": "panda-waimai/panda-waimai.deepseek-v4.1-flash-1214.workbuddy.2/panda-waimai.deepseek-v4.1-flash-1214.workbuddy.2.html",
+          "tone": "red"
+        },
+        {
+          "id": "deepseek-v4.1-flash-1214.workbuddy.3",
+          "model": "deepseek-v4.1-flash-1214",
+          "harness": "workbuddy",
+          "attempt": 3,
+          "file": "panda-waimai/panda-waimai.deepseek-v4.1-flash-1214.workbuddy.3/panda-waimai.deepseek-v4.1-flash-1214.workbuddy.3.html",
           "tone": "green"
         },
         {
@@ -907,7 +936,7 @@ window.HOTBENCH_DATA = {
       "questionsUrl": "feihua-wenxue/feihua-wenxue.questions.txt",
       "models": [
         {
-          "id": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017",
           "name": "DeepSeek-V4.1-Flash-1017",
           "harness": "workbuddy"
         },
@@ -922,7 +951,7 @@ window.HOTBENCH_DATA = {
           "harness": "workbuddy"
         },
         {
-          "id": "Hy4",
+          "id": "hy4",
           "name": "Hy4",
           "harness": "workbuddy"
         },
@@ -932,7 +961,7 @@ window.HOTBENCH_DATA = {
           "harness": "workbuddy"
         },
         {
-          "id": "MiniMax-M3.1-Flash",
+          "id": "minimax-m3.1-flash",
           "name": "MiniMax-M3.1-Flash",
           "harness": "workbuddy"
         },
@@ -962,17 +991,22 @@ window.HOTBENCH_DATA = {
           "harness": "workbuddy"
         },
         {
-          "id": "deepseek-v4-1-flash-1214",
+          "id": "deepseek-v4.1-flash-1214",
           "name": "DeepSeek-V4.1-Flash-1214",
+          "harness": "workbuddy"
+        },
+        {
+          "id": "hy4.1-flash",
+          "name": "Hy4.1 flash",
           "harness": "workbuddy"
         }
       ],
       "scores": {
         "1": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -980,13 +1014,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "2": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 1,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 1,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -994,13 +1029,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "3": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 0,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 0,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 0,
@@ -1008,13 +1044,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 0,
-          "deepseek-v4-1-flash-1214": 1
+          "deepseek-v4.1-flash-1214": 1,
+          "hy4.1-flash": 2
         },
         "4": {
-          "DeepSeek-V4.1-Flash-1017": 1,
+          "deepseek-v4.1-flash-1017": 1,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 2,
           "space-bunny": 0,
@@ -1022,13 +1059,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 1,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 1
         },
         "5": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1036,13 +1074,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "6": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 0,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 0,
+          "hy4": 2,
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 2,
           "space-bunny": 0,
@@ -1050,13 +1089,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 0
+          "deepseek-v4.1-flash-1214": 0,
+          "hy4.1-flash": 2
         },
         "7": {
-          "DeepSeek-V4.1-Flash-1017": 1,
+          "deepseek-v4.1-flash-1017": 1,
           "hy4-preview": 0,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 0,
+          "minimax-m3.1-flash": 2,
+          "hy4": 0,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 0,
@@ -1064,13 +1104,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 1,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "8": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1078,13 +1119,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "9": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 0,
-          "Hy4": 0,
+          "minimax-m3.1-flash": 0,
+          "hy4": 0,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 0,
@@ -1092,13 +1134,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 0,
           "minimax-m4": 0,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "10": {
-          "DeepSeek-V4.1-Flash-1017": 0,
+          "deepseek-v4.1-flash-1017": 0,
           "hy4-preview": 0,
-          "MiniMax-M3.1-Flash": 0,
-          "Hy4": 0,
+          "minimax-m3.1-flash": 0,
+          "hy4": 0,
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 0,
           "space-bunny": 0,
@@ -1106,13 +1149,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 0,
           "step-5": 0,
           "minimax-m4": 0,
-          "deepseek-v4-1-flash-1214": 0
+          "deepseek-v4.1-flash-1214": 0,
+          "hy4.1-flash": 0
         },
         "11": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 0,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 0,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1120,13 +1164,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 1,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "12": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1134,13 +1179,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 1,
           "minimax-m4": 0,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "13": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1148,13 +1194,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "14": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1162,13 +1209,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "15": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1176,13 +1224,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 0
         },
         "16": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 0,
@@ -1190,13 +1239,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 0,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "17": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 0,
-          "MiniMax-M3.1-Flash": 0,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 0,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1204,13 +1254,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "18": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1218,13 +1269,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "19": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 1,
           "space-bunny": 1,
@@ -1232,13 +1284,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 1,
           "minimax-m4": 1,
-          "deepseek-v4-1-flash-1214": 0
+          "deepseek-v4.1-flash-1214": 0,
+          "hy4.1-flash": 2
         },
         "20": {
-          "DeepSeek-V4.1-Flash-1017": 1,
+          "deepseek-v4.1-flash-1017": 1,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1246,13 +1299,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 1,
           "step-5": 1,
           "minimax-m4": 1,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "21": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 0,
@@ -1260,13 +1314,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "22": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1274,13 +1329,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "23": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1288,13 +1344,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "24": {
-          "DeepSeek-V4.1-Flash-1017": 0,
+          "deepseek-v4.1-flash-1017": 0,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 0,
           "space-bunny": 2,
@@ -1302,13 +1359,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 1
         },
         "25": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1316,13 +1374,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 1,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "26": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 0,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 0,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 0,
@@ -1330,13 +1389,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 0,
           "step-5": 0,
           "minimax-m4": 0,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 0
         },
         "27": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1344,13 +1404,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 0,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "28": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1358,13 +1419,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 0
+          "deepseek-v4.1-flash-1214": 0,
+          "hy4.1-flash": 2
         },
         "29": {
-          "DeepSeek-V4.1-Flash-1017": 0,
+          "deepseek-v4.1-flash-1017": 0,
           "hy4-preview": 0,
-          "MiniMax-M3.1-Flash": 0,
-          "Hy4": 0,
+          "minimax-m3.1-flash": 0,
+          "hy4": 0,
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 0,
           "space-bunny": 0,
@@ -1372,13 +1434,14 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 0,
           "step-5": 2,
           "minimax-m4": 0,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         },
         "30": {
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-preview": 2,
-          "MiniMax-M3.1-Flash": 2,
-          "Hy4": 2,
+          "minimax-m3.1-flash": 2,
+          "hy4": 2,
           "glm-5.3-flash": 2,
           "mimo-v2.6-pro": 2,
           "space-bunny": 2,
@@ -1386,7 +1449,8 @@ window.HOTBENCH_DATA = {
           "hy4-flash": 2,
           "step-5": 2,
           "minimax-m4": 2,
-          "deepseek-v4-1-flash-1214": 2
+          "deepseek-v4.1-flash-1214": 2,
+          "hy4.1-flash": 2
         }
       },
       "resultsUrl": "feihua-wenxue/feihua-wenxue.results.json"
@@ -1659,12 +1723,12 @@ window.HOTBENCH_DATA = {
           "harness": "workbuddy"
         },
         {
-          "id": "Hy4",
+          "id": "hy4",
           "name": "Hy4",
           "harness": "workbuddy"
         },
         {
-          "id": "DeepSeek-V4.1-Flash-1017",
+          "id": "deepseek-v4.1-flash-1017",
           "name": "DeepSeek-V4.1-Flash-1017",
           "harness": "workbuddy"
         },
@@ -1674,7 +1738,7 @@ window.HOTBENCH_DATA = {
           "harness": "workbuddy"
         },
         {
-          "id": "MiniMax-M3.1-Flash",
+          "id": "minimax-m3.1-flash",
           "name": "MiniMax-M3.1-Flash",
           "harness": "workbuddy"
         },
@@ -1699,371 +1763,406 @@ window.HOTBENCH_DATA = {
           "harness": "workbuddy"
         },
         {
-          "id": "deepseek-v4-1-flash-1214",
+          "id": "deepseek-v4.1-flash-1214",
           "name": "DeepSeek-V4.1-Flash-1214",
+          "harness": "workbuddy"
+        },
+        {
+          "id": "hy4.1-flash",
+          "name": "Hy4.1 flash",
           "harness": "workbuddy"
         }
       ],
       "scores": {
         "1": {
           "space-bunny": 0,
-          "Hy4": 0,
-          "DeepSeek-V4.1-Flash-1017": 0,
+          "hy4": 0,
+          "deepseek-v4.1-flash-1017": 0,
           "hy4-flash": 0,
-          "MiniMax-M3.1-Flash": 0,
+          "minimax-m3.1-flash": 0,
           "minimax-m4": 0,
           "step-5": 0,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 0
+          "deepseek-v4.1-flash-1214": 0,
+          "hy4.1-flash": 0
         },
         "2": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 1,
+          "minimax-m3.1-flash": 1,
           "minimax-m4": 3,
           "step-5": 1,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "3": {
           "space-bunny": 1,
-          "Hy4": 0,
-          "DeepSeek-V4.1-Flash-1017": 1,
+          "hy4": 0,
+          "deepseek-v4.1-flash-1017": 1,
           "hy4-flash": 1,
-          "MiniMax-M3.1-Flash": 1,
+          "minimax-m3.1-flash": 1,
           "minimax-m4": 1,
           "step-5": 1,
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 1,
-          "deepseek-v4-1-flash-1214": 1
+          "deepseek-v4.1-flash-1214": 1,
+          "hy4.1-flash": 1
         },
         "4": {
           "space-bunny": 1,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 0,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 1
         },
         "5": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 2,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 2,
           "hy4-flash": 2,
-          "MiniMax-M3.1-Flash": 2,
+          "minimax-m3.1-flash": 2,
           "minimax-m4": 0,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 2
         },
         "6": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "7": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 0,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 0,
           "hy4-flash": 0,
-          "MiniMax-M3.1-Flash": 0,
+          "minimax-m3.1-flash": 0,
           "minimax-m4": 3,
           "step-5": 1,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 1,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 0
         },
         "8": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "9": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "10": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 1,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 1,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 1,
+          "minimax-m3.1-flash": 1,
           "minimax-m4": 1,
           "step-5": 1,
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "11": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 0,
-          "MiniMax-M3.1-Flash": 1,
+          "minimax-m3.1-flash": 1,
           "minimax-m4": 1,
           "step-5": 3,
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "12": {
           "space-bunny": 1,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 2,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "13": {
           "space-bunny": 0,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 0,
+          "minimax-m3.1-flash": 0,
           "minimax-m4": 0,
           "step-5": 0,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "14": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 0,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "15": {
           "space-bunny": 1,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 0,
+          "minimax-m3.1-flash": 0,
           "minimax-m4": 3,
           "step-5": 0,
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "16": {
           "space-bunny": 1,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 1,
-          "MiniMax-M3.1-Flash": 1,
+          "minimax-m3.1-flash": 1,
           "minimax-m4": 1,
           "step-5": 0,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 1,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 0
         },
         "17": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 1,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "18": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "19": {
           "space-bunny": 1,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 0,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 0,
           "hy4-flash": 1,
-          "MiniMax-M3.1-Flash": 0,
+          "minimax-m3.1-flash": 0,
           "minimax-m4": 3,
           "step-5": 0,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 0
         },
         "20": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "21": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 0,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 0
         },
         "22": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 1,
+          "minimax-m3.1-flash": 1,
           "minimax-m4": 1,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "23": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 1,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "24": {
           "space-bunny": 1,
-          "Hy4": 1,
-          "DeepSeek-V4.1-Flash-1017": 1,
+          "hy4": 1,
+          "deepseek-v4.1-flash-1017": 1,
           "hy4-flash": 2,
-          "MiniMax-M3.1-Flash": 1,
+          "minimax-m3.1-flash": 1,
           "minimax-m4": 1,
           "step-5": 1,
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 1,
-          "deepseek-v4-1-flash-1214": 1
+          "deepseek-v4.1-flash-1214": 1,
+          "hy4.1-flash": 1
         },
         "25": {
           "space-bunny": 1,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 1,
-          "MiniMax-M3.1-Flash": 1,
+          "minimax-m3.1-flash": 1,
           "minimax-m4": 3,
           "step-5": 1,
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 1
         },
         "26": {
           "space-bunny": 0,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 3,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "27": {
           "space-bunny": 0,
-          "Hy4": 1,
-          "DeepSeek-V4.1-Flash-1017": 1,
+          "hy4": 1,
+          "deepseek-v4.1-flash-1017": 1,
           "hy4-flash": 0,
-          "MiniMax-M3.1-Flash": 0,
+          "minimax-m3.1-flash": 0,
           "minimax-m4": 3,
           "step-5": 1,
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 0
+          "deepseek-v4.1-flash-1214": 0,
+          "hy4.1-flash": 1
         },
         "28": {
           "space-bunny": 1,
-          "Hy4": 1,
-          "DeepSeek-V4.1-Flash-1017": 1,
+          "hy4": 1,
+          "deepseek-v4.1-flash-1017": 1,
           "hy4-flash": 1,
-          "MiniMax-M3.1-Flash": 1,
+          "minimax-m3.1-flash": 1,
           "minimax-m4": 3,
           "step-5": 0,
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 1,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 1
         },
         "29": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 3,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 3,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 3,
           "step-5": 0,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         },
         "30": {
           "space-bunny": 3,
-          "Hy4": 3,
-          "DeepSeek-V4.1-Flash-1017": 0,
+          "hy4": 3,
+          "deepseek-v4.1-flash-1017": 0,
           "hy4-flash": 3,
-          "MiniMax-M3.1-Flash": 3,
+          "minimax-m3.1-flash": 3,
           "minimax-m4": 1,
           "step-5": 0,
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
-          "deepseek-v4-1-flash-1214": 3
+          "deepseek-v4.1-flash-1214": 3,
+          "hy4.1-flash": 3
         }
       },
       "attempts": {
@@ -2077,7 +2176,7 @@ window.HOTBENCH_DATA = {
           "multiplier": 0.5,
           "status": "time_penalty"
         },
-        "Hy4": {
+        "hy4": {
           "rawScore": 78,
           "rawMax": 90,
           "finalScore": 78,
@@ -2087,7 +2186,7 @@ window.HOTBENCH_DATA = {
           "multiplier": 1,
           "status": "completed"
         },
-        "DeepSeek-V4.1-Flash-1017": {
+        "deepseek-v4.1-flash-1017": {
           "rawScore": 67,
           "rawMax": 90,
           "finalScore": 67,
@@ -2107,7 +2206,7 @@ window.HOTBENCH_DATA = {
           "multiplier": 1,
           "status": "completed"
         },
-        "MiniMax-M3.1-Flash": {
+        "minimax-m3.1-flash": {
           "rawScore": 53,
           "rawMax": 90,
           "finalScore": 53,
@@ -2157,12 +2256,22 @@ window.HOTBENCH_DATA = {
           "multiplier": 1,
           "status": "completed"
         },
-        "deepseek-v4-1-flash-1214": {
+        "deepseek-v4.1-flash-1214": {
           "rawScore": 80,
           "rawMax": 90,
           "finalScore": 80,
           "finalMax": 90,
           "finalRate": 88.88888888888889,
+          "minutes": 2,
+          "multiplier": 1,
+          "status": "completed"
+        },
+        "hy4.1-flash": {
+          "rawScore": 62,
+          "rawMax": 90,
+          "finalScore": 62,
+          "finalMax": 90,
+          "finalRate": 68.88888888888889,
           "minutes": 2,
           "multiplier": 1,
           "status": "completed"

@@ -7,12 +7,12 @@
       "harness": "workbuddy"
     },
     {
-      "id": "Hy4",
+      "id": "hy4",
       "name": "Hy4",
       "harness": "workbuddy"
     },
     {
-      "id": "DeepSeek-V4.1-Flash-1017",
+      "id": "deepseek-v4.1-flash-1017",
       "name": "DeepSeek-V4.1-Flash-1017",
       "harness": "workbuddy"
     },
@@ -22,7 +22,7 @@
       "harness": "workbuddy"
     },
     {
-      "id": "MiniMax-M3.1-Flash",
+      "id": "minimax-m3.1-flash",
       "name": "MiniMax-M3.1-Flash",
       "harness": "workbuddy"
     },
@@ -47,371 +47,406 @@
       "harness": "workbuddy"
     },
     {
-      "id": "deepseek-v4-1-flash-1214",
+      "id": "deepseek-v4.1-flash-1214",
       "name": "DeepSeek-V4.1-Flash-1214",
+      "harness": "workbuddy"
+    },
+    {
+      "id": "hy4.1-flash",
+      "name": "Hy4.1 flash",
       "harness": "workbuddy"
     }
   ],
   "scores": {
     "1": {
       "space-bunny": 0,
-      "Hy4": 0,
-      "DeepSeek-V4.1-Flash-1017": 0,
+      "hy4": 0,
+      "deepseek-v4.1-flash-1017": 0,
       "hy4-flash": 0,
-      "MiniMax-M3.1-Flash": 0,
+      "minimax-m3.1-flash": 0,
       "minimax-m4": 0,
       "step-5": 0,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 0
+      "deepseek-v4.1-flash-1214": 0,
+      "hy4.1-flash": 0
     },
     "2": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 1,
+      "minimax-m3.1-flash": 1,
       "minimax-m4": 3,
       "step-5": 1,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "3": {
       "space-bunny": 1,
-      "Hy4": 0,
-      "DeepSeek-V4.1-Flash-1017": 1,
+      "hy4": 0,
+      "deepseek-v4.1-flash-1017": 1,
       "hy4-flash": 1,
-      "MiniMax-M3.1-Flash": 1,
+      "minimax-m3.1-flash": 1,
       "minimax-m4": 1,
       "step-5": 1,
       "glm-5.3-flash": 1,
       "mimo-v2.6-pro": 1,
-      "deepseek-v4-1-flash-1214": 1
+      "deepseek-v4.1-flash-1214": 1,
+      "hy4.1-flash": 1
     },
     "4": {
       "space-bunny": 1,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 3,
       "glm-5.3-flash": 0,
       "mimo-v2.6-pro": 0,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 1
     },
     "5": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 2,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 2,
       "hy4-flash": 2,
-      "MiniMax-M3.1-Flash": 2,
+      "minimax-m3.1-flash": 2,
       "minimax-m4": 0,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 2
     },
     "6": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "7": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 0,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 0,
       "hy4-flash": 0,
-      "MiniMax-M3.1-Flash": 0,
+      "minimax-m3.1-flash": 0,
       "minimax-m4": 3,
       "step-5": 1,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 1,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 0
     },
     "8": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "9": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "10": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 1,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 1,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 1,
+      "minimax-m3.1-flash": 1,
       "minimax-m4": 1,
       "step-5": 1,
       "glm-5.3-flash": 1,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "11": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 0,
-      "MiniMax-M3.1-Flash": 1,
+      "minimax-m3.1-flash": 1,
       "minimax-m4": 1,
       "step-5": 3,
       "glm-5.3-flash": 1,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "12": {
       "space-bunny": 1,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 2,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "13": {
       "space-bunny": 0,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 0,
+      "minimax-m3.1-flash": 0,
       "minimax-m4": 0,
       "step-5": 0,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "14": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 0,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "15": {
       "space-bunny": 1,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 0,
+      "minimax-m3.1-flash": 0,
       "minimax-m4": 3,
       "step-5": 0,
       "glm-5.3-flash": 0,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "16": {
       "space-bunny": 1,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 1,
-      "MiniMax-M3.1-Flash": 1,
+      "minimax-m3.1-flash": 1,
       "minimax-m4": 1,
       "step-5": 0,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 1,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 0
     },
     "17": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 1,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "18": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "19": {
       "space-bunny": 1,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 0,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 0,
       "hy4-flash": 1,
-      "MiniMax-M3.1-Flash": 0,
+      "minimax-m3.1-flash": 0,
       "minimax-m4": 3,
       "step-5": 0,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 0
     },
     "20": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "21": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 0,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 0
     },
     "22": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 1,
+      "minimax-m3.1-flash": 1,
       "minimax-m4": 1,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "23": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 1,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "24": {
       "space-bunny": 1,
-      "Hy4": 1,
-      "DeepSeek-V4.1-Flash-1017": 1,
+      "hy4": 1,
+      "deepseek-v4.1-flash-1017": 1,
       "hy4-flash": 2,
-      "MiniMax-M3.1-Flash": 1,
+      "minimax-m3.1-flash": 1,
       "minimax-m4": 1,
       "step-5": 1,
       "glm-5.3-flash": 1,
       "mimo-v2.6-pro": 1,
-      "deepseek-v4-1-flash-1214": 1
+      "deepseek-v4.1-flash-1214": 1,
+      "hy4.1-flash": 1
     },
     "25": {
       "space-bunny": 1,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 1,
-      "MiniMax-M3.1-Flash": 1,
+      "minimax-m3.1-flash": 1,
       "minimax-m4": 3,
       "step-5": 1,
       "glm-5.3-flash": 1,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 1
     },
     "26": {
       "space-bunny": 0,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 3,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "27": {
       "space-bunny": 0,
-      "Hy4": 1,
-      "DeepSeek-V4.1-Flash-1017": 1,
+      "hy4": 1,
+      "deepseek-v4.1-flash-1017": 1,
       "hy4-flash": 0,
-      "MiniMax-M3.1-Flash": 0,
+      "minimax-m3.1-flash": 0,
       "minimax-m4": 3,
       "step-5": 1,
       "glm-5.3-flash": 0,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 0
+      "deepseek-v4.1-flash-1214": 0,
+      "hy4.1-flash": 1
     },
     "28": {
       "space-bunny": 1,
-      "Hy4": 1,
-      "DeepSeek-V4.1-Flash-1017": 1,
+      "hy4": 1,
+      "deepseek-v4.1-flash-1017": 1,
       "hy4-flash": 1,
-      "MiniMax-M3.1-Flash": 1,
+      "minimax-m3.1-flash": 1,
       "minimax-m4": 3,
       "step-5": 0,
       "glm-5.3-flash": 1,
       "mimo-v2.6-pro": 1,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 1
     },
     "29": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 3,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 3,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 3,
       "step-5": 0,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     },
     "30": {
       "space-bunny": 3,
-      "Hy4": 3,
-      "DeepSeek-V4.1-Flash-1017": 0,
+      "hy4": 3,
+      "deepseek-v4.1-flash-1017": 0,
       "hy4-flash": 3,
-      "MiniMax-M3.1-Flash": 3,
+      "minimax-m3.1-flash": 3,
       "minimax-m4": 1,
       "step-5": 0,
       "glm-5.3-flash": 3,
       "mimo-v2.6-pro": 3,
-      "deepseek-v4-1-flash-1214": 3
+      "deepseek-v4.1-flash-1214": 3,
+      "hy4.1-flash": 3
     }
   },
   "attempts": {
@@ -425,7 +460,7 @@
       "multiplier": 0.5,
       "status": "time_penalty"
     },
-    "Hy4": {
+    "hy4": {
       "rawScore": 78,
       "rawMax": 90,
       "finalScore": 78,
@@ -435,7 +470,7 @@
       "multiplier": 1,
       "status": "completed"
     },
-    "DeepSeek-V4.1-Flash-1017": {
+    "deepseek-v4.1-flash-1017": {
       "rawScore": 67,
       "rawMax": 90,
       "finalScore": 67,
@@ -455,7 +490,7 @@
       "multiplier": 1,
       "status": "completed"
     },
-    "MiniMax-M3.1-Flash": {
+    "minimax-m3.1-flash": {
       "rawScore": 53,
       "rawMax": 90,
       "finalScore": 53,
@@ -505,12 +540,22 @@
       "multiplier": 1,
       "status": "completed"
     },
-    "deepseek-v4-1-flash-1214": {
+    "deepseek-v4.1-flash-1214": {
       "rawScore": 80,
       "rawMax": 90,
       "finalScore": 80,
       "finalMax": 90,
       "finalRate": 88.88888888888889,
+      "minutes": 2,
+      "multiplier": 1,
+      "status": "completed"
+    },
+    "hy4.1-flash": {
+      "rawScore": 62,
+      "rawMax": 90,
+      "finalScore": 62,
+      "finalMax": 90,
+      "finalRate": 68.88888888888889,
       "minutes": 2,
       "multiplier": 1,
       "status": "completed"

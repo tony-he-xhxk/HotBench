@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>贪吃蛇</title>
+<style>
+:root{
+  --bg:#f2fbf9;
+  --card:#ffffff;
+  --mint:#2bb3a6;
+  --mint-dark:#1c8f84;
+  --mint-soft:#e6f7f6;
+  --ink:#17302d;
+  --muted:#6d8a85;
+  --line:#d8efec;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#e6f7f6,#f7fcfb 60%,#e9f7f4);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);padding:16px;touch-action:manipulation;
+}
+.wrap{
+  width:100%;max-width:540px;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;box-shadow:0 18px 45px rgba(27,143,132,.12);padding:22px;
+}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+h1{font-size:22px;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+h1::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--mint);box-shadow:4px 4px 0 rgba(43,179,166,.25)}
+.sub{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--mint-soft);border-radius:12px;padding:10px 12px;text-align:center}
+.stat .k{font-size:11px;color:var(--muted);margin-bottom:2px}
+.stat .v{font-size:20px;font-weight:700;color:var(--mint-dark);font-variant-numeric:tabular-nums}
+.board{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#f7fdfc;border:2px solid var(--line)}
+canvas{display:block;width:100%;height:100%}
+.overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:12px;background:rgba(247,253,252,.88);
+  backdrop-filter:blur(3px);text-align:center;padding:20px;
+}
+.overlay.hidden{display:none}
+.overlay h2{font-size:26px;color:var(--mint-dark)}
+.overlay p{font-size:13px;color:var(--muted);line-height:1.7}
+.btn{
+  appearance:none;border:none;cursor:pointer;background:var(--mint);color:#fff;
+  font-size:15px;font-weight:600;padding:10px 26px;border-radius:999px;
+  box-shadow:0 6px 16px rgba(43,179,166,.3);transition:transform .12s,background .12s;
+}
+.btn:hover{background:var(--mint-dark)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--mint-soft);color:var(--mint-dark);box-shadow:none}
+.row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.tips{margin-top:14px;font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+kbd{display:inline-block;background:var(--mint-soft);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-family:inherit;color:var(--mint-dark);font-size:11px}
+.pad{display:none;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:8px;justify-content:center;margin-top:14px}
+.pad button{border:1px solid var(--line);background:var(--mint-soft);color:var(--mint-dark);border-radius:12px;font-size:20px;font-weight:700;cursor:pointer}
+.pad button:active{background:var(--mint);color:#fff}
+.pad .up{grid-column:2;grid-row:1}
+.pad .left{grid-column:1;grid-row:2}
+.pad .down{grid-column:2;grid-row:2}
+.pad .right{grid-column:3;grid-row:2}
+@media(max-width:600px){.pad{display:grid}}
+@media(hover:none) and (pointer:coarse){.pad{display:grid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>贪吃蛇</h1>
+    <span class="sub">吃豆子，别撞墙</span>
+  </header>
+  <div class="stats">
+    <div class="stat"><div class="k">当前得分</div><div class="v" id="score">0</div></div>
+    <div class="stat"><div class="k">最高分</div><div class="v" id="best">0</div></div>
+    <div class="stat"><div class="k">速度</div><div class="v" id="speed">1.0x</div></div>
+  </div>
+  <div class="board">
+    <canvas id="game"></canvas>
+    <div class="overlay" id="overlay">
+      <h2 id="ovTitle">准备开玩</h2>
+      <p id="ovText">按方向键或点击按钮开始</p>
+      <button class="btn" id="ovBtn">开始游戏</button>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn" id="toggleBtn">暂停</button>
+    <button class="btn ghost" id="resetBtn">重新开始</button>
+  </div>
+  <div class="pad">
+    <button class="up" data-dir="up">↑</button>
+    <button class="left" data-dir="left">←</button>
+    <button class="down" data-dir="down">↓</button>
+    <button class="right" data-dir="right">→</button>
+  </div>
+  <div class="tips">
+    <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 转向 ·
+    <kbd>空格</kbd> 开始/暂停 · <kbd>R</kbd> 重开 · 手机可滑动或按方向键
+  </div>
+</div>
+<script>
+(function(){
+  const COLS=20,ROWS=20,CELL=24,SIZE=COLS*CELL;
+  const canvas=document.getElementById('game');
+  const ctx=canvas.getContext('2d');
+  const scoreEl=document.getElementById('score');
+  const bestEl=document.getElementById('best');
+  const speedEl=document.getElementById('speed');
+  const overlay=document.getElementById('overlay');
+  const ovTitle=document.getElementById('ovTitle');
+  const ovText=document.getElementById('ovText');
+  const ovBtn=document.getElementById('ovBtn');
+  const toggleBtn=document.getElementById('toggleBtn');
+  const resetBtn=document.getElementById('resetBtn');
+  const BEST_KEY='snake_best_v1';
+  const DIRS={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
+  const OPP={up:'down',down:'up',left:'right',right:'left'};
+  const KEYS={
+    ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',
+    ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'
+  };
+
+  let best=0;
+  try{best=Number(localStorage.getItem(BEST_KEY))||0;}catch(e){}
+  let snake,dir,queue,food,score,stepMs,state,lastTime,acc;
+
+  function setupCanvas(){
+    const dpr=Math.min(window.devicePixelRatio||1,3);
+    canvas.width=SIZE*dpr;
+    canvas.height=SIZE*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  function updateStats(){
+    scoreEl.textContent=score;
+    bestEl.textContent=best;
+    speedEl.textContent=(145/stepMs).toFixed(1)+'x';
+    toggleBtn.textContent=state==='running'?'暂停':'继续';
+  }
+
+  function showOverlay(title,text,btn){
+    ovTitle.textContent=title;
+    ovText.textContent=text;
+    ovBtn.textContent=btn;
+    overlay.classList.remove('hidden');
+  }
+  function hideOverlay(){overlay.classList.add('hidden');}
+
+  function placeFood(){
+    const occupied=new Set(snake.map(function(s){return s.x+','+s.y;}));
+    const free=[];
+    for(let y=0;y<ROWS;y++){
+      for(let x=0;x<COLS;x++){
+        if(!occupied.has(x+','+y))free.push({x:x,y:y});
+      }
+    }
+    food=free.length?free[Math.floor(Math.random()*free.length)]:null;
+  }
+
+  function reset(){
+    snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];
+    dir='right';queue=[];score=0;stepMs=145;
+    lastTime=0;acc=0;state='ready';
+    placeFood();
+    updateStats();
+    showOverlay('准备开玩','按方向键或点击按钮开始','开始游戏');
+  }
+
+  function start(){
+    if(state==='over')reset();
+    state='running';lastTime=0;acc=0;
+    hideOverlay();updateStats();
+  }
+  function pause(){
+    if(state!=='running')return;
+    state='paused';
+    showOverlay('已暂停','按空格或点击按钮继续','继续游戏');
+    updateStats();
+  }
+  function toggle(){if(state==='running')pause();else start();}
+
+  function turn(name){
+    const ref=queue.length?queue[queue.length-1]:dir;
+    if(name===ref||name===OPP[ref])return;
+    if(queue.length<2)queue.push(name);
+  }
+
+  function step(){
+    if(queue.length)dir=queue.shift();
+    const d=DIRS[dir];
+    const head={x:snake[0].x+d.x,y:snake[0].y+d.y};
+    if(head.x<0||head.x>=COLS||head.y<0||head.y>=ROWS){return gameOver();}
+    const eating=!!(food&&head.x===food.x&&head.y===food.y);
+    const body=eating?snake:snake.slice(0,-1);
+    for(let i=0;i<body.length;i++){
+      if(body[i].x===head.x&&body[i].y===head.y)return gameOver();
+    }
+    snake.unshift(head);
+    if(eating){
+      score+=10;
+      if(score>best){
+        best=score;
+        try{localStorage.setItem(BEST_KEY,String(best));}catch(e){}
+      }
+      stepMs=Math.max(65,145-Math.floor(score/10)*4);
+      placeFood();
+      if(!food)return win();
+    }else{
+      snake.pop();
+    }
+    updateStats();
+  }
+
+  function gameOver(){
+    state='over';
+    updateStats();
+    showOverlay('游戏结束','本局得分'+score+'，最高分'+best,'再来一局');
+  }
+  function win(){
+    state='over';
+    updateStats();
+    showOverlay('通关啦','占满整个棋盘，得分'+score,'再来一局');
+  }
+
+  function roundRect(x,y,w,h,r){
+    r=Math.min(r,w/2,h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+  function mix(a,b,t){
+    const pa=[1,3,5].map(function(i){return parseInt(a.slice(i,i+2),16);});
+    const pb=[1,3,5].map(function(i){return parseInt(b.slice(i,i+2),16);});
+    return 'rgb('+pa.map(function(v,i){return Math.round(v+(pb[i]-v)*t);}).join(',')+')';
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,SIZE,SIZE);
+    for(let y=0;y<ROWS;y++){
+      for(let x=0;x<COLS;x++){
+        if((x+y)%2===0){
+          ctx.fillStyle='#effaf8';
+          ctx.fillRect(x*CELL,y*CELL,CELL,CELL);
+        }
+      }
+    }
+    if(food){
+      const pulse=1+0.08*Math.sin(performance.now()/180);
+      const cx=(food.x+.5)*CELL,cy=(food.y+.5)*CELL;
+      ctx.save();
+      ctx.shadowColor='rgba(255,107,107,.45)';
+      ctx.shadowBlur=10;
+      ctx.fillStyle='#ff6b6b';
+      ctx.beginPath();
+      ctx.arc(cx,cy,CELL*.36*pulse,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle='rgba(255,255,255,.75)';
+      ctx.beginPath();
+      ctx.arc(cx-3,cy-3,2.4,0,Math.PI*2);
+      ctx.fill();
+    }
+    for(let i=snake.length-1;i>=0;i--){
+      const s=snake[i];
+      const t=i/snake.length;
+      ctx.fillStyle=i===0?'#1c8f84':mix('#2bb3a6','#8ee0d6',t);
+      roundRect(s.x*CELL+1.5,s.y*CELL+1.5,CELL-3,CELL-3,i===0?7:5);
+      ctx.fill();
+    }
+    const h=snake[0];
+    const eyes={
+      right:[[15,7],[15,17]],left:[[9,7],[9,17]],
+      up:[[7,9],[17,9]],down:[[7,15],[17,15]]
+    }[dir];
+    const shift=DIRS[dir];
+    for(let i=0;i<2;i++){
+      const ex=h.x*CELL+eyes[i][0]+shift.x*1.2;
+      const ey=h.y*CELL+eyes[i][1]+shift.y*1.2;
+      ctx.fillStyle='#ffffff';
+      ctx.beginPath();ctx.arc(ex,ey,2.8,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#14423d';
+      ctx.beginPath();ctx.arc(ex+shift.x*1,ey+shift.y*1,1.3,0,Math.PI*2);ctx.fill();
+    }
+  }
+
+  function loop(ts){
+    if(state==='running'){
+      if(!lastTime)lastTime=ts;
+      let dt=ts-lastTime;
+      lastTime=ts;
+      if(dt>250)dt=250;
+      acc+=dt;
+      while(acc>=stepMs&&state==='running'){
+        acc-=stepMs;
+        step();
+      }
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('keydown',function(e){
+    if(KEYS[e.code]){
+      e.preventDefault();
+      turn(KEYS[e.code]);
+      if(state==='ready')start();
+      return;
+    }
+    if(e.code==='Space'||e.code==='Enter'){
+      e.preventDefault();toggle();return;
+    }
+    if(e.code==='KeyR'){
+      e.preventDefault();reset();
+    }
+  });
+
+  ovBtn.addEventListener('click',start);
+  toggleBtn.addEventListener('click',toggle);
+  resetBtn.addEventListener('click',function(){reset();start();});
+  document.querySelectorAll('.pad button').forEach(function(b){
+    b.addEventListener('click',function(){
+      turn(b.dataset.dir);
+      if(state==='ready'||state==='paused')start();
+    });
+  });
+
+  let touchStart=null;
+  canvas.addEventListener('touchstart',function(e){
+    const t=e.changedTouches[0];
+    touchStart={x:t.clientX,y:t.clientY};
+  },{passive:true});
+  canvas.addEventListener('touchend',function(e){
+    if(!touchStart)return;
+    const t=e.changedTouches[0];
+    const dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
+    touchStart=null;
+    if(Math.hypot(dx,dy)<20)return;
+    const name=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+    turn(name);
+    if(state==='ready'||state==='paused')start();
+  },{passive:true});
+
+  setupCanvas();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

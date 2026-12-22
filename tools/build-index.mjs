@@ -89,6 +89,39 @@ const previousProjects = new Map(
 
 /* ---------- 扫描 ---------- */
 
+/* 评分文件（results/scores）里登记的官方显示名，优先于旧 labels 与目录 ID 兜底。
+   模型 ID 规范化改名后，旧 labels 键会失效，这里保证显示名始终跟随评分目录。 */
+function collectRegistryNames() {
+  const names = {};
+  /* 共享模型目录是显示名的权威来源（README：构建复用文字题登记的显示名） */
+  const registryFile = join(root, 'data', 'text-bench-models.json');
+  if (existsSync(registryFile)) {
+    const data = readJson(registryFile, 'registry');
+    (Array.isArray(data.models) ? data.models : []).forEach((model) => {
+      const id = String(model && model.id || '').trim();
+      const label = String(model && model.name || '').trim();
+      if (id && label) names[id] = label;
+    });
+  }
+  listDirs(root)
+    .filter((name) => !name.startsWith('.') && !name.startsWith('_') && !SKIP_DIRS.has(name))
+    .forEach((projectId) => {
+      const projectDir = join(root, projectId);
+      readdirSync(projectDir)
+        .filter((name) => /\.(?:results|scores)\.json$/i.test(name))
+        .forEach((name) => {
+          const data = readJson(join(projectDir, name), 'registry');
+          const models = Array.isArray(data.models) ? data.models : [];
+          models.forEach((model) => {
+            const id = String(model && model.id || '').trim();
+            const label = String(model && model.name || '').trim();
+            if (id && label && !names[id]) names[id] = label;
+          });
+        });
+    });
+  return names;
+}
+
 function listDirs(dir) {
   return readdirSync(dir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
@@ -229,9 +262,39 @@ function toUrl(path) {
 
 function scan() {
   const projects = [];
-  const modelLabels = Object.assign(
-    {}, (previous && previous.labels && previous.labels.models) || {}
-  );
+  const registryNames = collectRegistryNames();
+  const oldLabels = (previous && previous.labels && previous.labels.models) || {};
+  /* 旧 labels 键若归一化后与评分目录某 ID 相同但写法不同，视为改名残留，丢弃；
+     归一化口径与前端搜索一致：小写并去掉空格、点、短横线、下划线 */
+  const norm = (s) => String(s).toLowerCase().replace(/[\s.\-_]+/g, '');
+  /* 归一化集合要同时覆盖评分目录与现存实测 ID：
+     只参赛过运行型、未进评分目录的模型（如早期 deepseek-v4.1-flash）也能触发残留键迁移 */
+  const registryNorms = new Set(Object.keys(registryNames).map(norm));
+  /* 本次扫描实际存在的运行型模型 ID：不在评分目录、也不在实测里的旧键才是改名残留 */
+  const liveIds = new Set();
+  listDirs(root)
+    .filter((name) => !name.startsWith('.') && !name.startsWith('_') && !SKIP_DIRS.has(name))
+    .forEach((projectId) => {
+      listDirs(join(root, projectId)).forEach((dirName) => {
+        const parsed = parseRunDir(projectId, dirName);
+        if (parsed) liveIds.add(parsed.model);
+      });
+    });
+  liveIds.forEach((id) => registryNorms.add(norm(id)));
+  const modelLabels = {};
+  Object.keys(oldLabels).forEach((id) => {
+    const stale = !registryNames[id] && !liveIds.has(id) && registryNorms.has(norm(id));
+    if (stale) {
+      /* 改名残留键：若新写法还没有显示名，把旧键的官方显示名迁移过去 */
+      const target = [...liveIds].find((live) =>
+        norm(live) === norm(id) && !registryNames[live] &&
+        (!oldLabels[live] || oldLabels[live] === live));
+      if (target) modelLabels[target] = oldLabels[id];
+      return;
+    }
+    modelLabels[id] = oldLabels[id];
+  });
+  Object.assign(modelLabels, registryNames);
   const harnessLabels = Object.assign(
     {}, DEFAULT_HARNESS_LABELS,
     (previous && previous.labels && previous.labels.harnesses) || {}
