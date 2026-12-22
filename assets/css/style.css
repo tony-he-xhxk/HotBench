@@ -700,6 +700,11 @@ button { font-family: inherit; }
   white-space: nowrap;
   font-size: 13px;
 }
+/* 最佳选手：奖杯不折行，模型名可省略，得分率硬性完整显示。
+   flex 子项的 overflow/ellipsis 需要块级盒，strong 默认 inline 会失效 */
+.meme-best-cup { flex: none; font-size: 14px; }
+.meme-best-name { flex: 0 1 auto; display: block; }
+.meme-best-rate { flex: none; display: block; color: var(--accent-deep); }
 
 .meme-home-editorial {
   display: grid;

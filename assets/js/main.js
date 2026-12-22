@@ -745,9 +745,12 @@
       '<div class="meme-home-summary">' +
         '<div><strong>' + (project.images || []).length + '</strong><span>张梗图</span></div>' +
         '<div><strong>' + (project.models || []).length + '</strong><span>位选手</span></div>' +
-        '<div class="meme-home-best"><span>当前最佳</span><strong>' +
-          (top[0] ? escapeHtml(top[0].model.name) + ' ' + formatRate(top[0].finalRate) : '等待实测') +
-        '</strong></div>' +
+        '<div class="meme-home-best"><span class="meme-best-cup" aria-label="当前最佳">🏆</span>' +
+          (top[0]
+            ? '<strong class="meme-best-name">' + escapeHtml(top[0].model.name) + '</strong>' +
+              '<strong class="meme-best-rate">' + formatRate(top[0].finalRate) + '</strong>'
+            : '<strong>等待实测</strong>') +
+        '</div>' +
       '</div>' +
     '</div>';
   }
@@ -1196,7 +1199,7 @@
     var html = '<option value="all">全部赛题</option>';
     tiers.forEach(function (tier) {
       if (tier === 'special') {
-        html += '<option value="special">特别赛题 · 文字理解</option>';
+        html += '<option value="special">特别赛题</option>';
         return;
       }
       var info = TIERS[tier];
