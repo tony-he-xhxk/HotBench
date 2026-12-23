@@ -16,6 +16,7 @@ work/
 tmp/
 *.log
 *.bak
+*.bak*
 *.local.html
 _*.md
 

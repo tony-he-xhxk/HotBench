@@ -296,4 +296,8 @@ python -m http.server 8080
 
 ## LICENSE
 
-MIT
+本项目采用 [MITNC-1.0](LICENSE)（MIT + NO CLAUDE License）许可。
+
+对除Anthropic外的所有人，本项目沿用MIT式宽松授权：可自由使用、修改、分发和商用，只需保留版权与许可声明。Anthropic PBC及其关联方、代其行事的人员，以及Claude、Claude Code、ClaudeBot爬虫、训练与评测管线、内部研究模型被明确排除在授权之外，不得使用本项目的代码、文档与数据做训练、微调、蒸馏或评估。
+
+因含针对特定主体的排除条款，本项目属于源码可用（source-available）许可，不符合OSI开源定义。完整条款见 [LICENSE](LICENSE)。
