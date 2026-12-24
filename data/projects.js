@@ -25,7 +25,8 @@ window.HOTBENCH_DATA = {
       "hy4": "Hy4",
       "minimax-m3.1-flash": "MiniMax-M3.1-Flash",
       "deepseek-v4.1-flash-1214": "DeepSeek-V4.1-Flash-1214",
-      "hy4.1-flash": "Hy4.1 flash"
+      "hy4.1-flash": "Hy4.1 flash",
+      "kimi-k3.2-flash": "Kimi K3.2 Flash"
     },
     "harnesses": {
       "codex": "Codex",
@@ -78,7 +79,9 @@ window.HOTBENCH_DATA = {
         "deepseek-v4.1-flash-1214.workbuddy",
         "deepseek-v4.1-flash-1214.deepseek-harness",
         "deepseek-v4.1-flash-1214.codex",
-        "hy4.1-flash.workbuddy"
+        "hy4.1-flash.workbuddy",
+        "kimi-k3.2-flash.workbuddy",
+        "kimi-k3.2-flash.trae-cn"
       ],
       "reviews": {
         "deepseek-v4.1-flash.codex": "一轮通过。蛇是一格一格跳的复古手感，但蛇身连贯、画面干净。",
@@ -106,7 +109,9 @@ window.HOTBENCH_DATA = {
         "deepseek-v4.1-flash-1214.workbuddy": "一轮通过，逻辑正确，没有延迟，蛇连贯运动，旁边的提示文字做得很好；还做了吃到东西时候的特效和三档速度，不错。",
         "deepseek-v4.1-flash-1214.deepseek-harness": "逻辑正确，没有延迟，但是有没必要的Hero文案，将游戏挤在右侧小区域内，体验感不够好；移动端操作手感不好。",
         "deepseek-v4.1-flash-1214.codex": "逻辑正确，没有延迟，但是宽屏下提示文案中'SPACE'溢出所在胶囊。",
-        "hy4.1-flash.workbuddy": "移动端上下滑动的时候，不仅会滑动蛇，还会滑动页面，导致棋盘不固定。"
+        "hy4.1-flash.workbuddy": "移动端上下滑动的时候，不仅会滑动蛇，还会滑动页面，导致棋盘不固定。",
+        "kimi-k3.2-flash.workbuddy": "移动端上下滑动的时候，不仅会滑动蛇，还会滑动页面，导致棋盘不固定。",
+        "kimi-k3.2-flash.trae-cn": "移动端底部按键可能溢出屏幕，且无法整体滑动页面，棋盘是固定了，但是按键按不到了。"
       },
       "reviewsUrl": "snake/snake.reviews.json",
       "runs": [
@@ -246,6 +251,24 @@ window.HOTBENCH_DATA = {
           "tone": "red"
         },
         {
+          "id": "kimi-k3.2-flash.trae-cn.1",
+          "model": "kimi-k3.2-flash",
+          "harness": "trae-cn",
+          "attempt": 1,
+          "file": "snake/snake.kimi-k3.2-flash.trae-cn.1/snake.kimi-k3.2-flash.trae-cn.1.html",
+          "shot": "snake/snake.kimi-k3.2-flash.trae-cn.1/snake.kimi-k3.2-flash.trae-cn.1.webp",
+          "tone": "red"
+        },
+        {
+          "id": "kimi-k3.2-flash.workbuddy.1",
+          "model": "kimi-k3.2-flash",
+          "harness": "workbuddy",
+          "attempt": 1,
+          "file": "snake/snake.kimi-k3.2-flash.workbuddy.1/snake.kimi-k3.2-flash.workbuddy.1.html",
+          "shot": "snake/snake.kimi-k3.2-flash.workbuddy.1/snake.kimi-k3.2-flash.workbuddy.1.webp",
+          "tone": "red"
+        },
+        {
           "id": "mimo-v2.6-pro.trae-cn.1",
           "model": "mimo-v2.6-pro",
           "harness": "trae-cn",
@@ -359,7 +382,9 @@ window.HOTBENCH_DATA = {
       "entryOrder": [
         "deepseek-v4.1-flash-1214.workbuddy",
         "deepseek-v4.1-flash-1214.deepseek-harness",
-        "deepseek-v4.1-flash-1214.codex"
+        "deepseek-v4.1-flash-1214.codex",
+        "kimi-k3.2-flash.workbuddy",
+        "kimi-k3.2-flash.trae-cn"
       ],
       "reviews": {
         "deepseek-v4.1-flash.codex": "第 1 轮就画得很完整，只是多了一只碍眼的骑行水壶；第 2 轮修掉后两轮内过关。",
@@ -387,7 +412,9 @@ window.HOTBENCH_DATA = {
         "deepseek-v4.1-flash-1214.workbuddy": "第 1 轮运动逻辑和空间位置都正确，另外还做了三档速度和暂停播放态，顺利通过。",
         "deepseek-v4.1-flash-1214.deepseek-harness": "第 1 轮鹈鹕喉囊上多了一根橙线，云朵移动方向错误；第 2 轮修复完成，通过。",
         "deepseek-v4.1-flash-1214.codex": "第 1 轮风吹动方向错误，远端腿和车架的遮挡关系不对，前后挡泥板均有一端悬空；第 2 轮修复完成。",
-        "hy4.1-flash.workbuddy": "第 1 轮左踏板和车架的遮挡关系不对，尾羽与鹈鹕脱离，鱼筐与自行车脱离，马路分隔线移动方向错误；第 2 轮修复完成。"
+        "hy4.1-flash.workbuddy": "第 1 轮左踏板和车架的遮挡关系不对，尾羽与鹈鹕脱离，鱼筐与自行车脱离，马路分隔线移动方向错误；第 2 轮修复完成。",
+        "kimi-k3.2-flash.workbuddy": "第 1 轮远端腿和车架的遮挡关系不对，风的三条线抖动，筐里像双头鱼；第 2 轮修复完成。",
+        "kimi-k3.2-flash.trae-cn": "第 1 轮云飘动方向错误，第 2 轮修复完成。"
       },
       "reviewsUrl": "pelican-bicycle/pelican-bicycle.reviews.json",
       "runs": [
@@ -597,6 +624,38 @@ window.HOTBENCH_DATA = {
           "harness": "workbuddy",
           "attempt": 2,
           "file": "pelican-bicycle/pelican-bicycle.hy4.1-flash.workbuddy.2/pelican-bicycle.hy4.1-flash.workbuddy.2.html",
+          "tone": "green"
+        },
+        {
+          "id": "kimi-k3.2-flash.trae-cn.1",
+          "model": "kimi-k3.2-flash",
+          "harness": "trae-cn",
+          "attempt": 1,
+          "file": "pelican-bicycle/pelican-bicycle.kimi-k3.2-flash.trae-cn.1/pelican-bicycle.kimi-k3.2-flash.trae-cn.1.html",
+          "tone": "red"
+        },
+        {
+          "id": "kimi-k3.2-flash.trae-cn.2",
+          "model": "kimi-k3.2-flash",
+          "harness": "trae-cn",
+          "attempt": 2,
+          "file": "pelican-bicycle/pelican-bicycle.kimi-k3.2-flash.trae-cn.2/pelican-bicycle.kimi-k3.2-flash.trae-cn.2.html",
+          "tone": "green"
+        },
+        {
+          "id": "kimi-k3.2-flash.workbuddy.1",
+          "model": "kimi-k3.2-flash",
+          "harness": "workbuddy",
+          "attempt": 1,
+          "file": "pelican-bicycle/pelican-bicycle.kimi-k3.2-flash.workbuddy.1/pelican-bicycle.kimi-k3.2-flash.workbuddy.1.html",
+          "tone": "red"
+        },
+        {
+          "id": "kimi-k3.2-flash.workbuddy.2",
+          "model": "kimi-k3.2-flash",
+          "harness": "workbuddy",
+          "attempt": 2,
+          "file": "pelican-bicycle/pelican-bicycle.kimi-k3.2-flash.workbuddy.2/pelican-bicycle.kimi-k3.2-flash.workbuddy.2.html",
           "tone": "green"
         },
         {
@@ -999,6 +1058,11 @@ window.HOTBENCH_DATA = {
           "id": "hy4.1-flash",
           "name": "Hy4.1 flash",
           "harness": "workbuddy"
+        },
+        {
+          "id": "kimi-k3.2-flash",
+          "name": "Kimi K3.2 Flash",
+          "harness": "workbuddy"
         }
       ],
       "scores": {
@@ -1015,7 +1079,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "2": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1030,7 +1095,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "3": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1045,7 +1111,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 0,
           "deepseek-v4.1-flash-1214": 1,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "4": {
           "deepseek-v4.1-flash-1017": 1,
@@ -1060,7 +1127,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 1
+          "hy4.1-flash": 1,
+          "kimi-k3.2-flash": 0
         },
         "5": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1075,7 +1143,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "6": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1090,7 +1159,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 0,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "7": {
           "deepseek-v4.1-flash-1017": 1,
@@ -1105,7 +1175,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 1,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 0
         },
         "8": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1120,7 +1191,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "9": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1135,7 +1207,8 @@ window.HOTBENCH_DATA = {
           "step-5": 0,
           "minimax-m4": 0,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "10": {
           "deepseek-v4.1-flash-1017": 0,
@@ -1150,7 +1223,8 @@ window.HOTBENCH_DATA = {
           "step-5": 0,
           "minimax-m4": 0,
           "deepseek-v4.1-flash-1214": 0,
-          "hy4.1-flash": 0
+          "hy4.1-flash": 0,
+          "kimi-k3.2-flash": 0
         },
         "11": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1165,7 +1239,8 @@ window.HOTBENCH_DATA = {
           "step-5": 1,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "12": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1180,7 +1255,8 @@ window.HOTBENCH_DATA = {
           "step-5": 1,
           "minimax-m4": 0,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "13": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1195,7 +1271,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "14": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1210,7 +1287,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "15": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1225,7 +1303,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 0
+          "hy4.1-flash": 0,
+          "kimi-k3.2-flash": 2
         },
         "16": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1240,7 +1319,8 @@ window.HOTBENCH_DATA = {
           "step-5": 0,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "17": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1255,7 +1335,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "18": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1270,7 +1351,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "19": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1285,7 +1367,8 @@ window.HOTBENCH_DATA = {
           "step-5": 1,
           "minimax-m4": 1,
           "deepseek-v4.1-flash-1214": 0,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "20": {
           "deepseek-v4.1-flash-1017": 1,
@@ -1300,7 +1383,8 @@ window.HOTBENCH_DATA = {
           "step-5": 1,
           "minimax-m4": 1,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "21": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1315,7 +1399,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "22": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1330,7 +1415,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "23": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1345,7 +1431,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "24": {
           "deepseek-v4.1-flash-1017": 0,
@@ -1360,7 +1447,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 1
+          "hy4.1-flash": 1,
+          "kimi-k3.2-flash": 0
         },
         "25": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1375,7 +1463,8 @@ window.HOTBENCH_DATA = {
           "step-5": 1,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "26": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1390,7 +1479,8 @@ window.HOTBENCH_DATA = {
           "step-5": 0,
           "minimax-m4": 0,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 0
+          "hy4.1-flash": 0,
+          "kimi-k3.2-flash": 2
         },
         "27": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1405,7 +1495,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "28": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1420,7 +1511,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 0,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "29": {
           "deepseek-v4.1-flash-1017": 0,
@@ -1435,7 +1527,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 0,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         },
         "30": {
           "deepseek-v4.1-flash-1017": 2,
@@ -1450,7 +1543,8 @@ window.HOTBENCH_DATA = {
           "step-5": 2,
           "minimax-m4": 2,
           "deepseek-v4.1-flash-1214": 2,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 2
         }
       },
       "resultsUrl": "feihua-wenxue/feihua-wenxue.results.json"
@@ -1771,6 +1865,11 @@ window.HOTBENCH_DATA = {
           "id": "hy4.1-flash",
           "name": "Hy4.1 flash",
           "harness": "workbuddy"
+        },
+        {
+          "id": "kimi-k3.2-flash",
+          "name": "Kimi K3.2 Flash",
+          "harness": "workbuddy"
         }
       ],
       "scores": {
@@ -1785,7 +1884,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 0,
-          "hy4.1-flash": 0
+          "hy4.1-flash": 0,
+          "kimi-k3.2-flash": 0
         },
         "2": {
           "space-bunny": 3,
@@ -1798,7 +1898,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "3": {
           "space-bunny": 1,
@@ -1811,7 +1912,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 1,
           "deepseek-v4.1-flash-1214": 1,
-          "hy4.1-flash": 1
+          "hy4.1-flash": 1,
+          "kimi-k3.2-flash": 3
         },
         "4": {
           "space-bunny": 1,
@@ -1824,7 +1926,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 0,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 1
+          "hy4.1-flash": 1,
+          "kimi-k3.2-flash": 3
         },
         "5": {
           "space-bunny": 3,
@@ -1837,7 +1940,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 2
+          "hy4.1-flash": 2,
+          "kimi-k3.2-flash": 3
         },
         "6": {
           "space-bunny": 3,
@@ -1850,7 +1954,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "7": {
           "space-bunny": 3,
@@ -1863,7 +1968,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 1,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 0
+          "hy4.1-flash": 0,
+          "kimi-k3.2-flash": 1
         },
         "8": {
           "space-bunny": 3,
@@ -1876,7 +1982,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "9": {
           "space-bunny": 3,
@@ -1889,7 +1996,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "10": {
           "space-bunny": 3,
@@ -1902,7 +2010,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "11": {
           "space-bunny": 3,
@@ -1915,7 +2024,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "12": {
           "space-bunny": 1,
@@ -1928,7 +2038,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "13": {
           "space-bunny": 0,
@@ -1941,7 +2052,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "14": {
           "space-bunny": 3,
@@ -1954,7 +2066,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "15": {
           "space-bunny": 1,
@@ -1967,7 +2080,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "16": {
           "space-bunny": 1,
@@ -1980,7 +2094,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 1,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 0
+          "hy4.1-flash": 0,
+          "kimi-k3.2-flash": 3
         },
         "17": {
           "space-bunny": 3,
@@ -1993,7 +2108,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "18": {
           "space-bunny": 3,
@@ -2006,7 +2122,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "19": {
           "space-bunny": 1,
@@ -2019,7 +2136,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 0
+          "hy4.1-flash": 0,
+          "kimi-k3.2-flash": 3
         },
         "20": {
           "space-bunny": 3,
@@ -2032,7 +2150,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "21": {
           "space-bunny": 3,
@@ -2045,7 +2164,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 0
+          "hy4.1-flash": 0,
+          "kimi-k3.2-flash": 3
         },
         "22": {
           "space-bunny": 3,
@@ -2058,7 +2178,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "23": {
           "space-bunny": 3,
@@ -2071,7 +2192,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "24": {
           "space-bunny": 1,
@@ -2084,7 +2206,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 1,
           "deepseek-v4.1-flash-1214": 1,
-          "hy4.1-flash": 1
+          "hy4.1-flash": 1,
+          "kimi-k3.2-flash": 1
         },
         "25": {
           "space-bunny": 1,
@@ -2097,7 +2220,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 1
+          "hy4.1-flash": 1,
+          "kimi-k3.2-flash": 1
         },
         "26": {
           "space-bunny": 0,
@@ -2110,7 +2234,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "27": {
           "space-bunny": 0,
@@ -2123,7 +2248,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 0,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 0,
-          "hy4.1-flash": 1
+          "hy4.1-flash": 1,
+          "kimi-k3.2-flash": 1
         },
         "28": {
           "space-bunny": 1,
@@ -2136,7 +2262,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 1,
           "mimo-v2.6-pro": 1,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 1
+          "hy4.1-flash": 1,
+          "kimi-k3.2-flash": 1
         },
         "29": {
           "space-bunny": 3,
@@ -2149,7 +2276,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         },
         "30": {
           "space-bunny": 3,
@@ -2162,7 +2290,8 @@ window.HOTBENCH_DATA = {
           "glm-5.3-flash": 3,
           "mimo-v2.6-pro": 3,
           "deepseek-v4.1-flash-1214": 3,
-          "hy4.1-flash": 3
+          "hy4.1-flash": 3,
+          "kimi-k3.2-flash": 3
         }
       },
       "attempts": {
@@ -2272,6 +2401,16 @@ window.HOTBENCH_DATA = {
           "finalScore": 62,
           "finalMax": 90,
           "finalRate": 68.88888888888889,
+          "minutes": 2,
+          "multiplier": 1,
+          "status": "completed"
+        },
+        "kimi-k3.2-flash": {
+          "rawScore": 77,
+          "rawMax": 90,
+          "finalScore": 77,
+          "finalMax": 90,
+          "finalRate": 85.55555555555556,
           "minutes": 2,
           "multiplier": 1,
           "status": "completed"

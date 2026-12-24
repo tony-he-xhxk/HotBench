@@ -29,7 +29,9 @@
     "deepseek-v4.1-flash-1214.workbuddy",
     "deepseek-v4.1-flash-1214.deepseek-harness",
     "deepseek-v4.1-flash-1214.codex",
-    "hy4.1-flash.workbuddy"
+    "hy4.1-flash.workbuddy",
+    "kimi-k3.2-flash.workbuddy",
+    "kimi-k3.2-flash.trae-cn"
   ],
   "lights": {
     "deepseek-v4.1-flash.codex.1": "green",
@@ -57,6 +59,8 @@
     "deepseek-v4.1-flash-1214.workbuddy.1": "green",
     "deepseek-v4.1-flash-1214.deepseek-harness.1": "yellow",
     "deepseek-v4.1-flash-1214.codex.1": "yellow",
-    "hy4.1-flash.workbuddy.1":"red"
+    "hy4.1-flash.workbuddy.1":"red",
+    "kimi-k3.2-flash.workbuddy.1":"red",
+    "kimi-k3.2-flash.trae-cn.1":"red"
   }
 }
