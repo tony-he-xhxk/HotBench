@@ -347,13 +347,30 @@
     });
   }
 
+  /* 竞赛排名（1 2 2 2 2 6）：比较键相同的行共享名次，后续按行位顺延。
+     keyFn 返回并列判定键；文字题用得分率，梗图用得分率+用时。 */
+  function competitionRanks(items, keyFn) {
+    var ranks = [];
+    var prevKey = null;
+    var prevRank = 0;
+    items.forEach(function (item, index) {
+      var key = keyFn(item);
+      var rank = index > 0 && key === prevKey ? prevRank : index + 1;
+      ranks.push(rank);
+      prevKey = key;
+      prevRank = rank;
+    });
+    return ranks;
+  }
+
   function textModelTable(totals) {
     if (!totals.length) return '<p class="empty-tip">还没有模型成绩。</p>';
 
+    var ranks = competitionRanks(totals, function (item) { return String(item.rate); });
     return '<div class="leaderboard">' + totals.map(function (item, index) {
       var cls = modelRateClass(item.rate);
       return '<div class="lb-row">' +
-        '<div class="lb-rank' + (index < 3 ? ' top' : '') + '">' + (index + 1) + '</div>' +
+        '<div class="lb-rank' + (ranks[index] <= 3 ? ' top' : '') + '">' + ranks[index] + '</div>' +
         '<div class="lb-who">' +
           '<div class="lb-name">' + escapeHtml(item.model.name) +
             '<span class="harness-tag">× ' + escapeHtml(harnessLabel(item.model.harness)) + '</span></div>' +
@@ -395,10 +412,12 @@
     if (!project.questions || !project.questions.length) return '<p class="empty-tip">还没有题目。</p>';
     if (!totals.length) return '<p class="empty-tip">还没有题目成绩。</p>';
 
-    return '<div class="leaderboard">' + questionRates(project, totals).map(function (item, index) {
+    var rows = questionRates(project, totals);
+    var ranks = competitionRanks(rows, function (item) { return String(item.rate); });
+    return '<div class="leaderboard">' + rows.map(function (item, index) {
       var cls = questionRateClass(item.rate);
       return '<div class="lb-row qrow">' +
-        '<div class="lb-rank' + (index < 3 ? ' top' : '') + '">' + (index + 1) + '</div>' +
+        '<div class="lb-rank' + (ranks[index] <= 3 ? ' top' : '') + '">' + ranks[index] + '</div>' +
         '<div class="lb-qno">#' + String(item.qid).padStart(2, '0') + '</div>' +
         '<div class="lb-qtext" title="' + escapeHtml(item.text) + '">' + escapeHtml(item.text) + '</div>' +
         '<div class="lb-track"><div class="lb-fill ' + cls +
@@ -425,9 +444,10 @@
     var hardest = rows.slice(-3).reverse();
     var topModels = totals.slice(0, 3);
 
+    var modelRanks = competitionRanks(topModels, function (item) { return String(item.rate); });
     function miniModel(item, index) {
       return '<div class="mini-row">' +
-        '<span class="mini-rank">' + (index + 1) + '</span>' +
+        '<span class="mini-rank">' + modelRanks[index] + '</span>' +
         '<span class="mini-name">' + escapeHtml(item.model.name) + '</span>' +
         '<span class="mini-rate ' + modelRateClass(item.rate) + '">' + formatRate(item.rate) + '</span>' +
       '</div>';
@@ -578,7 +598,10 @@
     }).filter(function (item) {
       return item.answered > 0 || Object.keys(item.attempt).length > 0;
     }).sort(function (a, b) {
-      return b.finalRate - a.finalRate || a.model.name.localeCompare(b.model.name);
+      /* 同分先比用时（短者靠前，无用时记录排后），再按名字稳定排序 */
+      var am = a.minutes === null ? Infinity : a.minutes;
+      var bm = b.minutes === null ? Infinity : b.minutes;
+      return b.finalRate - a.finalRate || am - bm || a.model.name.localeCompare(b.model.name);
     });
   }
 
@@ -632,6 +655,10 @@
   function memeLeaderboard(totals) {
     if (!totals.length) return '<p class="empty-tip">还没有模型成绩。</p>';
 
+    /* 同分且同用时才并列；用时不同名次不同（排序已保证用时短者在前） */
+    var ranks = competitionRanks(totals, function (item) {
+      return item.finalRate + ':' + (item.minutes === null ? 'none' : item.minutes);
+    });
     return '<div class="leaderboard">' + totals.map(function (item, index) {
       var cls = memeRateClass(item.finalRate);
       var sub = item.minutes === null
@@ -643,7 +670,7 @@
       if (item.minutes !== null && item.minutes > 60) sub = '最终 0 / ' + item.finalMax + ' 分 · 用时 ' + item.minutes + ' 分钟';
 
       return '<div class="lb-row meme-row">' +
-        '<div class="lb-rank' + (index < 3 ? ' top' : '') + '">' + (index + 1) + '</div>' +
+        '<div class="lb-rank' + (ranks[index] <= 3 ? ' top' : '') + '">' + ranks[index] + '</div>' +
         '<div class="lb-who">' +
           '<div class="lb-name">' + escapeHtml(item.model.name) +
             '<span class="harness-tag">× ' + escapeHtml(harnessLabel(item.model.harness)) + '</span></div>' +
